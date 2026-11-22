@@ -165,6 +165,21 @@ Other lyrics extensions (Beautiful Lyrics, Spicy Lyrics, lyrics-plus) work too. 
 
 ## Troubleshooting
 
+<details open>
+<summary><b>Only part of the theme loads, or it stopped working (most common)</b></summary>
+
+This almost always means Spotify updated and silently removed Spicetify's patches, or Spicetify is older than the Spotify build. On Windows especially, Spotify auto-updates in the background and un-patches itself.
+
+Update Spicetify, then re-apply over the new Spotify:
+
+```
+spicetify update
+spicetify backup apply
+```
+
+`spicetify -v` should report **2.46 or newer** (needed for Spotify 1.3.x). If Spotify keeps auto-updating and reverting, re-run `spicetify backup apply` after it does.
+</details>
+
 <details>
 <summary><b>The theme loads but there is no ambient cover, welcome or lyrics</b></summary>
 
@@ -186,7 +201,7 @@ Set **Background** to *Static* and turn off **Extra effects**. Heavy third-party
 <details>
 <summary><b>Something looks broken after a Spotify update</b></summary>
 
-Spotify changes its class names from time to time. Run `spicetify backup apply` and open an issue with a screenshot.
+Spotify changes its class names from time to time. First `spicetify update`, then `spicetify backup apply`. If something is still off, open an issue with a screenshot and your Spotify and Spicetify versions (`spicetify -v`).
 </details>
 
 <br>
