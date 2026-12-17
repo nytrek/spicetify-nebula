@@ -2,6 +2,7 @@
 // Publishes the current cover/colors/playback state as CSS variables and data
 // attributes on <html>, and adds the welcome screen, card tilt, settings and lyrics.
 (function nebula() {
+  const VERSION = "1.1.0";
   const root = document.documentElement;
   // Loaded late (e.g. by the Marketplace, after the UI is already visible):
   // the welcome then covers the screen itself instead of hiding the panels.
@@ -63,6 +64,11 @@
       panelLyrics: "Lyrics in right panel", panelLyricsHint: "Synced lyrics under the cover.",
       karaoke: "Karaoke", karaokeHint: "How the current line fills up while it's sung.",
       kLetter: "By letter", kWord: "By word", kOff: "Off",
+      accent: "Accent color", accentHint: "White, or a color taken from the cover for bars, ring and highlights.",
+      accentWhite: "White", accentCover: "From cover",
+      lyricsSize: "Lyrics size", lyricsSizeHint: "Text size of Nebula lyrics.",
+      sizeS: "Small", sizeM: "Medium", sizeL: "Large",
+      reset: "Reset to defaults", fullscreen: "Full screen (F)",
     },
     es: {
       lyrics: "Letras", expand: "Pantalla completa", close: "Cerrar", none: "Esta canción no tiene letra",
@@ -86,6 +92,11 @@
       panelLyrics: "Letras en el panel derecho", panelLyricsHint: "Letra sincronizada bajo la portada.",
       karaoke: "Karaoke", karaokeHint: "Cómo se llena la línea actual mientras se canta.",
       kLetter: "Por letra", kWord: "Por palabra", kOff: "Desactivado",
+      accent: "Color de acento", accentHint: "Blanco, o un color sacado de la portada para barras, anillo y resaltados.",
+      accentWhite: "Blanco", accentCover: "De la portada",
+      lyricsSize: "Tamaño de la letra", lyricsSizeHint: "Tamaño del texto en las letras Nebula.",
+      sizeS: "Pequeño", sizeM: "Mediano", sizeL: "Grande",
+      reset: "Restablecer ajustes", fullscreen: "Pantalla completa (F)",
     },
     pt: {
       lyrics: "Letras", expand: "Tela cheia", close: "Fechar", none: "Esta música não tem letra",
@@ -109,14 +120,104 @@
       panelLyrics: "Letras no painel direito", panelLyricsHint: "Letra sincronizada sob a capa.",
       karaoke: "Karaokê", karaokeHint: "Como a linha atual se preenche enquanto é cantada.",
       kLetter: "Por letra", kWord: "Por palavra", kOff: "Desligado",
+      accent: "Cor de destaque", accentHint: "Branco, ou uma cor tirada da capa para barras, anel e destaques.",
+      accentWhite: "Branco", accentCover: "Da capa",
+      lyricsSize: "Tamanho da letra", lyricsSizeHint: "Tamanho do texto nas letras Nebula.",
+      sizeS: "Pequeno", sizeM: "Médio", sizeL: "Grande",
+      reset: "Restaurar padrões", fullscreen: "Tela cheia (F)",
+    },
+    fr: {
+      lyrics: "Paroles", expand: "Plein écran", close: "Fermer", none: "Pas de paroles pour ce titre",
+      loading: "Chargement des paroles…", unsynced: "Ces paroles ne sont pas synchronisées", save: "Ajouter aux Titres likés",
+      settings: "Réglages Nebula",
+      secLook: "Apparence", secHome: "Accueil", secBg: "Arrière-plan", secPanel: "Panneau de droite", secLyrics: "Paroles",
+      style: "Style", styleHint: "Aurora v1 : verre violet, aurore violette, titres en dégradé et ligne lumineuse sur le lecteur.",
+      styleNebula: "Nebula", styleAurora: "Aurora v1",
+      tone: "Ton", toneHint: "Obscurité de l'arrière-plan et des panneaux.",
+      toneNormal: "Normal", toneDark: "Sombre", toneBlack: "OLED",
+      welcome: "Bienvenue", welcomeHint: "Un message avec votre nom à l'ouverture de Spotify.",
+      calm: "Respecter la réduction des animations", calmHint: "Désactive les animations quand le système demande moins de mouvement.",
+      homeHero: "En-tête de l'accueil", homeHeroHint: "Votre photo de profil et un message en haut de l'accueil.",
+      bg: "Arrière-plan", bgHint: "Dynamique : pochette en mouvement, aurore qui respire et étoiles qui scintillent (comme la v1).",
+      bgStatic: "Statique", bgDynamic: "Dynamique",
+      meteors: "Étoiles filantes", meteorsHint: "De temps en temps, une étoile traverse l'écran.",
+      fx: "Effets supplémentaires", fxHint: "Halo qui respire et zoom lent sur les photos d'artiste.",
+      npv: "En cours de lecture", npvHint: "Pochette avec anneau de progression, ou la vidéo/canvas de Spotify si le titre en a une.",
+      npvRing: "Pochette + anneau", npvVideo: "Vidéo / canvas",
+      useLyrics: "Paroles Nebula", useLyricsHint: "Désactivez pour utiliser les paroles de Spotify ou d'une autre extension.",
+      panelLyrics: "Paroles dans le panneau de droite", panelLyricsHint: "Paroles synchronisées sous la pochette.",
+      karaoke: "Karaoké", karaokeHint: "Comment la ligne en cours se remplit pendant qu'elle est chantée.",
+      kLetter: "Par lettre", kWord: "Par mot", kOff: "Désactivé",
+      accent: "Couleur d'accent", accentHint: "Blanc, ou une couleur tirée de la pochette pour les barres, l'anneau et les mises en avant.",
+      accentWhite: "Blanc", accentCover: "De la pochette",
+      lyricsSize: "Taille des paroles", lyricsSizeHint: "Taille du texte des paroles Nebula.",
+      sizeS: "Petite", sizeM: "Moyenne", sizeL: "Grande",
+      reset: "Réinitialiser les réglages", fullscreen: "Plein écran (F)",
+    },
+    de: {
+      lyrics: "Songtext", expand: "Vollbild", close: "Schließen", none: "Kein Songtext für diesen Titel",
+      loading: "Songtext wird geladen…", unsynced: "Dieser Songtext ist nicht synchronisiert", save: "Zu Lieblingssongs hinzufügen",
+      settings: "Nebula-Einstellungen",
+      secLook: "Aussehen", secHome: "Start", secBg: "Hintergrund", secPanel: "Rechte Seitenleiste", secLyrics: "Songtext",
+      style: "Stil", styleHint: "Aurora v1: violettes Glas, violettes Polarlicht, Titel mit Farbverlauf und leuchtende Linie am Player.",
+      styleNebula: "Nebula", styleAurora: "Aurora v1",
+      tone: "Ton", toneHint: "Wie dunkel Hintergrund und Bereiche sind.",
+      toneNormal: "Normal", toneDark: "Dunkel", toneBlack: "OLED",
+      welcome: "Begrüßung", welcomeHint: "Ein Gruß mit deinem Namen, wenn Spotify startet.",
+      calm: "Reduzierte Bewegung beachten", calmHint: "Schaltet Animationen ab, wenn das System weniger Bewegung verlangt.",
+      homeHero: "Start-Kopfbereich", homeHeroHint: "Dein Profilbild und ein Gruß oben auf der Startseite.",
+      bg: "Hintergrund", bgHint: "Dynamisch: bewegtes Cover, atmendes Polarlicht und funkelnde Sterne (wie in v1).",
+      bgStatic: "Statisch", bgDynamic: "Dynamisch",
+      meteors: "Sternschnuppen", meteorsHint: "Ab und zu zieht ein Stern über den Bildschirm.",
+      fx: "Zusätzliche Effekte", fxHint: "Atmender Lichtschein und langsamer Zoom auf Künstlerfotos.",
+      npv: "Aktuelle Wiedergabe", npvHint: "Cover mit Fortschrittsring oder Spotifys Video/Canvas, wenn der Titel eines hat.",
+      npvRing: "Cover + Ring", npvVideo: "Video / Canvas",
+      useLyrics: "Nebula-Songtext", useLyricsHint: "Ausschalten, um den Songtext von Spotify oder einer anderen Erweiterung zu nutzen.",
+      panelLyrics: "Songtext in der rechten Seitenleiste", panelLyricsHint: "Synchronisierter Songtext unter dem Cover.",
+      karaoke: "Karaoke", karaokeHint: "Wie sich die aktuelle Zeile beim Singen füllt.",
+      kLetter: "Buchstabe", kWord: "Wort", kOff: "Aus",
+      accent: "Akzentfarbe", accentHint: "Weiß oder eine Farbe aus dem Cover für Leisten, Ring und Hervorhebungen.",
+      accentWhite: "Weiß", accentCover: "Vom Cover",
+      lyricsSize: "Songtext-Größe", lyricsSizeHint: "Textgröße des Nebula-Songtexts.",
+      sizeS: "Klein", sizeM: "Mittel", sizeL: "Groß",
+      reset: "Einstellungen zurücksetzen", fullscreen: "Vollbild (F)",
+    },
+    it: {
+      lyrics: "Testo", expand: "Schermo intero", close: "Chiudi", none: "Nessun testo per questo brano",
+      loading: "Caricamento del testo…", unsynced: "Questo testo non è sincronizzato", save: "Salva in Brani che ti piacciono",
+      settings: "Impostazioni di Nebula",
+      secLook: "Aspetto", secHome: "Home", secBg: "Sfondo", secPanel: "Pannello destro", secLyrics: "Testo",
+      style: "Stile", styleHint: "Aurora v1: vetro viola, aurora violetta, titoli sfumati e linea luminosa sul player.",
+      styleNebula: "Nebula", styleAurora: "Aurora v1",
+      tone: "Tono", toneHint: "Quanto sono scuri lo sfondo e i pannelli.",
+      toneNormal: "Normale", toneDark: "Scuro", toneBlack: "OLED",
+      welcome: "Benvenuto", welcomeHint: "Un saluto con il tuo nome all'apertura di Spotify.",
+      calm: "Rispetta la riduzione del movimento", calmHint: "Disattiva le animazioni quando il sistema chiede meno movimento.",
+      homeHero: "Intestazione della Home", homeHeroHint: "La tua foto profilo e un saluto in cima alla Home.",
+      bg: "Sfondo", bgHint: "Dinamico: copertina in movimento, aurora che respira e stelle che brillano (come la v1).",
+      bgStatic: "Statico", bgDynamic: "Dinamico",
+      meteors: "Stelle cadenti", meteorsHint: "Ogni tanto una stella attraversa lo schermo.",
+      fx: "Effetti extra", fxHint: "Alone che respira e zoom lento sulle foto degli artisti.",
+      npv: "In riproduzione", npvHint: "Copertina con anello di avanzamento, oppure il video/canvas di Spotify se il brano ne ha uno.",
+      npvRing: "Copertina + anello", npvVideo: "Video / canvas",
+      useLyrics: "Testi Nebula", useLyricsHint: "Disattiva per usare i testi di Spotify o di un'altra estensione.",
+      panelLyrics: "Testo nel pannello destro", panelLyricsHint: "Testo sincronizzato sotto la copertina.",
+      karaoke: "Karaoke", karaokeHint: "Come si riempie la riga corrente mentre viene cantata.",
+      kLetter: "Per lettera", kWord: "Per parola", kOff: "Disattivato",
+      accent: "Colore d'accento", accentHint: "Bianco, oppure un colore preso dalla copertina per barre, anello ed evidenziazioni.",
+      accentWhite: "Bianco", accentCover: "Dalla copertina",
+      lyricsSize: "Dimensione del testo", lyricsSizeHint: "Dimensione dei testi Nebula.",
+      sizeS: "Piccola", sizeM: "Media", sizeL: "Grande",
+      reset: "Ripristina impostazioni", fullscreen: "Schermo intero (F)",
     },
   };
-  const t = (key) => (TEXT[lang()] ?? TEXT.en)[key];
+  const t = (key) => TEXT[lang()]?.[key] ?? TEXT.en[key];
 
   // ---------- Settings ----------
   const DEFAULTS = {
     style: "nebula",     // "nebula" | "aurora"
     tone: "normal",      // "normal" | "dark" | "black"
+    accent: "white",     // "white" | "cover"
     welcome: true,
     homeHero: true,
     bg: "dynamic",       // "static" | "dynamic"
@@ -126,6 +227,7 @@
     lyrics: true,        // Nebula lyrics instead of Spotify's
     panelLyrics: true,   // lyrics in the right panel
     karaoke: "letter",   // "letter" | "word" | "off"
+    lyricsSize: "m",     // "s" | "m" | "l"
     calm: false,         // follow the system "reduce motion" preference
   };
   const settings = (() => {
@@ -151,6 +253,8 @@
   const applySettings = () => {
     root.dataset.nebulaStyle = settings.style;
     root.dataset.nebulaTone = settings.tone;
+    root.dataset.nebulaAccent = settings.accent;
+    root.dataset.nebulaLsize = settings.lyricsSize;
     root.dataset.nebulaBg = settings.bg;
     root.dataset.nebulaFx = settings.fx;
     root.dataset.nebulaKaraoke = settings.karaoke;
@@ -161,6 +265,36 @@
   function calm() { return settings.calm && reduceMotion.matches; }
   applySettings();
   const fullFx = () => settings.fx === "full" && !calm();
+
+  // ---------- Shared DOM watcher ----------
+  // One observer for everything that has to re-mount itself when Spotify
+  // rebuilds a panel. Runs at most once per frame, and ignores the lyrics'
+  // own line changes.
+  const domWatchers = [];
+  let domFrame = 0;
+  const flushDom = () => {
+    domFrame = 0;
+    domWatchers.forEach((fn) => safe("mount", fn));
+  };
+  const ownMutation = (record) => record.target.nodeType === 1 && !!record.target.closest(".nl-viewport");
+  const onDomChange = (fn) => {
+    if (!domWatchers.length) {
+      new MutationObserver((records) => {
+        if (domFrame || records.every(ownMutation)) return;
+        domFrame = requestAnimationFrame(flushDom);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+    domWatchers.push(fn);
+  };
+
+  // ---------- Background window ----------
+  // The slow decorative loops pause while Spotify is not the focused window.
+  const setAway = (away) => {
+    if (away) root.dataset.nebulaAway = "";
+    else delete root.dataset.nebulaAway;
+  };
+  window.addEventListener("blur", () => setAway(true));
+  window.addEventListener("focus", () => setAway(false));
 
   // ---------- Material 3 shapes ----------
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -477,64 +611,87 @@
   function openSettings(S) {
     const panel = document.createElement("div");
     panel.className = "nebula-settings";
+    const fill = () => {
+      panel.textContent = "";
 
-    const section = (title) => {
-      const h = document.createElement("div");
-      h.className = "ns-section";
-      h.textContent = title;
-      panel.append(h);
-    };
-    const row = (label, hint, control) => {
-      const el = document.createElement("div");
-      el.className = "ns-row";
-      el.innerHTML = '<span class="ns-text"><span class="ns-label"></span><span class="ns-hint"></span></span>';
-      el.querySelector(".ns-label").textContent = label;
-      el.querySelector(".ns-hint").textContent = hint;
-      el.append(control);
-      panel.append(el);
-    };
-    const toggle = (key, on = true, off = false) => {
-      const input = document.createElement("input");
-      input.type = "checkbox";
-      input.className = "ns-switch";
-      input.checked = settings[key] === on;
-      input.addEventListener("change", () => saveSetting(key, input.checked ? on : off));
-      return input;
-    };
-    const choice = (key, options) => {
-      const seg = document.createElement("div");
-      seg.className = "ns-seg";
-      options.forEach(([value, label]) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.textContent = label;
-        b.classList.toggle("is-on", settings[key] === value);
-        b.addEventListener("click", () => {
-          saveSetting(key, value);
-          seg.querySelectorAll("button").forEach((x) => x.classList.toggle("is-on", x === b));
+      const section = (title) => {
+        const h = document.createElement("div");
+        h.className = "ns-section";
+        h.textContent = title;
+        panel.append(h);
+      };
+      const row = (label, hint, control) => {
+        const el = document.createElement("div");
+        el.className = "ns-row";
+        el.innerHTML = '<span class="ns-text"><span class="ns-label"></span><span class="ns-hint"></span></span>';
+        el.querySelector(".ns-label").textContent = label;
+        el.querySelector(".ns-hint").textContent = hint;
+        el.append(control);
+        panel.append(el);
+      };
+      const toggle = (key, on = true, off = false) => {
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.className = "ns-switch";
+        input.checked = settings[key] === on;
+        input.addEventListener("change", () => saveSetting(key, input.checked ? on : off));
+        return input;
+      };
+      const choice = (key, options) => {
+        const seg = document.createElement("div");
+        seg.className = "ns-seg";
+        options.forEach(([value, label]) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = label;
+          b.classList.toggle("is-on", settings[key] === value);
+          b.addEventListener("click", () => {
+            saveSetting(key, value);
+            seg.querySelectorAll("button").forEach((x) => x.classList.toggle("is-on", x === b));
+          });
+          seg.append(b);
         });
-        seg.append(b);
-      });
-      return seg;
-    };
+        return seg;
+      };
 
-    section(t("secLook"));
-    row(t("style"), t("styleHint"), choice("style", [["nebula", t("styleNebula")], ["aurora", t("styleAurora")]]));
-    row(t("tone"), t("toneHint"), choice("tone", [["normal", t("toneNormal")], ["dark", t("toneDark")], ["black", t("toneBlack")]]));
-    row(t("calm"), t("calmHint"), toggle("calm"));
-    section(t("secHome"));
-    row(t("welcome"), t("welcomeHint"), toggle("welcome"));
-    row(t("homeHero"), t("homeHeroHint"), toggle("homeHero"));
-    section(t("secBg"));
-    row(t("bg"), t("bgHint"), choice("bg", [["static", t("bgStatic")], ["dynamic", t("bgDynamic")]]));
-    row(t("meteors"), t("meteorsHint"), toggle("meteors"));
-    row(t("fx"), t("fxHint"), toggle("fx", "full", "lite"));
-    section(t("secPanel"));
-    row(t("npv"), t("npvHint"), choice("npv", [["ring", t("npvRing")], ["video", t("npvVideo")]]));
-    row(t("panelLyrics"), t("panelLyricsHint"), toggle("panelLyrics"));
-    section(t("secLyrics"));
-    row(t("useLyrics"), t("useLyricsHint"), toggle("lyrics"));
-    row(t("karaoke"), t("karaokeHint"), choice("karaoke", [["letter", t("kLetter")], ["word", t("kWord")], ["off", t("kOff")]]));
+      section(t("secLook"));
+      row(t("style"), t("styleHint"), choice("style", [["nebula", t("styleNebula")], ["aurora", t("styleAurora")]]));
+      row(t("tone"), t("toneHint"), choice("tone", [["normal", t("toneNormal")], ["dark", t("toneDark")], ["black", t("toneBlack")]]));
+      row(t("accent"), t("accentHint"), choice("accent", [["white", t("accentWhite")], ["cover", t("accentCover")]]));
+      row(t("calm"), t("calmHint"), toggle("calm"));
+      section(t("secHome"));
+      row(t("welcome"), t("welcomeHint"), toggle("welcome"));
+      row(t("homeHero"), t("homeHeroHint"), toggle("homeHero"));
+      section(t("secBg"));
+      row(t("bg"), t("bgHint"), choice("bg", [["static", t("bgStatic")], ["dynamic", t("bgDynamic")]]));
+      row(t("meteors"), t("meteorsHint"), toggle("meteors"));
+      row(t("fx"), t("fxHint"), toggle("fx", "full", "lite"));
+      section(t("secPanel"));
+      row(t("npv"), t("npvHint"), choice("npv", [["ring", t("npvRing")], ["video", t("npvVideo")]]));
+      row(t("panelLyrics"), t("panelLyricsHint"), toggle("panelLyrics"));
+      section(t("secLyrics"));
+      row(t("useLyrics"), t("useLyricsHint"), toggle("lyrics"));
+      row(t("karaoke"), t("karaokeHint"), choice("karaoke", [["letter", t("kLetter")], ["word", t("kWord")], ["off", t("kOff")]]));
+      row(t("lyricsSize"), t("lyricsSizeHint"), choice("lyricsSize", [["s", t("sizeS")], ["m", t("sizeM")], ["l", t("sizeL")]]));
+
+      const foot = document.createElement("div");
+      foot.className = "ns-foot";
+      const version = document.createElement("span");
+      version.textContent = `Nebula ${VERSION}`;
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "ns-reset";
+      reset.textContent = t("reset");
+      reset.addEventListener("click", () => {
+        Object.keys(DEFAULTS).forEach((key) => {
+          if (settings[key] !== DEFAULTS[key]) saveSetting(key, DEFAULTS[key]);
+        });
+        fill();
+      });
+      foot.append(version, reset);
+      panel.append(foot);
+    };
+    fill();
 
     S.PopupModal.display({ title: t("settings"), content: panel, isLarge: true });
   }
@@ -542,7 +699,6 @@
   // ---------- Home header ----------
   function createHomeHero(S) {
     let el = null;
-    let frame = 0;
 
     const build = async () => {
       el = document.createElement("section");
@@ -569,7 +725,6 @@
     };
 
     const mount = () => {
-      frame = 0;
       if (!settings.homeHero) {
         el?.remove();
         return;
@@ -583,8 +738,7 @@
       home.prepend(el);
     };
 
-    new MutationObserver(() => { frame ||= requestAnimationFrame(mount); })
-      .observe(document.body, { childList: true, subtree: true });
+    onDomChange(mount);
     settingListeners.push((key) => { if (key === "homeHero") mount(); });
     mount();
   }
@@ -869,6 +1023,7 @@
 
     settingListeners.push((key) => {
       if (key === "karaoke") { views.forEach((v) => v.render(data)); run(); }
+      if (key === "lyricsSize") requestAnimationFrame(() => views.forEach((v) => v.refresh()));
       if (["lyrics", "panelLyrics", "npv"].includes(key)) panel.update();
       if (key === "lyrics" && !settings.lyrics) closeFull();
     });
@@ -1041,11 +1196,15 @@
       el.lang = spotifyLocale();
       el.innerHTML = `
         <button class="nl-close" type="button"></button>
+        <button class="nl-fs" type="button"></button>
         <div class="nl-stage">
           <aside class="nl-now">
             <div class="nl-cover"><img alt=""></div>
             <div class="nl-meta"><div class="nl-title"></div><div class="nl-artist"></div></div>
-            <div class="nl-progress"><div class="nl-progress-fill"></div></div>
+            <div class="nl-seek">
+              <div class="nl-progress"><div class="nl-progress-track"><div class="nl-progress-fill"></div></div></div>
+              <div class="nl-times"><span class="nl-elapsed"></span><span class="nl-total"></span></div>
+            </div>
             <div class="nl-controls">
               <button class="nl-btn" data-act="back" type="button"></button>
               <button class="nl-btn nl-play" data-act="play" type="button"></button>
@@ -1060,6 +1219,70 @@
       q('[data-act="back"]').innerHTML = svg("skip-back");
       q('[data-act="next"]').innerHTML = svg("skip-forward");
       q(".nl-close").addEventListener("click", closeFull);
+      q(".nl-fs").setAttribute("aria-label", t("fullscreen"));
+      q(".nl-fs").title = t("fullscreen");
+      q(".nl-fs").addEventListener("click", toggleScreen);
+      const screenIcon = () => { q(".nl-fs").innerHTML = svg(document.fullscreenElement ? "minimize" : "fullscreen"); };
+      screenIcon();
+
+      // Seek bar: click or drag. The player is only told once, on release.
+      const bar = q(".nl-progress");
+      const fillEl = q(".nl-progress-fill");
+      const clock2 = (ms) => {
+        const s = Math.max(0, Math.floor(ms / 1000));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+      };
+      let shownTime = "";
+      const paint = (pos) => {
+        const dur = playerDur() || 1;
+        fillEl.style.transform = `scaleX(${Math.min(Math.max(pos / dur, 0), 1).toFixed(4)})`;
+        const label = `${clock2(pos)}|${clock2(dur)}`;
+        if (label === shownTime) return;
+        shownTime = label;
+        q(".nl-elapsed").textContent = clock2(pos);
+        q(".nl-total").textContent = clock2(dur);
+      };
+      let drag = null;
+      const dragPos = (e) => {
+        const r = bar.getBoundingClientRect();
+        let ratio = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+        if (getComputedStyle(bar).direction === "rtl") ratio = 1 - ratio;
+        return ratio * playerDur();
+      };
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || !playerDur()) return;
+        bar.setPointerCapture(e.pointerId);
+        bar.classList.add("is-dragging");
+        drag = dragPos(e);
+        paint(drag);
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (drag === null) return;
+        drag = dragPos(e);
+        paint(drag);
+      });
+      const drop = (commit) => {
+        if (drag === null) return;
+        const target = drag;
+        drag = null;
+        bar.classList.remove("is-dragging");
+        if (!commit) return;
+        S.Player.seek(Math.round(target));
+        setTimeout(() => { resync(true); views.forEach((v) => v.reset()); run(); }, 120);
+      };
+      bar.addEventListener("pointerup", () => drop(true));
+      bar.addEventListener("pointercancel", () => drop(false));
+
+      // Cinema mode: the pointer and corner buttons fade out after a pause.
+      let idleTimer = 0;
+      const wake = () => {
+        el.classList.remove("is-idle");
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => el.classList.add("is-idle"), 3000);
+      };
+      el.addEventListener("pointermove", wake, { passive: true });
+      el.addEventListener("pointerdown", wake, { passive: true });
+      wake();
       q(".nl-controls").addEventListener("click", (e) => {
         const act = e.target.closest("[data-act]")?.dataset.act;
         if (act === "back") S.Player.back();
@@ -1080,14 +1303,15 @@
           playState();
         },
         playState,
-        progress(pos) {
-          const dur = (playerDur() || 1);
-          q(".nl-progress-fill").style.transform = `scaleX(${Math.min(pos / dur, 1).toFixed(4)})`;
-        },
+        progress(pos) { if (drag === null) paint(pos); },
+        screenIcon,
+        dispose() { clearTimeout(idleTimer); },
       };
       document.body.append(el);
       root.dataset.nebulaLyrics = "";
       document.addEventListener("keydown", onKey);
+      document.addEventListener("fullscreenchange", screenIcon);
+      paint(playerPos());
       attach(full);
       visibility.forEach((fn) => fn(true));
     };
@@ -1097,20 +1321,41 @@
       const leaving = full;
       full = null;
       detach(leaving);
+      leaving.dispose();
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("fullscreenchange", leaving.screenIcon);
+      if (ownScreen && document.fullscreenElement) safe("exit fullscreen", () => document.exitFullscreen());
+      ownScreen = false;
       delete root.dataset.nebulaLyrics;
       leaving.el.classList.add("is-leaving");
       setTimeout(() => leaving.el.remove(), 280);
       visibility.forEach((fn) => fn(false));
     }
 
-    const onKey = (e) => { if (e.key === "Escape") closeFull(); };
+    // Real full screen (F or the corner button); left again when the lyrics close.
+    let ownScreen = false;
+    function toggleScreen() {
+      safe("fullscreen", () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+          ownScreen = false;
+        } else {
+          ownScreen = true;
+          document.documentElement.requestFullscreen()?.catch?.(() => { ownScreen = false; });
+        }
+      });
+    }
+
+    const onKey = (e) => {
+      if (e.key === "Escape") { closeFull(); return; }
+      if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.("input, textarea, [contenteditable]")) return;
+      if (e.key.toLowerCase() === "f") { e.preventDefault(); toggleScreen(); }
+    };
 
     // --- View: right panel
     const panel = (() => {
       let card = null;
       let view = null;
-      let frameId = 0;
 
       const build = () => {
         card = document.createElement("section");
@@ -1127,7 +1372,6 @@
       };
 
       const mount = () => {
-        frameId = 0;
         const widget = document.querySelector(".Root__right-sidebar .main-nowPlayingView-nowPlayingWidget") ||
           document.querySelector('.Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > div:first-child');
         if (!widget) {
@@ -1159,8 +1403,7 @@
         attach(view);
       };
 
-      new MutationObserver(() => { frameId ||= requestAnimationFrame(mount); })
-        .observe(document.body, { childList: true, subtree: true });
+      onDomChange(mount);
       mount();
       return { update: mount };
     })();

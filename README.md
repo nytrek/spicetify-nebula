@@ -6,8 +6,8 @@
 
 Snake progress bars · Apple Music style karaoke lyrics · Material 3 touches · A settings panel for everything
 
-[![Spicetify](https://img.shields.io/badge/Spicetify-2.40%2B-1ed760?style=flat-square)](https://spicetify.app)
-[![Spotify](https://img.shields.io/badge/Spotify-1.2.9x-1db954?style=flat-square&logo=spotify&logoColor=white)](https://www.spotify.com/download)
+[![Spicetify](https://img.shields.io/badge/Spicetify-2.46%2B-1ed760?style=flat-square)](https://spicetify.app)
+[![Spotify](https://img.shields.io/badge/Spotify-1.2.9x%20%E2%80%93%201.3.x-1db954?style=flat-square&logo=spotify&logoColor=white)](https://www.spotify.com/download)
 [![License](https://img.shields.io/badge/license-MIT-white?style=flat-square)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/nytrek/spicetify-nebula?style=flat-square&color=white)](https://github.com/nytrek/spicetify-nebula/stargazers)
 
@@ -54,6 +54,7 @@ It ships with its own lyrics view, a redesigned Now Playing panel and a settings
 - **Welcome screen.** A localized greeting with your name when Spotify opens, followed by a staggered entrance.
 - **Home header.** Your profile photo in a Material 3 "cookie" shape wrapped in a wavy ring.
 - **Two styles, three tones.** The clean *Nebula* look or the violet *Aurora v1*, in normal, dark or OLED black.
+- **Accent from the cover.** Keep the bars, ring and highlights white, or let them take a color from the current artwork.
 
 ### Lyrics
 
@@ -61,6 +62,8 @@ It ships with its own lyrics view, a redesigned Now Playing panel and a settings
 - **Karaoke.** The current line fills up letter by letter (or word by word), and held words grow and glow.
 - **In the right panel too.** Clean synced lyrics under the cover, one click away from full screen.
 - **Seek by clicking a line**, scroll freely with the wheel, and it snaps back after a few seconds.
+- **Full screen view with a seek bar.** Click or drag the bar, press <kbd>F</kbd> for real full screen, and the pointer and buttons fade away while you watch.
+- **Three text sizes.**
 - Uses Spotify's own lyrics, and can be turned off if you prefer another lyrics extension.
 
 ### Pages
@@ -72,7 +75,7 @@ Custom treatment for Home, playlists and albums, artist pages (the header photo 
 ## Installation
 
 > [!IMPORTANT]
-> Nebula needs [Spicetify](https://spicetify.app) and Spotify **1.2.9x** or newer.
+> Nebula needs [Spicetify](https://spicetify.app) and Spotify **1.2.9x** or newer. Spotify 1.3.x needs Spicetify **2.46** or newer.
 
 ### Marketplace
 
@@ -115,12 +118,13 @@ spicetify apply
 
 ## Settings
 
-Open your **profile menu → Nebula settings**. Changes apply instantly and are remembered.
+Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>). Changes apply instantly and are remembered, and **Reset to defaults** at the bottom brings everything back.
 
 | Section | Option | Choices | Default |
 | :-- | :-- | :-- | :-- |
 | Appearance | Style | Nebula · Aurora v1 | Nebula |
 | | Tone | Normal · Dark · OLED | Normal |
+| | Accent color | White · From cover | White |
 | | Respect reduced motion | On · Off | Off |
 | Home | Welcome | On · Off | On |
 | | Home header | On · Off | On |
@@ -131,6 +135,7 @@ Open your **profile menu → Nebula settings**. Changes apply instantly and are 
 | | Lyrics in right panel | On · Off | On |
 | Lyrics | Nebula lyrics | On · Off | On |
 | | Karaoke | By letter · By word · Off | By letter |
+| | Lyrics size | Small · Medium · Large | Medium |
 
 Everything is on by default. **Dynamic** background adds the moving cover, breathing aurora and twinkling stars, and **Extra effects** adds a breathing halo under the player and a slow zoom on artist photos. On older or low-power machines, set Background to *Static* and turn Extra effects off.
 
@@ -144,6 +149,7 @@ Nebula was profiled inside Spotify with Chromium traces:
 - **Almost nothing loops.** A running `transform` animation makes Spotify recompute hundreds of `IntersectionObserver`s every frame, so shooting stars only animate while they fly.
 - **Karaoke runs only while lyrics are visible and music is playing**, driven by a clock that never rewinds.
 - **Fixes a Spotify bug** where a hidden loading spinner spins forever and keeps the main thread busy while idle.
+- **Quiet in the background.** The slow background loops stand still while another window has the focus.
 
 The heavier effects (Dynamic background, Extra effects) can be turned off in the settings for low-power machines.
 
@@ -153,10 +159,10 @@ The heavier effects (Dynamic background, Extra effects) can be turned off in the
 
 | | |
 | :-- | :-- |
-| Spotify | 1.2.9x (tested on 1.2.96) |
-| Spicetify | 2.40 or newer (tested on 2.45) |
+| Spotify | 1.2.9x to 1.3.x (tested on 1.2.96, 1.3.4 and 1.3.8) |
+| Spicetify | 2.40 or newer; 2.46 or newer for Spotify 1.3.x |
 | Platforms | Linux, Windows, macOS |
-| Languages | Greeting in 18 languages; settings and lyrics UI in English, Spanish and Portuguese |
+| Languages | Greeting in 18 languages; settings and lyrics UI in English, Spanish, Portuguese, French, German and Italian |
 | Works with | Full App Display |
 
 Other lyrics extensions (Beautiful Lyrics, Spicy Lyrics, lyrics-plus) work too. Turn off **Nebula lyrics** to avoid two lyrics views.
