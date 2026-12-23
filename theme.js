@@ -971,8 +971,13 @@
       const p = playerPos();
       views.forEach((v) => v.progress?.(p));
       const est = clock.pos + (paused() ? 0 : performance.now() - clock.at);
-      if (Math.abs(p - est) > 1200) { resync(true); views.forEach((v) => v.reset()); run(); }
-      else if (p > est + 200) { resync(false); }
+      const drift = p - est;
+      if (Math.abs(drift) > 1200) { resync(true); views.forEach((v) => v.reset()); run(); }
+      // Playback is ahead of us: catch up and re-time the line being sung.
+      else if (drift > 200) { resync(false); views.forEach((v) => v.reset()); run(); }
+      // We ran ahead (the track stalled or started late): the clock holds still
+      // until playback catches up, so nothing rewinds and the next line is on time.
+      else if (drift < -200) { resync(false); run(); }
     };
 
     const onPlayPause = () => {
