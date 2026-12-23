@@ -80,6 +80,7 @@ Home, playlists, albums, artist pages, search, the queue, the Marketplace and [F
 
 ### And also
 
+- **Two layouts.** *Classic* keeps Spotify's shell; *Studio* moves Home, Search, Liked Songs and Recents into the sidebar with labels, rounds every panel and card, and makes the player bigger.
 - **Two styles, three tones.** The clean *Nebula* look or the violet *Aurora v1*, in normal, dark or OLED black.
 - **Accent from the cover.** Keep bars, ring and highlights white, or let them take a color from the artwork.
 - **Dynamic background.** Moving cover light, a breathing aurora, twinkling stars and the odd shooting star.
@@ -146,7 +147,8 @@ Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Al
 
 | Section | Option | Choices | Default |
 | :-- | :-- | :-- | :-- |
-| Appearance | Style | Nebula · Aurora v1 | Nebula |
+| Appearance | Layout | Classic · Studio | Classic |
+| | Style | Nebula · Aurora v1 | Nebula |
 | | Tone | Normal · Dark · OLED | Normal |
 | | Accent color | White · From cover | White |
 | | Respect reduced motion | On · Off | Off |

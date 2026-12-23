@@ -68,6 +68,9 @@
       accentWhite: "White", accentCover: "From cover",
       lyricsSize: "Lyrics size", lyricsSizeHint: "Text size of Nebula lyrics.",
       sizeS: "Small", sizeM: "Medium", sizeL: "Large",
+      layout: "Layout", layoutHint: "Studio: navigation in the sidebar, rounder panels and cards, a bigger player.",
+      layoutClassic: "Classic", layoutStudio: "Studio",
+      navHome: "Home", navSearch: "Search", navLiked: "Liked Songs", navRecents: "Recents",
       reset: "Reset to defaults", fullscreen: "Full screen (F)",
     },
     es: {
@@ -96,6 +99,9 @@
       accentWhite: "Blanco", accentCover: "De la portada",
       lyricsSize: "Tamaño de la letra", lyricsSizeHint: "Tamaño del texto en las letras Nebula.",
       sizeS: "Pequeño", sizeM: "Mediano", sizeL: "Grande",
+      layout: "Diseño", layoutHint: "Studio: navegación en la barra lateral, paneles y tarjetas más redondos y un reproductor más grande.",
+      layoutClassic: "Clásico", layoutStudio: "Studio",
+      navHome: "Inicio", navSearch: "Buscar", navLiked: "Tus me gusta", navRecents: "Recientes",
       reset: "Restablecer ajustes", fullscreen: "Pantalla completa (F)",
     },
     pt: {
@@ -124,6 +130,9 @@
       accentWhite: "Branco", accentCover: "Da capa",
       lyricsSize: "Tamanho da letra", lyricsSizeHint: "Tamanho do texto nas letras Nebula.",
       sizeS: "Pequeno", sizeM: "Médio", sizeL: "Grande",
+      layout: "Layout", layoutHint: "Studio: navegação na barra lateral, painéis e cartões mais arredondados e um player maior.",
+      layoutClassic: "Clássico", layoutStudio: "Studio",
+      navHome: "Início", navSearch: "Buscar", navLiked: "Músicas Curtidas", navRecents: "Recentes",
       reset: "Restaurar padrões", fullscreen: "Tela cheia (F)",
     },
     fr: {
@@ -152,6 +161,9 @@
       accentWhite: "Blanc", accentCover: "De la pochette",
       lyricsSize: "Taille des paroles", lyricsSizeHint: "Taille du texte des paroles Nebula.",
       sizeS: "Petite", sizeM: "Moyenne", sizeL: "Grande",
+      layout: "Disposition", layoutHint: "Studio : navigation dans la barre latérale, panneaux et cartes plus arrondis et un lecteur plus grand.",
+      layoutClassic: "Classique", layoutStudio: "Studio",
+      navHome: "Accueil", navSearch: "Rechercher", navLiked: "Titres likés", navRecents: "Récents",
       reset: "Réinitialiser les réglages", fullscreen: "Plein écran (F)",
     },
     de: {
@@ -180,6 +192,9 @@
       accentWhite: "Weiß", accentCover: "Vom Cover",
       lyricsSize: "Songtext-Größe", lyricsSizeHint: "Textgröße des Nebula-Songtexts.",
       sizeS: "Klein", sizeM: "Mittel", sizeL: "Groß",
+      layout: "Layout", layoutHint: "Studio: Navigation in der Seitenleiste, rundere Bereiche und Karten und ein größerer Player.",
+      layoutClassic: "Klassisch", layoutStudio: "Studio",
+      navHome: "Start", navSearch: "Suche", navLiked: "Lieblingssongs", navRecents: "Zuletzt gehört",
       reset: "Einstellungen zurücksetzen", fullscreen: "Vollbild (F)",
     },
     it: {
@@ -208,6 +223,9 @@
       accentWhite: "Bianco", accentCover: "Dalla copertina",
       lyricsSize: "Dimensione del testo", lyricsSizeHint: "Dimensione dei testi Nebula.",
       sizeS: "Piccola", sizeM: "Media", sizeL: "Grande",
+      layout: "Layout", layoutHint: "Studio: navigazione nella barra laterale, pannelli e schede più arrotondati e un player più grande.",
+      layoutClassic: "Classico", layoutStudio: "Studio",
+      navHome: "Home", navSearch: "Cerca", navLiked: "Brani che ti piacciono", navRecents: "Recenti",
       reset: "Ripristina impostazioni", fullscreen: "Schermo intero (F)",
     },
   };
@@ -215,6 +233,7 @@
 
   // ---------- Settings ----------
   const DEFAULTS = {
+    layout: "classic",   // "classic" | "studio" (sidebar navigation, rounder shapes)
     style: "nebula",     // "nebula" | "aurora"
     tone: "normal",      // "normal" | "dark" | "black"
     accent: "white",     // "white" | "cover"
@@ -252,6 +271,7 @@
     settingListeners.forEach((fn) => fn(key));
   };
   const applySettings = () => {
+    root.dataset.nebulaLayout = settings.layout;
     root.dataset.nebulaStyle = settings.style;
     root.dataset.nebulaTone = settings.tone;
     root.dataset.nebulaAccent = settings.accent;
@@ -583,6 +603,9 @@
     // --- Home header
     safe("home header", () => createHomeHero(S));
 
+    // --- Studio layout: navigation in the sidebar
+    safe("side nav", () => createSideNav(S));
+
     // --- Lyrics and Now Playing panel
     const hero = safe("now playing", () => createNowPlaying(S, { imageOf, t, playerPos, playerDur }));
     // Lyrics must not depend on the ring: if the panel breaks on a new Spotify,
@@ -661,6 +684,7 @@
       };
 
       section(t("secLook"));
+      row(t("layout"), t("layoutHint"), choice("layout", [["classic", t("layoutClassic")], ["studio", t("layoutStudio")]]));
       row(t("style"), t("styleHint"), choice("style", [["nebula", t("styleNebula")], ["aurora", t("styleAurora")]]));
       row(t("tone"), t("toneHint"), choice("tone", [["normal", t("toneNormal")], ["dark", t("toneDark")], ["black", t("toneBlack")]]));
       row(t("accent"), t("accentHint"), choice("accent", [["white", t("accentWhite")], ["cover", t("accentCover")]]));
@@ -746,6 +770,91 @@
 
     onDomChange(mount);
     settingListeners.push((key) => { if (key === "homeHero") mount(); });
+    mount();
+  }
+
+  // ---------- Studio layout: sidebar navigation ----------
+  // Home, Search and friends as labelled entries above the library, and the
+  // Nebula settings at the bottom. Only mounted while the Studio layout is on.
+  function createSideNav(S) {
+    const icon = (body) =>
+      `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+    const ITEMS = [
+      { id: "home", path: "/", label: "navHome", icon: '<path d="M4 10.6 12 4l8 6.6V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>' },
+      { id: "search", path: "/search", label: "navSearch", icon: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>' },
+      { id: "liked", path: "/collection/tracks", label: "navLiked", icon: '<path d="M12 20s-7.5-4.7-7.5-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.5C19.5 15.3 12 20 12 20z"/>' },
+      { id: "recents", path: "/genre/recently-played", label: "navRecents", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>' },
+    ];
+    const SETTINGS_ICON = '<path d="M5 7h8M18 7h1M5 17h1M11 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/>';
+
+    const button = (id, label, body) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nn-item";
+      b.dataset.id = id;
+      b.title = label;
+      b.innerHTML = `${icon(body)}<span class="nn-label"></span>`;
+      b.querySelector(".nn-label").textContent = label;
+      return b;
+    };
+
+    let nav = null;
+    let foot = null;
+    const build = () => {
+      nav = document.createElement("div");
+      nav.className = "nebula-nav";
+      ITEMS.forEach((item) => {
+        const b = button(item.id, t(item.label), item.icon);
+        b.addEventListener("click", () => {
+          S.Platform.History.push(item.path);
+          if (item.id === "search") {
+            setTimeout(() => document.querySelector(".Root__globalNav form input")?.focus(), 60);
+          }
+        });
+        nav.append(b);
+      });
+      foot = document.createElement("div");
+      foot.className = "nebula-nav-foot";
+      const b = button("settings", t("settings"), SETTINGS_ICON);
+      b.addEventListener("click", () => { if (S.PopupModal?.display) openSettings(S); });
+      foot.append(b);
+    };
+
+    const activeId = () => {
+      const path = S.Platform.History?.location?.pathname ?? "";
+      if (path === "/") return "home";
+      return ITEMS.find((item) => item.path !== "/" && path.startsWith(item.path))?.id ?? "";
+    };
+
+    let shownActive = null;
+    let shownNarrow = null;
+    const mount = () => {
+      if (settings.layout !== "studio") {
+        nav?.remove();
+        foot?.remove();
+        return;
+      }
+      const host = document.querySelector(".Root__nav-bar .main-navBar-mainNav");
+      if (!host) return;
+      if (!nav) build();
+      if (nav.parentElement !== host || host.firstElementChild !== nav) host.prepend(nav);
+      if (foot.parentElement !== host || host.lastElementChild !== foot) host.append(foot);
+      // Classes only change when the value does: this runs on every DOM change.
+      const narrow = host.clientWidth < 140;
+      if (narrow !== shownNarrow) {
+        shownNarrow = narrow;
+        nav.classList.toggle("is-narrow", narrow);
+        foot.classList.toggle("is-narrow", narrow);
+      }
+      const active = activeId();
+      if (active !== shownActive) {
+        shownActive = active;
+        nav.querySelectorAll(".nn-item").forEach((b) => b.classList.toggle("is-active", b.dataset.id === active));
+      }
+    };
+
+    onDomChange(mount);
+    settingListeners.push((key) => { if (key === "layout") mount(); });
     mount();
   }
 

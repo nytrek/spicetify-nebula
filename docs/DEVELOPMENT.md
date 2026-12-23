@@ -17,7 +17,7 @@
 | `--np-accent`, `--np-c1…c3` | Colors extracted from the cover |
 | `data-np-state` | `playing` · `paused` |
 | `data-nebula-ready` | Set when the welcome screen ends; panels animate in |
-| `data-nebula-style`, `-tone`, `-accent`, `-bg`, `-fx`, `-karaoke`, `-lsize` | Current settings |
+| `data-nebula-layout`, `-style`, `-tone`, `-accent`, `-bg`, `-fx`, `-karaoke`, `-lsize` | Current settings |
 | `--accent` | White, or a color from the cover when Accent color is *From cover* |
 | `data-nebula-away` | Another window has the focus; decorative loops pause |
 | `data-nebula-npv`, `data-nebula-lyrics` | Custom Now Playing panel active · full-screen lyrics open |

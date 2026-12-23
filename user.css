@@ -2387,6 +2387,197 @@ html[data-nebula-accent="cover"] {
 html[data-nebula-lsize="s"] { --nl-scale: .82; }
 html[data-nebula-lsize="l"] { --nl-scale: 1.18; }
 
+/* ---------- Studio layout ---------- */
+/* An alternative shell (Layout setting): navigation lives in the sidebar with
+   labels, shapes are rounder and the player is bigger. Everything is scoped
+   to the attribute, so the Classic layout is untouched. */
+.nebula-nav,
+.nebula-nav-foot { display: none; }
+
+html[data-nebula-layout="studio"] {
+  --r-panel: 26px;
+  --r-card:  18px;
+  --r-item:  12px;
+  --r-art:   16px;
+}
+
+/* Sidebar: our entries, then Spotify's library, then the settings entry. */
+html[data-nebula-layout="studio"] .Root__nav-bar .main-navBar-mainNav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+html[data-nebula-layout="studio"] .Root__nav-bar .main-yourLibraryX-entryPoints {
+  flex: 1 1 0;
+  min-height: 0;
+}
+html[data-nebula-layout="studio"] .nebula-nav {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 10px;
+  padding: 12px 0 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+html[data-nebula-layout="studio"] .nebula-nav-foot {
+  display: block;
+  flex: none;
+  margin: 0 10px;
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--hairline);
+}
+.nn-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink-2);
+  font: 600 15px/1 var(--nebula-font);
+  letter-spacing: -.005em;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color .13s ease, color .13s ease, transform .16s var(--ease-spring);
+}
+.nn-item svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  transition: color .13s ease, --accent 1.6s ease;
+}
+.nn-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nn-item:hover {
+  background-color: var(--tint-1);
+  color: #fff;
+}
+.nn-item:active { transform: scale(.97); }
+.nn-item.is-active {
+  background-color: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--hairline-2), inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: #fff;
+}
+.nn-item.is-active svg {
+  color: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.is-narrow .nn-item {
+  justify-content: center;
+  padding: 0;
+}
+.is-narrow .nn-label { display: none; }
+html[data-nebula-layout="studio"] :is(.nebula-nav, .nebula-nav-foot).is-narrow { margin-inline: 8px; }
+
+/* Top bar: Home is in the sidebar now; the search field takes the room. */
+html[data-nebula-layout="studio"] .main-globalNav-searchContainer > .main-globalNav-link-icon {
+  display: none;
+}
+html[data-nebula-layout="studio"] .main-globalNav-searchContainer {
+  flex: 0 1 min(620px, 44vw);
+  max-width: none;
+}
+html[data-nebula-layout="studio"] .main-globalNav-searchInputSection {
+  flex: 1 1 auto;
+  max-width: none;
+}
+html[data-nebula-layout="studio"] .main-globalNav-searchInputContainer { width: 100%; }
+html[data-nebula-layout="studio"] .main-globalNav-historyButtons {
+  padding: 0 4px;
+  border-radius: 999px;
+}
+
+/* Home: the greeting becomes the page title. */
+html[data-nebula-layout="studio"] .nebula-home-hero {
+  gap: 18px;
+  margin: 4px 0 20px;
+}
+html[data-nebula-layout="studio"] .nhh-avatar {
+  width: 68px;
+  height: 68px;
+}
+html[data-nebula-layout="studio"] .nhh-text {
+  display: flex;
+  flex-direction: column;
+}
+html[data-nebula-layout="studio"] .nhh-greet {
+  color: #fff;
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.05;
+  text-transform: none;
+}
+html[data-nebula-layout="studio"] .nhh-name {
+  order: 2;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Shortcuts: taller, the cover inset and rounded, the play button always there. */
+html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) > div {
+  grid-auto-rows: 64px;
+  gap: 10px;
+}
+html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) [draggable="true"]:has(> a) {
+  height: 100%;
+  align-items: center;
+}
+html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) [draggable="true"] > a:first-child {
+  margin: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) .main-playButton-PlayButton button > span {
+  opacity: 1 !important;
+  background-color: var(--ui-accent) !important;
+  transition: --ui-accent 1.6s ease;
+}
+html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) .main-playButton-PlayButton {
+  pointer-events: auto;
+}
+html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) [draggable="true"] > a:first-child + div {
+  padding-inline-end: 52px;
+}
+
+/* Cards and rows. */
+html[data-nebula-layout="studio"] :is(.main-card-card, .main-card-cardContainer) {
+  padding: 10px;
+}
+html[data-nebula-layout="studio"] .main-trackList-trackListRow {
+  border-radius: var(--r-item);
+}
+
+/* Player dock: bigger, with a round accent play button. */
+html[data-nebula-layout="studio"] .main-nowPlayingBar-nowPlayingBar {
+  height: 88px !important;
+  padding-inline: 14px 20px;
+  border-radius: 30px;
+}
+html[data-nebula-layout="studio"] .Root__now-playing-bar { min-height: 96px; }
+html[data-nebula-layout="studio"] .player-controls__buttons { gap: 14px; }
+html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="control-button-playpause"] {
+  zoom: 1.32;
+  border-radius: 50% !important;
+}
+html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="control-button-playpause"] > span {
+  background-color: var(--ui-accent) !important;
+  box-shadow: 0 6px 20px -6px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
 /* ---------- Background window ---------- */
 /* While another window has the focus, the slow decorative loops stand still. */
 html[data-nebula-away][data-nebula-bg="dynamic"] :is(body, .Root, .Root__main-view)::before,
