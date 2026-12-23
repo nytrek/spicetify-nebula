@@ -1730,14 +1730,148 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   width: 15px;
   height: 15px;
 }
+/* A soft dark vignette so the lyrics stay readable over pale covers. */
+#nebula-lyrics::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 90% at 70% 50%, rgba(8, 8, 14, .34), rgba(8, 8, 14, .58) 100%);
+  pointer-events: none;
+}
+.nl-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nl-names {
+  flex: 1;
+  min-width: 0;
+}
+.nl-btn.nl-like {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+.nl-btn.nl-like.is-on {
+  color: var(--accent);
+  background: rgba(255, 255, 255, .16);
+}
+.nl-btn.nl-ghost {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  color: var(--ink-2);
+  background: none;
+  box-shadow: none;
+}
+.nl-btn.nl-ghost svg {
+  width: 16px;
+  height: 16px;
+}
+.nl-btn.nl-ghost:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+}
+.nl-btn.nl-ghost.is-on {
+  color: var(--accent);
+}
+.nl-btn.nl-ghost.is-on::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.nl-controls {
+  gap: 12px;
+}
+/* What plays next, under the controls. */
+.nl-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .07);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  contain: content;
+}
+.nl-next[hidden] {
+  display: none;
+}
+.nl-next img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+.nl-next > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.nl-next-label {
+  color: var(--ink-3);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.nl-next-title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Text size: small A, big A. */
+.nl-size {
+  position: absolute;
+  top: 24px;
+  right: 124px;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  font: 700 11px/40px var(--nebula-font);
+  background: var(--nl-glass);
+  box-shadow: var(--nl-edge);
+  cursor: pointer;
+}
+.nl-size span:last-child {
+  font-size: 16px;
+}
+.nl-size:hover {
+  transform: scale(1.06);
+}
+.nl-size:dir(rtl) { right: auto; left: 124px; }
+@media (max-height: 760px) {
+  .nl-next { display: none; }
+}
+
 /* Cinema mode: after a few seconds without the pointer, only the song is left. */
-#nebula-lyrics :is(.nl-close, .nl-fs) {
+#nebula-lyrics :is(.nl-close, .nl-fs, .nl-size) {
   transition: background-color .15s ease, transform .15s var(--ease-out), opacity .4s ease;
 }
 #nebula-lyrics.is-idle {
   cursor: none;
 }
-#nebula-lyrics.is-idle :is(.nl-close, .nl-fs):not(:focus-visible) {
+#nebula-lyrics.is-idle :is(.nl-close, .nl-fs, .nl-size):not(:focus-visible) {
   opacity: 0;
 }
 
@@ -2975,4 +3109,15 @@ html[data-nebula-calm] :is(.main-card-card, .main-card-cardContainer):hover,
 html[data-nebula-calm] :is(.main-card-card, .main-card-cardContainer):focus-within,
 html[data-nebula-calm] .view-homeShortcutsGrid-shortcut:hover,
 html[data-nebula-calm] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) div:has(> [draggable="true"]):hover { transform: none;
+}
+
+/* ---------- Hide promotions (setting, on by default) ----------
+   Only invitations and notices; nothing that plays or manages music. */
+html[data-nebula-clean] #queue-panel > button,
+html[data-nebula-clean] #queue-panel > div > div:has(> div > button[data-encore-id="buttonPrimary"]),
+html[data-nebula-clean] [data-testid="upgrade-button"],
+html[data-nebula-clean] .main-topBar-UpgradeButton,
+html[data-nebula-clean] .Root__top-bar a[href="/download"],
+html[data-nebula-clean] .Root__globalNav a[href="/download"] {
+  display: none !important;
 }

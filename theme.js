@@ -67,6 +67,8 @@
       accent: "Accent color", accentHint: "White, or a color taken from the cover for bars, ring and highlights.",
       accentWhite: "White", accentCover: "From cover",
       lyricsSize: "Lyrics size", lyricsSizeHint: "Text size of Nebula lyrics.",
+      upNext: "Up next", textSize: "Text size", like: "Save to Liked Songs", shuffle: "Shuffle", repeat: "Repeat",
+      clean: "Hide promotions", cleanHint: "Hides the Jam invite, the recommendations notice and upgrade or install buttons.",
       sizeS: "Small", sizeM: "Medium", sizeL: "Large",
       layout: "Layout", layoutHint: "Studio: navigation in the sidebar, rounder panels and cards, a bigger player.",
       layoutClassic: "Classic", layoutStudio: "Studio",
@@ -98,6 +100,8 @@
       accent: "Color de acento", accentHint: "Blanco, o un color sacado de la portada para barras, anillo y resaltados.",
       accentWhite: "Blanco", accentCover: "De la portada",
       lyricsSize: "Tamaño de la letra", lyricsSizeHint: "Tamaño del texto en las letras Nebula.",
+      upNext: "A continuación", textSize: "Tamaño del texto", like: "Guardar en Tus me gusta", shuffle: "Aleatorio", repeat: "Repetir",
+      clean: "Ocultar promociones", cleanHint: "Oculta la invitación a Jam, el aviso de recomendaciones y los botones de mejorar plan o instalar.",
       sizeS: "Pequeño", sizeM: "Mediano", sizeL: "Grande",
       layout: "Diseño", layoutHint: "Studio: navegación en la barra lateral, paneles y tarjetas más redondos y un reproductor más grande.",
       layoutClassic: "Clásico", layoutStudio: "Studio",
@@ -129,6 +133,8 @@
       accent: "Cor de destaque", accentHint: "Branco, ou uma cor tirada da capa para barras, anel e destaques.",
       accentWhite: "Branco", accentCover: "Da capa",
       lyricsSize: "Tamanho da letra", lyricsSizeHint: "Tamanho do texto nas letras Nebula.",
+      upNext: "A seguir", textSize: "Tamanho do texto", like: "Salvar em Músicas Curtidas", shuffle: "Aleatório", repeat: "Repetir",
+      clean: "Ocultar promoções", cleanHint: "Oculta o convite para Jam, o aviso de recomendações e os botões de upgrade ou instalação.",
       sizeS: "Pequeno", sizeM: "Médio", sizeL: "Grande",
       layout: "Layout", layoutHint: "Studio: navegação na barra lateral, painéis e cartões mais arredondados e um player maior.",
       layoutClassic: "Clássico", layoutStudio: "Studio",
@@ -160,6 +166,8 @@
       accent: "Couleur d'accent", accentHint: "Blanc, ou une couleur tirée de la pochette pour les barres, l'anneau et les mises en avant.",
       accentWhite: "Blanc", accentCover: "De la pochette",
       lyricsSize: "Taille des paroles", lyricsSizeHint: "Taille du texte des paroles Nebula.",
+      upNext: "À suivre", textSize: "Taille du texte", like: "Ajouter aux Titres likés", shuffle: "Aléatoire", repeat: "Répéter",
+      clean: "Masquer les promotions", cleanHint: "Masque l'invitation Jam, l'avis sur les recommandations et les boutons d'abonnement ou d'installation.",
       sizeS: "Petite", sizeM: "Moyenne", sizeL: "Grande",
       layout: "Disposition", layoutHint: "Studio : navigation dans la barre latérale, panneaux et cartes plus arrondis et un lecteur plus grand.",
       layoutClassic: "Classique", layoutStudio: "Studio",
@@ -191,6 +199,8 @@
       accent: "Akzentfarbe", accentHint: "Weiß oder eine Farbe aus dem Cover für Leisten, Ring und Hervorhebungen.",
       accentWhite: "Weiß", accentCover: "Vom Cover",
       lyricsSize: "Songtext-Größe", lyricsSizeHint: "Textgröße des Nebula-Songtexts.",
+      upNext: "Als Nächstes", textSize: "Textgröße", like: "Zu Lieblingssongs hinzufügen", shuffle: "Zufallswiedergabe", repeat: "Wiederholen",
+      clean: "Werbung ausblenden", cleanHint: "Blendet die Jam-Einladung, den Empfehlungshinweis und Upgrade- oder Installationsbuttons aus.",
       sizeS: "Klein", sizeM: "Mittel", sizeL: "Groß",
       layout: "Layout", layoutHint: "Studio: Navigation in der Seitenleiste, rundere Bereiche und Karten und ein größerer Player.",
       layoutClassic: "Klassisch", layoutStudio: "Studio",
@@ -222,6 +232,8 @@
       accent: "Colore d'accento", accentHint: "Bianco, oppure un colore preso dalla copertina per barre, anello ed evidenziazioni.",
       accentWhite: "Bianco", accentCover: "Dalla copertina",
       lyricsSize: "Dimensione del testo", lyricsSizeHint: "Dimensione dei testi Nebula.",
+      upNext: "A seguire", textSize: "Dimensione del testo", like: "Salva in Brani che ti piacciono", shuffle: "Casuale", repeat: "Ripeti",
+      clean: "Nascondi promozioni", cleanHint: "Nasconde l'invito a Jam, l'avviso sui consigli e i pulsanti di upgrade o installazione.",
       sizeS: "Piccola", sizeM: "Media", sizeL: "Grande",
       layout: "Layout", layoutHint: "Studio: navigazione nella barra laterale, pannelli e schede più arrotondati e un player più grande.",
       layoutClassic: "Classico", layoutStudio: "Studio",
@@ -247,6 +259,7 @@
     panelLyrics: true,   // lyrics in the right panel
     karaoke: "letter",   // "letter" | "word" | "off"
     lyricsSize: "m",     // "s" | "m" | "l"
+    clean: true,         // hide Spotify's promotions
     calm: false,         // follow the system "reduce motion" preference
   };
   const settings = (() => {
@@ -279,6 +292,8 @@
     root.dataset.nebulaBg = settings.bg;
     root.dataset.nebulaFx = settings.fx;
     root.dataset.nebulaKaraoke = settings.karaoke;
+    if (settings.clean) root.dataset.nebulaClean = "";
+    else delete root.dataset.nebulaClean;
     if (calm()) root.dataset.nebulaCalm = "";
     else delete root.dataset.nebulaCalm;
   };
@@ -694,6 +709,7 @@
       row(t("tone"), t("toneHint"), choice("tone", [["frost", t("toneFrost")], ["normal", t("toneNormal")], ["dark", t("toneDark")], ["black", t("toneBlack")]]));
       row(t("accent"), t("accentHint"), choice("accent", [["white", t("accentWhite")], ["cover", t("accentCover")]]));
       row(t("calm"), t("calmHint"), toggle("calm"));
+      row(t("clean"), t("cleanHint"), toggle("clean"));
       section(t("secHome"));
       row(t("welcome"), t("welcomeHint"), toggle("welcome"));
       row(t("homeHero"), t("homeHeroHint"), toggle("homeHero"));
@@ -1434,19 +1450,26 @@
       el.innerHTML = `
         <button class="nl-close" type="button"></button>
         <button class="nl-fs" type="button"></button>
+        <button class="nl-size" type="button"><span>A</span><span>A</span></button>
         <div class="nl-stage">
           <aside class="nl-now">
             <div class="nl-cover"><img alt=""></div>
-            <div class="nl-meta"><div class="nl-title"></div><div class="nl-artist"></div></div>
+            <div class="nl-meta">
+              <div class="nl-names"><div class="nl-title"></div><div class="nl-artist"></div></div>
+              <button class="nl-btn nl-like" data-act="like" type="button"></button>
+            </div>
             <div class="nl-seek">
               <div class="nl-progress"><div class="nl-progress-track"><div class="nl-progress-fill"></div></div></div>
               <div class="nl-times"><span class="nl-elapsed"></span><span class="nl-total"></span></div>
             </div>
             <div class="nl-controls">
+              <button class="nl-btn nl-ghost" data-act="shuffle" type="button"></button>
               <button class="nl-btn" data-act="back" type="button"></button>
               <button class="nl-btn nl-play" data-act="play" type="button"></button>
               <button class="nl-btn" data-act="next" type="button"></button>
+              <button class="nl-btn nl-ghost" data-act="repeat" type="button"></button>
             </div>
+            <div class="nl-next" hidden><img alt=""><div><span class="nl-next-label"></span><span class="nl-next-title"></span></div></div>
           </aside>
           <section class="nl-viewport"></section>
         </div>`;
@@ -1456,6 +1479,14 @@
       q('[data-act="back"]').innerHTML = svg("skip-back");
       q('[data-act="next"]').innerHTML = svg("skip-forward");
       q(".nl-close").addEventListener("click", closeFull);
+      q('[data-act="shuffle"]').innerHTML = svg("shuffle");
+      q('[data-act="shuffle"]').setAttribute("aria-label", t("shuffle"));
+      q('[data-act="repeat"]').setAttribute("aria-label", t("repeat"));
+      q('[data-act="like"]').setAttribute("aria-label", t("like"));
+      q(".nl-next-label").textContent = t("upNext");
+      q(".nl-size").setAttribute("aria-label", t("textSize"));
+      q(".nl-size").title = t("textSize");
+      q(".nl-size").addEventListener("click", () => cycleSize(1));
       q(".nl-fs").setAttribute("aria-label", t("fullscreen"));
       q(".nl-fs").title = t("fullscreen");
       q(".nl-fs").addEventListener("click", toggleScreen);
@@ -1519,11 +1550,38 @@
       el.addEventListener("pointermove", wake, { passive: true });
       el.addEventListener("pointerdown", wake, { passive: true });
       wake();
-      q(".nl-controls").addEventListener("click", (e) => {
+      // Shuffle, repeat, like and the next track are read back from the player
+      // a moment after a click, because Spotify applies them asynchronously.
+      const modes = () => safe("lyrics modes", () => {
+        const repeat = S.Player.getRepeat?.() ?? 0;
+        q('[data-act="shuffle"]').classList.toggle("is-on", !!S.Player.getShuffle?.());
+        q('[data-act="repeat"]').classList.toggle("is-on", repeat > 0);
+        q('[data-act="repeat"]').innerHTML = svg(repeat === 2 ? "repeat-once" : "repeat");
+        const liked = !!S.Player.getHeart?.();
+        q('[data-act="like"]').classList.toggle("is-on", liked);
+        q('[data-act="like"]').innerHTML = svg(liked ? "heart-active" : "heart");
+        const md = S.Queue?.nextTracks?.find((n) => !n.removed?.length && !n.blocked?.length)?.contextTrack?.metadata;
+        const next = q(".nl-next");
+        next.hidden = !md?.title;
+        if (md?.title) {
+          const title = md.artist_name ? `${md.title} · ${md.artist_name}` : md.title;
+          if (q(".nl-next-title").textContent !== title) q(".nl-next-title").textContent = title;
+          const img = (md.image_small_url || md.image_url || "").replace(/^spotify:image:/, "https://i.scdn.co/image/");
+          if (q(".nl-next img").getAttribute("src") !== img) q(".nl-next img").src = img;
+        }
+      });
+      let modesTimer = 0;
+      const modesSoon = () => { clearTimeout(modesTimer); modesTimer = setTimeout(modes, 350); };
+      q(".nl-now").addEventListener("click", (e) => {
         const act = e.target.closest("[data-act]")?.dataset.act;
+        if (!act) return;
         if (act === "back") S.Player.back();
         if (act === "next") S.Player.next();
         if (act === "play") S.Player.togglePlay();
+        if (act === "shuffle") S.Player.toggleShuffle?.();
+        if (act === "repeat") S.Player.toggleRepeat?.();
+        if (act === "like") S.Player.toggleHeart?.();
+        modesSoon();
       });
 
       const lines = createLines(q(".nl-viewport"), { anchorRatio: 0.34 });
@@ -1537,11 +1595,13 @@
           q(".nl-title").textContent = item.name || item.metadata?.title || "";
           q(".nl-artist").textContent = item.artists?.map((a) => a.name).join(", ") || item.metadata?.artist_name || "";
           playState();
+          modes();
+          modesSoon();
         },
-        playState,
+        playState() { playState(); modesSoon(); },
         progress(pos) { if (drag === null) paint(pos); },
         screenIcon,
-        dispose() { clearTimeout(idleTimer); },
+        dispose() { clearTimeout(idleTimer); clearTimeout(modesTimer); },
       };
       document.body.append(el);
       root.dataset.nebulaLyrics = "";
@@ -1582,10 +1642,29 @@
       });
     }
 
+    const SIZES = ["s", "m", "l"];
+    const cycleSize = (step, wrap = true) => {
+      const i = SIZES.indexOf(settings.lyricsSize);
+      // The corner button wraps around; the + and - keys stop at the ends.
+      const next = wrap ? (i + step + SIZES.length) % SIZES.length : Math.min(Math.max(i + step, 0), SIZES.length - 1);
+      if (SIZES[next] !== settings.lyricsSize) saveSetting("lyricsSize", SIZES[next]);
+    };
     const onKey = (e) => {
       if (e.key === "Escape") { closeFull(); return; }
       if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest?.("input, textarea, [contenteditable]")) return;
-      if (e.key.toLowerCase() === "f") { e.preventDefault(); toggleScreen(); }
+      const key = e.key.toLowerCase();
+      if (key === "f") { e.preventDefault(); toggleScreen(); }
+      // Arrows jump five seconds; + and - change the text size.
+      if (key === "arrowleft" || key === "arrowright") {
+        e.preventDefault();
+        const rtl = getComputedStyle(document.documentElement).direction === "rtl";
+        const forward = (key === "arrowright") !== rtl;
+        seekTo(Math.min(Math.max(estimate() + (forward ? 5000 : -5000), 0), Math.max(playerDur() - 500, 0)));
+      }
+      if (key === "+" || key === "=" || key === "-") {
+        e.preventDefault();
+        cycleSize(key === "-" ? -1 : 1, false);
+      }
     };
 
     // --- View: right panel

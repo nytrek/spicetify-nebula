@@ -39,6 +39,7 @@ Every color on screen comes from the song that is playing, and cross-fades when 
 - The current line fills up **letter by letter** (or word by word), and held words grow and glow.
 - **Click a line** to jump to it, or drag the seek bar under the cover.
 - Press <kbd>F</kbd> for real full screen. The pointer and buttons fade away while you watch.
+- Shuffle, repeat, like and **what plays next** sit right under the cover, and <kbd>←</kbd> <kbd>→</kbd> jump five seconds.
 - The same synced lyrics sit **under the cover in the right panel**.
 - Three text sizes. Uses Spotify's own lyrics, and can be turned off if you prefer another lyrics extension.
 
@@ -97,6 +98,7 @@ Home, playlists, albums, artist pages, search, the queue, the Marketplace and [F
 
 - **Two layouts.** *Classic* keeps Spotify's shell. *Studio* rebuilds it: Home, Search, Liked Songs and Recents in a labelled sidebar, its own typeface, compact page headers with a round artist photo, pill buttons, glass browse tiles and a bigger player.
 - **Two styles, four tones.** The clean *Nebula* look or the violet *Aurora v1*, in frost (light frosted glass), normal, dark or OLED black.
+- **Less noise.** The Jam invite, the recommendations notice and upgrade or install buttons are hidden (one switch brings them back).
 - **You always know where you are.** The playing track is highlighted in every list and the open playlist, album or artist is marked in the library.
 - **Accent from the cover.** Keep bars, ring and highlights white, or let them take a color from the artwork.
 - **Dynamic background.** Moving cover light, a breathing aurora, twinkling stars and the odd shooting star.
@@ -167,6 +169,7 @@ Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Al
 | | Style | Nebula · Aurora v1 | Nebula |
 | | Tone | Frost · Normal · Dark · OLED | Normal |
 | | Accent color | White · From cover | White |
+| | Hide promotions | On · Off | On |
 | | Respect reduced motion | On · Off | Off |
 | Home | Welcome | On · Off | On |
 | | Home header | On · Off | On |
@@ -187,6 +190,8 @@ Everything is on by default. **Dynamic** background adds the moving cover, breat
 | :-- | :-- | :-- |
 | Anywhere | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | Open Nebula settings |
 | Lyrics | <kbd>F</kbd> | Real full screen |
+| Lyrics | <kbd>←</kbd> <kbd>→</kbd> | Jump five seconds back or forward |
+| Lyrics | <kbd>+</kbd> <kbd>-</kbd> | Bigger or smaller text |
 | Lyrics | <kbd>Esc</kbd> | Close |
 | Lyrics | Click a line | Jump to that line |
 | Lyrics | Mouse wheel | Scroll freely (synced lyrics snap back after a few seconds) |
