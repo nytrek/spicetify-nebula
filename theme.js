@@ -1488,6 +1488,14 @@
     const svg = (name) => `<svg viewBox="0 0 16 16" fill="currentColor">${S.SVGIcons?.[name] ?? ""}</svg>`;
     let full = null;
 
+    // Linux draws its "..." app menu natively on top of the page, so CSS cannot
+    // cover it. Elsewhere this call owns the window buttons: leave those alone.
+    const nativeMenu = (show) => {
+      if (S.Platform?.PlatformData?.app_platform !== "Linux") return;
+      try {
+        S.Platform?.ControlMessageAPI?._updateUiClient?.setButtonsVisibility?.({ showButtons: show })?.catch?.(() => {});
+      } catch {}
+    };
     const openFull = () => {
       if (full) return;
       const el = document.createElement("div");
@@ -1724,6 +1732,7 @@
       };
       document.body.append(el);
       root.dataset.nebulaLyrics = "";
+      nativeMenu(false);
       document.addEventListener("keydown", onKey);
       document.addEventListener("fullscreenchange", screenIcon);
       paint(playerPos());
@@ -1742,6 +1751,7 @@
       if (ownScreen && document.fullscreenElement) safe("exit fullscreen", () => document.exitFullscreen());
       ownScreen = false;
       delete root.dataset.nebulaLyrics;
+      nativeMenu(true);
       leaving.el.classList.add("is-leaving");
       setTimeout(() => leaving.el.remove(), 280);
       visibility.forEach((fn) => fn(false));
