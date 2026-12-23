@@ -1671,7 +1671,7 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform .35s linear, --accent 1.6s ease;
+  transition: transform 1s linear, --accent 1.6s ease;
 }
 .nl-vol-fill {
   background: #fff;
@@ -1684,11 +1684,14 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: transform .35s linear;
+  transition: transform 1s linear;
 }
 .nl-vol-bar .nl-knob,
-.nl-progress.is-dragging :is(.nl-knob, .nl-progress-fill) {
+.nl-progress:is(.is-dragging, .is-jump) :is(.nl-knob, .nl-progress-fill) {
   transition: none;
+}
+.nl-next img[hidden] {
+  display: none;
 }
 .nl-knob i {
   position: absolute;
@@ -2649,7 +2652,6 @@ html[data-nebula-tone="black"] body::after {
 html[data-nebula-tone="frost"] {
   --bar: rgba(126, 126, 136, .97);
   --void: #7c7c86;
-  --cover-strength: .13;
   --cover-brightness: .9;
   --glass: rgba(44, 44, 54, .40);
   --glass-strong: rgba(58, 58, 68, .74);
@@ -2673,21 +2675,19 @@ html[data-nebula-tone="frost"]:not([data-nebula-accent="cover"]) {
   --accent: #dcd3fc;
   --ui-accent: #ece6ff;
 }
-/* The previous cover is not kept underneath here: at this strength a plain
-   fade-in over the gray is indistinguishable, and nothing leaks through. */
-html[data-nebula-tone="frost"] {
-  background: linear-gradient(180deg, #8f8f99 0%, #7d7d88 46%, #71717c 100%) !important;
-}
-html[data-nebula-tone="frost"] body::before {
-  filter: blur(90px) saturate(.45) brightness(var(--cover-brightness));
-}
-html[data-nebula-tone="frost"][data-np-ambient] body::before { filter: saturate(.34); }
+/* The cover crossfades underneath exactly as in the other tones; a gray veil
+   on top leaves only a whisper of it, so song changes stay smooth and no
+   cover can take the look over. */
 html[data-nebula-tone="frost"] body::after {
   opacity: 1;
+  background-color: transparent;
   background-image:
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
     radial-gradient(56% 46% at 64% 60%, rgba(34, 34, 46, .26), transparent 72%),
-    radial-gradient(60% 44% at 22% 4%, rgba(255, 255, 255, .11), transparent 72%);
+    radial-gradient(60% 44% at 22% 4%, rgba(255, 255, 255, .11), transparent 72%),
+    linear-gradient(180deg, rgba(143, 143, 153, .91) 0%, rgba(125, 125, 136, .91) 46%, rgba(113, 113, 124, .91) 100%);
+  background-size: 160px 160px, 100% 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
 }
 /* Nothing colored or moving behind the glass: no aurora, no drifting layers
    (also no looping transforms), no page color washes. */

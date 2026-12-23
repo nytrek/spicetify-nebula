@@ -431,7 +431,7 @@
   // Spotify's IntersectionObservers busy every frame.
   const launchMeteor = () => {
     const playing = root.dataset.npState !== "paused";
-    if (settings.meteors && !calm() && playing && document.visibilityState === "visible") {
+    if (settings.meteors && settings.tone !== "frost" && !calm() && playing && document.visibilityState === "visible") {
       root.dataset.nebulaMeteor = Math.random() < 0.5 ? "a" : "b";
       setTimeout(() => delete root.dataset.nebulaMeteor, 1300);
     }
@@ -565,15 +565,14 @@
     // moment (the two covers mixed), so quick skips never pop.
     const FADE_MS = 2600;
     const urlOf = (canvas) => `url("${canvas.toDataURL("image/png")}")`;
-    let settle = 0;
     let fade = null;
     let shown = null;      // canvas of the cover being faded in (or settled)
     let under = null;      // canvas underneath it
     const crossfadeTo = (next) => {
       const first = !shown;
       if (fade && under && shown) {
-        const strength = parseFloat(getComputedStyle(root).getPropertyValue("--cover-strength")) || 1;
-        const alpha = Math.min(Math.max(parseFloat(getComputedStyle(document.body, "::before").opacity) / strength, 0), 1);
+        // 0..1 while the fade runs, whatever the tone's resting opacity is.
+        const alpha = Math.min(Math.max(parseFloat(getComputedStyle(document.body, "::before").opacity) || 0, 0), 1);
         const mix = document.createElement("canvas");
         mix.width = mix.height = under.width;
         const ctx = mix.getContext("2d");
@@ -581,30 +580,36 @@
         ctx.globalAlpha = alpha;
         ctx.drawImage(shown, 0, 0);
         under = mix;
-        fade.cancel();
       } else {
         under = shown;
       }
+      fade?.cancel();
       fade = null;
       shown = next;
       const nextUrl = urlOf(next);
       root.style.setProperty("--np-ambient", nextUrl);
-      clearTimeout(settle);
       if (first || calm()) {
         root.style.setProperty("--np-ambient-prev", nextUrl);
         return;
       }
       root.style.setProperty("--np-ambient-prev", urlOf(under));
-      const target = getComputedStyle(document.body, "::before").opacity;
-      fade = document.body.animate([{ opacity: 0 }, { opacity: target }], {
+      // The old cover sits underneath at full strength, so the new one has to
+      // reach full opacity too; a dimmer tone would otherwise jump at the end.
+      const mine = document.body.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: FADE_MS,
         easing: "cubic-bezier(.45, 0, .25, 1)",
         pseudoElement: "::before",
+        fill: "forwards",
       });
-      settle = setTimeout(() => {
-        fade = null;
+      fade = mine;
+      mine.finished.then(() => {
+        if (fade !== mine) return;
+        // Same frame: the cover underneath becomes the new one, the layer on
+        // top goes back to its resting opacity.
         root.style.setProperty("--np-ambient-prev", nextUrl);
-      }, FADE_MS + 100);
+        mine.cancel();
+        fade = null;
+      }).catch(() => {});
     };
 
     let generation = 0;
@@ -1172,7 +1177,7 @@
     };
     // Fallback for clients without RequestBuilder.
     const cosmosLyrics = (id) =>
-      S.CosmosAsync?.get(`${LYRICS_HOST}/track/${id}?format=json&vocalRemoval=false&market=from_token`, null, { "app-platform": "WebPlayer" });
+      S.CosmosAsync?.get(`${LYRICS_HOST}/track/${encodeURIComponent(id)}?format=json&vocalRemoval=false&market=from_token`, null, { "app-platform": "WebPlayer" });
 
     const fetchLyrics = async (item) => {
       const uri = item?.uri;
@@ -1410,17 +1415,40 @@
         el.classList.add("is-karaoke");
       };
 
+      // Far lines all look the same (distance is capped), so a line change only
+      // has to restyle the few lines around the old and the new position.
+      const REACH = 5;
+      const style = (i, index) => {
+        const el = els[i];
+        if (!el) return;
+        el.classList.toggle("is-active", i === index);
+        el.classList.toggle("is-past", i < index);
+        el.style.setProperty("--nl-dist", Math.min(Math.abs(i - index), 4));
+      };
       const setActive = (index, pos) => {
         if (current >= 0 && current !== index) plain(current);
+        const from = current;
         current = index;
-        els.forEach((el, i) => {
-          el.classList.toggle("is-active", i === index);
-          el.classList.toggle("is-past", i < index);
-          el.style.setProperty("--nl-dist", Math.min(Math.abs(i - index), 4));
-        });
+        if (from < -1 || Math.abs(from - index) > 40) {
+          els.forEach((_, i) => style(i, index));
+        } else {
+          const lo = Math.min(from, index) - REACH;
+          const hi = Math.max(from, index) + REACH;
+          for (let i = Math.max(lo, 0); i <= Math.min(hi, els.length - 1); i++) style(i, index);
+        }
         split(index, pos);
         if (manual === 0) place();
       };
+
+      // The anchor depends on the viewport height and on where lines wrap.
+      let sized = "";
+      const resized = new ResizeObserver(() => {
+        const size = `${viewport.clientWidth}x${viewport.clientHeight}`;
+        if (size === sized) return;
+        sized = size;
+        place();
+      });
+      resized.observe(viewport);
 
       viewport.addEventListener("wheel", (e) => {
         e.preventDefault();
@@ -1496,6 +1524,7 @@
         S.Platform?.ControlMessageAPI?._updateUiClient?.setButtonsVisibility?.({ showButtons: show })?.catch?.(() => {});
       } catch {}
     };
+    nativeMenu(true);
     const openFull = () => {
       if (full) return;
       const el = document.createElement("div");
@@ -1620,12 +1649,17 @@
         return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
       };
       let shownTime = "";
-      const paint = (pos) => {
+      let paintedPos = -1e9;
+      const paint = (pos, instant = false) => {
         const dur = playerDur() || 1;
+        const label = `${clock2(pos)}|${clock2(dur)}`;
+        if (!instant && label === shownTime) return;
+        // A seek or a new song moves the handle at once instead of sliding.
+        bar.classList.toggle("is-jump", instant || Math.abs(pos - paintedPos) > 2500);
+        paintedPos = pos;
         const ratio = Math.min(Math.max(pos / dur, 0), 1);
         fillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
         knobEl.style.transform = `translateX(${(ratio * 100 * rtlSign()).toFixed(2)}%)`;
-        const label = `${clock2(pos)}|${clock2(dur)}`;
         if (label === shownTime) return;
         shownTime = label;
         q(".nl-elapsed").textContent = clock2(pos);
@@ -1643,12 +1677,12 @@
         bar.setPointerCapture(e.pointerId);
         bar.classList.add("is-dragging");
         drag = dragPos(e);
-        paint(drag);
+        paint(drag, true);
       });
       bar.addEventListener("pointermove", (e) => {
         if (drag === null) return;
         drag = dragPos(e);
-        paint(drag);
+        paint(drag, true);
       });
       const drop = (commit) => {
         if (drag === null) return;
@@ -1689,7 +1723,8 @@
           const title = md.artist_name ? `${md.title} · ${md.artist_name}` : md.title;
           if (q(".nl-next-title").textContent !== title) q(".nl-next-title").textContent = title;
           const img = (md.image_small_url || md.image_url || "").replace(/^spotify:image:/, "https://i.scdn.co/image/");
-          if (q(".nl-next img").getAttribute("src") !== img) q(".nl-next img").src = img;
+          q(".nl-next img").hidden = !img;
+          if (img && q(".nl-next img").getAttribute("src") !== img) q(".nl-next img").src = img;
         }
       });
       let modesTimer = 0;
@@ -1735,7 +1770,7 @@
       nativeMenu(false);
       document.addEventListener("keydown", onKey);
       document.addEventListener("fullscreenchange", screenIcon);
-      paint(playerPos());
+      paint(playerPos(), true);
       attach(full);
       visibility.forEach((fn) => fn(true));
     };
