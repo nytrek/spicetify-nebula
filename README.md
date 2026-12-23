@@ -61,6 +61,21 @@ Snake progress and volume bars that flatten when the music pauses, a play button
   </tr>
 </table>
 
+### Studio layout
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/studio-home.jpg" alt="Studio layout: home"></td>
+    <td width="50%"><img src="assets/studio-artist.jpg" alt="Studio layout: artist page"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Studio</b> with the <i>Frost</i> tone: labelled sidebar, big greeting</sub></td>
+    <td align="center"><sub>Artist pages get a round photo instead of the banner</sub></td>
+  </tr>
+</table>
+
+Switch it on in settings under **Appearance → Layout**. Classic stays the default.
+
 ### Every page
 
 <table>
@@ -80,8 +95,9 @@ Home, playlists, albums, artist pages, search, the queue, the Marketplace and [F
 
 ### And also
 
-- **Two layouts.** *Classic* keeps Spotify's shell; *Studio* moves Home, Search, Liked Songs and Recents into the sidebar with labels, rounds every panel and card, and makes the player bigger.
-- **Two styles, three tones.** The clean *Nebula* look or the violet *Aurora v1*, in normal, dark or OLED black.
+- **Two layouts.** *Classic* keeps Spotify's shell. *Studio* rebuilds it: Home, Search, Liked Songs and Recents in a labelled sidebar, its own typeface, compact page headers with a round artist photo, pill buttons, glass browse tiles and a bigger player.
+- **Two styles, four tones.** The clean *Nebula* look or the violet *Aurora v1*, in frost (light frosted glass), normal, dark or OLED black.
+- **You always know where you are.** The playing track is highlighted in every list and the open playlist, album or artist is marked in the library.
 - **Accent from the cover.** Keep bars, ring and highlights white, or let them take a color from the artwork.
 - **Dynamic background.** Moving cover light, a breathing aurora, twinkling stars and the odd shooting star.
 - **Home header.** Your profile photo inside a wavy ring, with a greeting for the time of day.
@@ -149,7 +165,7 @@ Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Al
 | :-- | :-- | :-- | :-- |
 | Appearance | Layout | Classic · Studio | Classic |
 | | Style | Nebula · Aurora v1 | Nebula |
-| | Tone | Normal · Dark · OLED | Normal |
+| | Tone | Frost · Normal · Dark · OLED | Normal |
 | | Accent color | White · From cover | White |
 | | Respect reduced motion | On · Off | Off |
 | Home | Welcome | On · Off | On |

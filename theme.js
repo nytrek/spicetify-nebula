@@ -2,7 +2,7 @@
 // Publishes the current cover/colors/playback state as CSS variables and data
 // attributes on <html>, and adds the welcome screen, card tilt, settings and lyrics.
 (function nebula() {
-  const VERSION = "1.1.0";
+  const VERSION = "2.0.0";
   const root = document.documentElement;
   // Loaded late (e.g. by the Marketplace, after the UI is already visible):
   // the welcome then covers the screen itself instead of hiding the panels.
@@ -50,7 +50,7 @@
       style: "Style", styleHint: "Aurora v1: purple glass, violet aurora, gradient titles and a glowing player line.",
       styleNebula: "Nebula", styleAurora: "Aurora v1",
       tone: "Tone", toneHint: "How dark the background and panels are.",
-      toneNormal: "Normal", toneDark: "Dark", toneBlack: "OLED",
+      toneNormal: "Normal", toneDark: "Dark", toneBlack: "OLED", toneFrost: "Frost", artist: "Artist",
       welcome: "Welcome", welcomeHint: "A greeting with your name when Spotify opens.",
       calm: "Respect reduced motion", calmHint: "Turn animations off when the system asks for reduced motion.",
       homeHero: "Home header", homeHeroHint: "Your profile photo and greeting at the top of Home.",
@@ -81,7 +81,7 @@
       style: "Estilo", styleHint: "Aurora v1: cristal morado, aurora violeta, títulos con degradado y línea brillante en el reproductor.",
       styleNebula: "Nebula", styleAurora: "Aurora v1",
       tone: "Tono", toneHint: "Qué tan oscuros son el fondo y los paneles.",
-      toneNormal: "Normal", toneDark: "Oscuro", toneBlack: "OLED",
+      toneNormal: "Normal", toneDark: "Oscuro", toneBlack: "OLED", toneFrost: "Esmerilado", artist: "Artista",
       welcome: "Bienvenida", welcomeHint: "Un saludo con tu nombre al abrir Spotify.",
       calm: "Respetar movimiento reducido", calmHint: "Desactiva las animaciones si el sistema pide reducir el movimiento.",
       homeHero: "Cabecera de inicio", homeHeroHint: "Tu foto de perfil y un saludo arriba en Inicio.",
@@ -112,7 +112,7 @@
       style: "Estilo", styleHint: "Aurora v1: vidro roxo, aurora violeta, títulos em degradê e linha brilhante no player.",
       styleNebula: "Nebula", styleAurora: "Aurora v1",
       tone: "Tom", toneHint: "O quão escuros são o fundo e os painéis.",
-      toneNormal: "Normal", toneDark: "Escuro", toneBlack: "OLED",
+      toneNormal: "Normal", toneDark: "Escuro", toneBlack: "OLED", toneFrost: "Fosco", artist: "Artista",
       welcome: "Boas-vindas", welcomeHint: "Uma saudação com seu nome ao abrir o Spotify.",
       calm: "Respeitar movimento reduzido", calmHint: "Desliga as animações quando o sistema pede menos movimento.",
       homeHero: "Cabeçalho do início", homeHeroHint: "Sua foto de perfil e uma saudação no topo do Início.",
@@ -143,7 +143,7 @@
       style: "Style", styleHint: "Aurora v1 : verre violet, aurore violette, titres en dégradé et ligne lumineuse sur le lecteur.",
       styleNebula: "Nebula", styleAurora: "Aurora v1",
       tone: "Ton", toneHint: "Obscurité de l'arrière-plan et des panneaux.",
-      toneNormal: "Normal", toneDark: "Sombre", toneBlack: "OLED",
+      toneNormal: "Normal", toneDark: "Sombre", toneBlack: "OLED", toneFrost: "Givré", artist: "Artiste",
       welcome: "Bienvenue", welcomeHint: "Un message avec votre nom à l'ouverture de Spotify.",
       calm: "Respecter la réduction des animations", calmHint: "Désactive les animations quand le système demande moins de mouvement.",
       homeHero: "En-tête de l'accueil", homeHeroHint: "Votre photo de profil et un message en haut de l'accueil.",
@@ -174,7 +174,7 @@
       style: "Stil", styleHint: "Aurora v1: violettes Glas, violettes Polarlicht, Titel mit Farbverlauf und leuchtende Linie am Player.",
       styleNebula: "Nebula", styleAurora: "Aurora v1",
       tone: "Ton", toneHint: "Wie dunkel Hintergrund und Bereiche sind.",
-      toneNormal: "Normal", toneDark: "Dunkel", toneBlack: "OLED",
+      toneNormal: "Normal", toneDark: "Dunkel", toneBlack: "OLED", toneFrost: "Frost", artist: "Künstler",
       welcome: "Begrüßung", welcomeHint: "Ein Gruß mit deinem Namen, wenn Spotify startet.",
       calm: "Reduzierte Bewegung beachten", calmHint: "Schaltet Animationen ab, wenn das System weniger Bewegung verlangt.",
       homeHero: "Start-Kopfbereich", homeHeroHint: "Dein Profilbild und ein Gruß oben auf der Startseite.",
@@ -205,7 +205,7 @@
       style: "Stile", styleHint: "Aurora v1: vetro viola, aurora violetta, titoli sfumati e linea luminosa sul player.",
       styleNebula: "Nebula", styleAurora: "Aurora v1",
       tone: "Tono", toneHint: "Quanto sono scuri lo sfondo e i pannelli.",
-      toneNormal: "Normale", toneDark: "Scuro", toneBlack: "OLED",
+      toneNormal: "Normale", toneDark: "Scuro", toneBlack: "OLED", toneFrost: "Satinato", artist: "Artista",
       welcome: "Benvenuto", welcomeHint: "Un saluto con il tuo nome all'apertura di Spotify.",
       calm: "Rispetta la riduzione del movimento", calmHint: "Disattiva le animazioni quando il sistema chiede meno movimento.",
       homeHero: "Intestazione della Home", homeHeroHint: "La tua foto profilo e un saluto in cima alla Home.",
@@ -235,7 +235,7 @@
   const DEFAULTS = {
     layout: "classic",   // "classic" | "studio" (sidebar navigation, rounder shapes)
     style: "nebula",     // "nebula" | "aurora"
-    tone: "normal",      // "normal" | "dark" | "black"
+    tone: "normal",      // "normal" | "dark" | "black" | "frost"
     accent: "white",     // "white" | "cover"
     welcome: true,
     homeHero: true,
@@ -591,6 +591,8 @@
     };
 
     S.Player.addEventListener("songchange", applyTrack);
+    // The tone decides how bright the pre-blurred cover is baked.
+    settingListeners.push((key) => { if (key === "tone") safe("cover", applyTrack); });
     S.Player.addEventListener("onplaypause", applyState);
     safe("cover", applyTrack);
     // Spotify opens paused, and the player state can arrive after this script
@@ -605,6 +607,9 @@
 
     // --- Studio layout: navigation in the sidebar
     safe("side nav", () => createSideNav(S));
+
+    // --- Current library row, playing row and the Studio artist header
+    safe("page marks", () => createPageMarks(S));
 
     // --- Lyrics and Now Playing panel
     const hero = safe("now playing", () => createNowPlaying(S, { imageOf, t, playerPos, playerDur }));
@@ -686,7 +691,7 @@
       section(t("secLook"));
       row(t("layout"), t("layoutHint"), choice("layout", [["classic", t("layoutClassic")], ["studio", t("layoutStudio")]]));
       row(t("style"), t("styleHint"), choice("style", [["nebula", t("styleNebula")], ["aurora", t("styleAurora")]]));
-      row(t("tone"), t("toneHint"), choice("tone", [["normal", t("toneNormal")], ["dark", t("toneDark")], ["black", t("toneBlack")]]));
+      row(t("tone"), t("toneHint"), choice("tone", [["frost", t("toneFrost")], ["normal", t("toneNormal")], ["dark", t("toneDark")], ["black", t("toneBlack")]]));
       row(t("accent"), t("accentHint"), choice("accent", [["white", t("accentWhite")], ["cover", t("accentCover")]]));
       row(t("calm"), t("calmHint"), toggle("calm"));
       section(t("secHome"));
@@ -856,6 +861,97 @@
     onDomChange(mount);
     settingListeners.push((key) => { if (key === "layout") mount(); });
     mount();
+  }
+
+  // ---------- Page marks ----------
+  // Spotify 1.3 no longer says which library row is the open page or which
+  // track row is playing, so the theme marks them itself with attributes
+  // (attributes never wake the DOM watcher). In the Studio layout the artist
+  // page also gets a round photo and a label.
+  function createPageMarks(S) {
+    const avatars = new Map();
+    const avatarOf = async (uri) => {
+      if (avatars.has(uri)) return avatars.get(uri);
+      let url = "";
+      try {
+        const def = S.GraphQL?.Definitions?.fetchExtractedColorAndImageForArtistEntity;
+        const res = def && await S.GraphQL.Request(def, { uri });
+        const sources = res?.data?.artistUnion?.visuals?.avatarImage?.sources ?? [];
+        url = sources.reduce((a, b) => ((b?.width ?? 0) > (a?.width ?? 0) ? b : a), sources[0])?.url ?? "";
+      } catch {}
+      avatars.set(uri, url);
+      return url;
+    };
+
+    const pageUri = () => {
+      const path = S.Platform.History?.location?.pathname ?? "";
+      if (path === "/collection/tracks") return "spotify:collection:tracks";
+      const m = path.match(/^\/(playlist|album|artist|show)\/([A-Za-z0-9]+)/);
+      return m ? `spotify:${m[1]}:${m[2]}` : "";
+    };
+
+    const markLibrary = () => {
+      const nav = document.querySelector(".Root__nav-bar");
+      if (!nav) return;
+      const uri = pageUri();
+      // Liked Songs has a per-account pseudo id, so it is found by its artwork.
+      const title = uri === "spotify:collection:tracks"
+        ? nav.querySelector('[role="row"] img[src*="liked-songs"]')
+        : uri && nav.querySelector(`[id="listrow-title-${uri}"]`);
+      const want = title?.closest?.('[role="row"]') ?? null;
+      nav.querySelectorAll("[data-nebula-current]").forEach((row) => { if (row !== want) row.removeAttribute("data-nebula-current"); });
+      if (want && !want.hasAttribute("data-nebula-current")) want.setAttribute("data-nebula-current", "");
+    };
+
+    const markPlaying = () => {
+      const item = S.Player.data?.item;
+      const name = item?.name;
+      const artist = item?.artists?.[0]?.name;
+      document.querySelectorAll(".Root__main-view .main-trackList-trackListRow").forEach((row) => {
+        let on = !!name && row.querySelector(".main-trackList-rowTitle")?.textContent === name;
+        if (on && artist) {
+          const links = row.querySelectorAll('a[href^="/artist/"]');
+          if (links.length) on = [...links].some((a) => a.textContent === artist);
+        }
+        if (on !== row.hasAttribute("data-nebula-playing")) row.toggleAttribute("data-nebula-playing", on);
+      });
+    };
+
+    // Nothing is inserted here: nodes added inside a container React manages
+    // crash the page on the next navigation. The photo is a CSS variable that
+    // user.css paints as the wrapper's ::before.
+    const artistHeader = () => {
+      const wrapper = document.querySelector('[data-testid="artist-page"] [data-testid="entity-header"] .main-entityHeader-contentWrapper');
+      if (!wrapper) return;
+      if (settings.layout !== "studio") {
+        if (wrapper.dataset.nebulaAvatar) {
+          delete wrapper.dataset.nebulaAvatar;
+          wrapper.style.removeProperty("--nebula-avatar");
+        }
+        return;
+      }
+      const uri = pageUri();
+      if (!uri.startsWith("spotify:artist:")) return;
+      const text = wrapper.querySelector(".main-entityHeader-headerText");
+      if (text && text.dataset.nebulaLabel !== t("artist")) text.dataset.nebulaLabel = t("artist");
+      if (wrapper.dataset.nebulaAvatar === uri) return;
+      wrapper.dataset.nebulaAvatar = uri;
+      const show = (url) => wrapper.style.setProperty("--nebula-avatar", `url("${url}")`);
+      // The banner is there at once; the real profile photo replaces it.
+      const banner = document.querySelector('.before-scroll-node [data-testid="background-image"]')?.style.backgroundImage.match(/url\("?(.*?)"?\)/)?.[1];
+      if (banner) show(banner); else wrapper.style.removeProperty("--nebula-avatar");
+      avatarOf(uri).then((url) => { if (url && wrapper.dataset.nebulaAvatar === uri) show(url); });
+    };
+
+    const run = () => {
+      markLibrary();
+      markPlaying();
+      artistHeader();
+    };
+    onDomChange(run);
+    S.Player.addEventListener("songchange", () => setTimeout(markPlaying, 300));
+    settingListeners.push((key) => { if (key === "layout") run(); });
+    run();
   }
 
   // ---------- Now Playing panel ----------

@@ -3,7 +3,7 @@
  * Pairs with theme.js (ambient cover, lyrics, settings). Settings: profile menu → Nebula settings.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap");
 
 /* ---------- Tokens ---------- */
 
@@ -423,6 +423,31 @@ html[data-nebula-meteor="b"] .Root__main-view::after { animation: meteor-b 1.2s 
   transition: --accent 1.6s ease;
 }
 
+/* Spotify 1.3+: rows are plain [role="row"] with an Encore list row inside.
+   theme.js marks the row of the open page with data-nebula-current. */
+.Root__nav-bar [role="row"] [data-encore-id="listRow"] {
+  border-radius: var(--r-item);
+  transition: background-color .13s ease;
+}
+.Root__nav-bar [role="row"][data-nebula-current] { position: relative; }
+.Root__nav-bar [role="row"][data-nebula-current] [data-encore-id="listRow"] {
+  background-color: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.Root__nav-bar [role="row"][data-nebula-current]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 30%;
+  bottom: 30%;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+  transition: --accent 1.6s ease;
+}
+
 /* ---------- Home ---------- */
 .main-home-homeHeader {
   background-image: linear-gradient(180deg, var(--glow-soft), transparent) !important;
@@ -495,6 +520,13 @@ section[data-testid$="-page"] > div[style*="background-color"]:not(:has(*)) {
   -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
           mask-image: linear-gradient(to bottom, #000, transparent);
 }
+/* Artists without a banner: the same color block, one level deeper. */
+[data-testid="artist-page"] div:not([class*="main-"]) > div[style^="background-color"]:not(:has(*)) {
+  background-image: none !important;
+  opacity: .4;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+          mask-image: linear-gradient(to bottom, #000, transparent);
+}
 
 .main-entityHeader-title,
 .main-entityHeader-title h1 {
@@ -557,6 +589,17 @@ section[data-testid$="-page"] > div[style*="background-color"]:not(:has(*)) {
 
 .main-trackList-trackListHeader {
   --background-highlight: var(--bar);
+}
+
+/* The track that is playing (marked by theme.js on Spotify 1.3+). */
+.main-trackList-trackListRow[data-nebula-playing] {
+  background-color: color-mix(in srgb, var(--accent) 10%, var(--tint-1));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+  transition: --accent 1.6s ease;
+}
+.main-trackList-trackListRow[data-nebula-playing] :is(.main-trackList-rowTitle, .main-trackList-rowMarker > span) {
+  color: var(--accent) !important;
+  transition: --accent 1.6s ease;
 }
 
 .main-trackList-trackListRow:has(img[src*="equaliser"]) {
@@ -2323,6 +2366,56 @@ html[data-nebula-tone="black"] body::after {
   opacity: .3;
 }
 
+/* Frost: light frosted glass over a bright, washed-out cover. Text stays white. */
+html[data-nebula-tone="frost"] {
+  --bar: rgba(78, 78, 90, .975);
+  --void: #62626d;
+  --cover-strength: .62;
+  --cover-brightness: 1.05;
+  --glass: rgba(255, 255, 255, .105);
+  --glass-strong: rgba(52, 52, 62, .58);
+  --glass-menu: rgba(72, 72, 84, .86);
+  --tint-1: rgba(255, 255, 255, .1);
+  --tint-2: rgba(255, 255, 255, .17);
+  --tint-3: rgba(255, 255, 255, .25);
+  --hairline: rgba(255, 255, 255, .13);
+  --hairline-2: rgba(255, 255, 255, .22);
+  --ink-2: rgba(255, 255, 255, .76);
+  --ink-3: rgba(255, 255, 255, .56);
+  --line-track: rgba(255, 255, 255, .32);
+  --text-subdued: rgba(255, 255, 255, .74);
+  --panel-edge:
+    inset 0 0 0 1px rgba(255, 255, 255, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+html[data-nebula-tone="frost"] body::before {
+  filter: blur(90px) saturate(.55) brightness(var(--cover-brightness));
+}
+html[data-nebula-tone="frost"][data-np-ambient] body::before { filter: saturate(.5); }
+html[data-nebula-tone="frost"] body::after {
+  opacity: .3;
+}
+html[data-nebula-tone="frost"] :is(.Root__nav-bar, .Root__main-view, .Root__right-sidebar) {
+  box-shadow: var(--panel-edge), 0 18px 40px -16px rgba(0, 0, 0, .28);
+}
+html[data-nebula-tone="frost"] :is(.Root__right-sidebar, .Root__nav-bar) {
+  --spice-card: rgba(255, 255, 255, .13);
+  --background-base: rgba(255, 255, 255, .13);
+  --background-highlight: rgba(255, 255, 255, .18);
+}
+html[data-nebula-tone="frost"] .Root__right-sidebar {
+  --background-elevated-base: rgba(255, 255, 255, .12);
+  --background-elevated-highlight: rgba(255, 255, 255, .18);
+  --background-tinted-base: rgba(255, 255, 255, .1);
+  --background-tinted-highlight: rgba(255, 255, 255, .16);
+}
+html[data-nebula-tone="frost"] .encore-internal-color-text-subdued,
+html[data-nebula-tone="frost"] [class*="text-subdued"] { color: var(--ink-2) !important; }
+html[data-nebula-tone="frost"] [id^="recent-searches-dropdown"] > div,
+html[data-nebula-tone="frost"] #search-dropdown > div {
+  background-color: rgba(74, 74, 86, .95) !important;
+}
+
 html[data-nebula-style="aurora"] {
   --glass: rgba(24, 12, 46, .36);
   --glass-strong: rgba(26, 13, 50, .7);
@@ -2576,6 +2669,212 @@ html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="contro
 html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="control-button-playpause"] > span {
   background-color: var(--ui-accent) !important;
   box-shadow: 0 6px 20px -6px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* Studio: its own typeface. */
+html[data-nebula-layout="studio"] {
+  --nebula-font: "Plus Jakarta Sans", "Inter", SpotifyMixUI, CircularSp-Arab, CircularSp-Hebr, CircularSp-Cyrl, CircularSp-Grek, CircularSp-Deva, var(--fallback-fonts, sans-serif);
+}
+
+/* Studio: the library header reads as a section label. */
+html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints .main-yourLibraryX-collapseButton button {
+  padding-inline-start: 14px;
+}
+html[data-nebula-layout="studio"] .main-yourLibraryX-collapseButton h1 {
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints .main-yourLibraryX-collapseButton button > span:first-child { display: none; }
+html[data-nebula-layout="studio"] .Root__nav-bar [role="row"] [data-encore-id="listRow"] {
+  border-radius: 14px;
+}
+html[data-nebula-layout="studio"] .Root__nav-bar [role="row"] [data-encore-id="listRowTitle"] {
+  font-weight: 600;
+}
+
+/* Studio: page headers. A compact row: artwork, an accent label, the title. */
+html[data-nebula-layout="studio"] [data-testid="entity-header"] {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+}
+html[data-nebula-layout="studio"] [data-testid="entity-header"] .main-entityHeader-contentWrapper {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: auto !important;
+  min-height: 0 !important;
+  padding-block: 44px 18px;
+}
+html[data-nebula-layout="studio"] [data-testid="entity-header"] > div[style*="background-color"]:not(:has(*)),
+html[data-nebula-layout="studio"] .main-entityHeader-backgroundColor,
+html[data-nebula-layout="studio"] section[data-testid$="-page"] > div[style*="background-color"]:not(:has(*)),
+html[data-nebula-layout="studio"] .main-actionBarBackground-background,
+html[data-nebula-layout="studio"] [data-testid="artist-page"] div:not([class*="main-"]) > div[style^="background-color"]:not(:has(*)) {
+  opacity: .16;
+}
+html[data-nebula-layout="studio"] .main-entityHeader-imageContainer {
+  flex: none;
+  width: clamp(150px, 15vw, 212px) !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  margin: 0 !important;
+}
+html[data-nebula-layout="studio"] .main-entityHeader-imageContainer :is(div, img, .main-entityHeader-image) {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 26px !important;
+}
+html[data-nebula-layout="studio"] .main-entityHeader-image,
+html[data-nebula-layout="studio"] .main-entityHeader-shadow {
+  box-shadow: 0 26px 54px -18px rgba(0, 0, 0, .65), 0 0 0 1px var(--hairline-2), 0 0 70px -14px var(--glow) !important;
+}
+html[data-nebula-layout="studio"] .main-entityHeader-headerText {
+  justify-content: center;
+  min-width: 0;
+  gap: 2px;
+}
+/* The type label ("Playlist", "Album") and our "Artist" label. */
+html[data-nebula-layout="studio"] .main-entityHeader-headerText > span:first-child[data-encore-id="text"],
+html[data-nebula-layout="studio"] .main-entityHeader-headerText[data-nebula-label]::before {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  transition: --accent 1.6s ease;
+}
+html[data-nebula-layout="studio"] .main-entityHeader-headerText[data-nebula-label]::before {
+  content: attr(data-nebula-label);
+  display: block;
+  margin-bottom: 6px;
+}
+html[data-nebula-layout="studio"] .main-entityHeader-title :is(h1, [data-encore-id="adaptiveTitle"]) {
+  font-size: clamp(34px, 4.4vw, 66px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.04em;
+  line-height: 1.08 !important;
+  white-space: normal !important;
+  text-shadow: none;
+}
+html[data-nebula-layout="studio"] .main-entityHeader-title { margin-block: 4px 10px; }
+
+/* Artist: a round photo instead of the banner. theme.js only sets
+   --nebula-avatar on the wrapper; the photo itself is this pseudo-element. */
+html[data-nebula-layout="studio"] [data-testid="artist-page"] .main-entityHeader-contentWrapper[data-nebula-avatar]::before {
+  content: "";
+  flex: none;
+  width: clamp(150px, 15vw, 212px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--nebula-avatar, none) center / cover no-repeat, var(--tint-2);
+  box-shadow: 0 26px 54px -18px rgba(0, 0, 0, .65), 0 0 0 1px var(--hairline-2), 0 0 70px -14px var(--glow);
+  animation: page-in .5s var(--ease-out) backwards;
+}
+html[data-nebula-layout="studio"] [data-testid="artist-page"] .main-entityHeader-contentWrapper[data-nebula-avatar] > div:empty {
+  margin-inline-end: -32px;
+}
+html[data-nebula-layout="studio"] .main-view-container:has([data-testid="artist-page"]) .before-scroll-node :is([data-testid="background-image"], [data-testid="background-image"] + div) {
+  display: none;
+}
+html[data-nebula-layout="studio"] .before-scroll-node [data-testid="overscroll-background"] {
+  display: none;
+}
+html[data-nebula-layout="studio"] [data-testid="artist-page"] .main-entityHeader-contentWrapper[data-nebula-avatar] .main-entityHeader-imageContainer {
+  display: none;
+}
+
+/* Studio: browse tiles. Spotify's flat color blocks become tinted glass:
+   the inline color stays underneath and only shows through as a hue. */
+html[data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a > div[style^="background-color"] {
+  border-radius: 22px;
+  background-image: linear-gradient(135deg, rgba(16, 16, 24, .8) 0%, rgba(16, 16, 24, .46) 100%);
+  box-shadow: inset 0 0 0 1px var(--hairline-2), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: background-image .25s var(--ease-out), transform .25s var(--ease-out);
+}
+html[data-nebula-tone="frost"][data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a > div[style^="background-color"] {
+  background-image: linear-gradient(135deg, rgba(120, 120, 134, .78) 0%, rgba(120, 120, 134, .4) 100%);
+}
+html[data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a:hover > div[style^="background-color"] {
+  transform: translateY(-2px);
+}
+html[data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a > div[style^="background-color"] > img {
+  border-radius: 12px;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .6);
+}
+html[data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a > div[style^="background-color"] > [data-encore-id="text"] {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+/* Studio: action bar. One accent button, the rest as glass pills. */
+html[data-nebula-layout="studio"] [data-testid="action-bar-row"] { gap: 12px; }
+html[data-nebula-layout="studio"] [data-testid="action-bar-row"] > .main-playButton-PlayButton button > span {
+  background-color: var(--ui-accent) !important;
+  box-shadow: 0 10px 26px -8px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+html[data-nebula-layout="studio"] [data-testid="action-bar-row"] [data-encore-id="buttonSecondary"] {
+  min-block-size: 38px;
+  padding-inline: 20px;
+  border: 0 !important;
+  border-radius: 999px;
+  background-color: var(--tint-2);
+  box-shadow: inset 0 0 0 1px var(--hairline-2);
+  transition: background-color .13s ease, transform .16s var(--ease-spring);
+}
+html[data-nebula-layout="studio"] [data-testid="action-bar-row"] [data-encore-id="buttonSecondary"]:hover {
+  background-color: var(--tint-3);
+  transform: scale(1.03);
+}
+html[data-nebula-layout="studio"] [data-testid="action-bar-row"] [data-encore-id="buttonTertiary"]:not(.x-sortBox-sortDropdown) {
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--tint-1);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: background-color .13s ease, transform .16s var(--ease-spring);
+}
+html[data-nebula-layout="studio"] [data-testid="action-bar-row"] [data-encore-id="buttonTertiary"]:not(.x-sortBox-sortDropdown):hover {
+  background-color: var(--tint-2);
+  transform: scale(1.06);
+}
+
+/* Studio: track lists. */
+html[data-nebula-layout="studio"] .main-trackList-trackListRow {
+  border-radius: 14px;
+}
+html[data-nebula-layout="studio"] .main-trackList-rowImage {
+  border-radius: 9px !important;
+}
+html[data-nebula-layout="studio"] .main-trackList-rowTitle { font-weight: 600; }
+html[data-nebula-layout="studio"] .main-trackList-trackListHeaderRow {
+  border-bottom-color: var(--hairline) !important;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+html[data-nebula-layout="studio"] .main-trackList-trackListHeader [data-encore-id="text"] {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Studio: shelves. */
+html[data-nebula-layout="studio"] [data-testid="component-shelf"] :is(h2, [data-encore-id="type"], [data-encore-id="text"].encore-text-title-small) a,
+html[data-nebula-layout="studio"] [data-testid="component-shelf"] h2 {
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+html[data-nebula-layout="studio"] [data-encore-id="cardTitle"] { font-weight: 700 !important; }
+html[data-nebula-layout="studio"] .main-nowPlayingBar-nowPlayingBar .main-trackInfo-name {
+  font-size: 15px;
+  font-weight: 700;
 }
 
 /* ---------- Background window ---------- */
