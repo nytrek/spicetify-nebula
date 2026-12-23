@@ -336,9 +336,10 @@ html[data-nebula-meteor="b"] .Root__main-view::after { animation: meteor-b 1.2s 
   background-color: var(--tint-2);
   transform: scale(1.06);
 }
-.Root__globalNav .main-globalNav-navLinkActive {
+.Root__globalNav .main-globalNav-navLinkActive,
+.Root__globalNav .main-globalNav-navLinkActive svg {
   background-color: #fff;
-  color: #0a0a0d;
+  color: #0a0a0d !important;
 }
 
 .main-topBar-searchBar {
