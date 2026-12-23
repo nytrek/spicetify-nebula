@@ -69,7 +69,7 @@ Snake progress and volume bars that flatten when the music pauses, a play button
     <td width="50%"><img src="assets/studio-artist.jpg" alt="Studio layout: artist page"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Studio</b> with the <i>Frost</i> tone: labelled sidebar, big greeting</sub></td>
+    <td align="center"><sub><b>Studio</b> with the <i>Frost</i> tone: labelled sidebar, glass cards, karaoke card on the right</sub></td>
     <td align="center"><sub>Artist pages get a round photo instead of the banner</sub></td>
   </tr>
 </table>

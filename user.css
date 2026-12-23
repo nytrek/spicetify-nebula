@@ -3,7 +3,7 @@
  * Pairs with theme.js (ambient cover, lyrics, settings). Settings: profile menu → Nebula settings.
  */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&display=swap");
 
 /* ---------- Tokens ---------- */
 
@@ -2370,8 +2370,8 @@ html[data-nebula-tone="black"] body::after {
 html[data-nebula-tone="frost"] {
   --bar: rgba(78, 78, 90, .975);
   --void: #62626d;
-  --cover-strength: .62;
-  --cover-brightness: 1.05;
+  --cover-strength: .56;
+  --cover-brightness: .88;
   --glass: rgba(255, 255, 255, .105);
   --glass-strong: rgba(52, 52, 62, .58);
   --glass-menu: rgba(72, 72, 84, .86);
@@ -2400,8 +2400,22 @@ html[data-nebula-tone="frost"] :is(.Root__nav-bar, .Root__main-view, .Root__righ
 }
 html[data-nebula-tone="frost"] :is(.Root__right-sidebar, .Root__nav-bar) {
   --spice-card: rgba(255, 255, 255, .13);
+}
+html[data-nebula-tone="frost"] .Root__right-sidebar {
   --background-base: rgba(255, 255, 255, .13);
   --background-highlight: rgba(255, 255, 255, .18);
+}
+/* Frost: Spotify's near-black scrims would read as dirty stripes on light glass. */
+html[data-nebula-tone="frost"] .search-searchCategory-contentArea::before,
+html[data-nebula-tone="frost"] .search-searchCategory-contentArea::after {
+  background: none;
+}
+html[data-nebula-tone="frost"] .main-view-container main div:has(> div:empty:first-child + .contentSpacing) > div:empty::after {
+  background-color: rgba(98, 98, 109, .55);
+}
+html[data-nebula-tone="frost"] .main-cardImage-imageWrapper,
+html[data-nebula-tone="frost"] .x-entityImage-imageContainer {
+  background-color: rgba(255, 255, 255, .13);
 }
 html[data-nebula-tone="frost"] .Root__right-sidebar {
   --background-elevated-base: rgba(255, 255, 255, .12);
@@ -2648,7 +2662,52 @@ html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > 
 
 /* Cards and rows. */
 html[data-nebula-layout="studio"] :is(.main-card-card, .main-card-cardContainer) {
-  padding: 10px;
+  padding: 8px 8px 10px;
+  border: 3px solid transparent;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .03)) padding-box !important;
+  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+html[data-nebula-layout="studio"] :is(.main-card-card, .main-card-cardContainer):is(:hover, :focus-within, [data-context-menu-open="true"]) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .07)) padding-box !important;
+  box-shadow: inset 0 0 0 1px var(--hairline-2), inset 0 1px 0 rgba(255, 255, 255, .14), 0 18px 34px -20px rgba(0, 0, 0, .6);
+}
+html[data-nebula-layout="studio"] .marketplace-grid :is(.main-card-card, .main-card-cardContainer) {
+  border: 0;
+}
+
+/* Search: a full pill. */
+html[data-nebula-layout="studio"] .main-globalNav-searchInputContainer input {
+  border-radius: 999px !important;
+}
+
+/* Right panel: the karaoke card is a glass card of its own, and taller. */
+html[data-nebula-layout="studio"] .nebula-lyrics-card {
+  margin-top: 18px;
+  padding: 14px 10px 6px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .03));
+  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+html[data-nebula-tone="frost"][data-nebula-layout="studio"] .nebula-lyrics-card {
+  background: linear-gradient(180deg, rgba(40, 40, 54, .36), rgba(40, 40, 54, .22));
+}
+html[data-nebula-layout="studio"] .nebula-lyrics-card .nlc-head {
+  padding: 0 8px 6px 10px;
+}
+html[data-nebula-layout="studio"] .nebula-lyrics-card .nlc-title {
+  color: var(--accent, var(--ink-2));
+}
+html[data-nebula-layout="studio"] .nebula-lyrics-card .nlc-expand {
+  border-radius: 50%;
+  background: var(--tint-1);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+html[data-nebula-layout="studio"] .nebula-lyrics-card .nlc-viewport {
+  height: clamp(300px, 40vh, 440px);
+}
+html[data-nebula-layout="studio"] .Root__right-sidebar .main-nowPlayingView-section {
+  border-radius: 24px;
 }
 html[data-nebula-layout="studio"] .main-trackList-trackListRow {
   border-radius: var(--r-item);
@@ -2669,11 +2728,6 @@ html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="contro
 html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="control-button-playpause"] > span {
   background-color: var(--ui-accent) !important;
   box-shadow: 0 6px 20px -6px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .5);
-}
-
-/* Studio: its own typeface. */
-html[data-nebula-layout="studio"] {
-  --nebula-font: "Plus Jakarta Sans", "Inter", SpotifyMixUI, CircularSp-Arab, CircularSp-Hebr, CircularSp-Cyrl, CircularSp-Grek, CircularSp-Deva, var(--fallback-fonts, sans-serif);
 }
 
 /* Studio: the library header reads as a section label. */
