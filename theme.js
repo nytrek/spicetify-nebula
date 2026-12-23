@@ -233,6 +233,7 @@
   const settings = (() => {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem("nebula:settings") || "{}"); } catch {}
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) saved = {};
     try { if (localStorage.getItem("nebula:fx") === "full") saved.fx = "full"; } catch {}
     if (saved.karaoke === true) saved.karaoke = "letter";
     if (saved.karaoke === false) saved.karaoke = "off";
@@ -276,7 +277,7 @@
     domFrame = 0;
     domWatchers.forEach((fn) => safe("mount", fn));
   };
-  const ownMutation = (record) => record.target.nodeType === 1 && !!record.target.closest(".nl-viewport");
+  const ownMutation = (record) => record.target.nodeType === 1 && !!record.target.closest(".nl-viewport, .nl-seek");
   const onDomChange = (fn) => {
     if (!domWatchers.length) {
       new MutationObserver((records) => {
@@ -463,7 +464,7 @@
       }
     })();
     document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "n" && S.PopupModal?.display) {
+      if (e.ctrlKey && e.altKey && !e.getModifierState?.("AltGraph") && e.key.toLowerCase() === "n" && S.PopupModal?.display) {
         e.preventDefault();
         openSettings(S);
       }
@@ -790,7 +791,8 @@
         force = true;
       }
       if (force || Math.abs(pos - fill.currentTime) > 1500) fill.currentTime = pos;
-      if (S.Player.data?.isPaused) fill.pause(); else fill.play();
+      // play() on a finished animation would rewind it, so only resume a paused one.
+      if (S.Player.data?.isPaused) fill.pause(); else if (fill.playState === "paused") fill.play();
     };
 
     heart.addEventListener("click", () => { S.Player.toggleHeart?.(); setTimeout(renderHeart, 300); });
@@ -812,22 +814,31 @@
     const views = new Set();
     let data = null;          // { synced, lines: [{ start, end, text, words: [{ text, start, end, held }] }] }
     let trackUri = "";
+    let loaded = false;       // the request for trackUri has finished
     let timer = 0;
 
     // --- Monotonic clock
     // Never goes backwards; only jumps on real seeks, so karaoke never rewinds.
-    const clock = { pos: 0, at: 0, shown: 0 };
+    const clock = { pos: 0, at: 0, shown: 0, running: false };
     const paused = () => !!S.Player.data?.isPaused;
     const resync = (hard) => {
       const p = playerPos();
       clock.pos = p;
       clock.at = performance.now();
+      clock.running = !paused();
       if (hard) clock.shown = p;
     };
+    const estimate = () => clock.pos + (clock.running ? performance.now() - clock.at : 0);
     const now = () => {
-      const est = clock.pos + (paused() ? 0 : performance.now() - clock.at);
-      clock.shown = Math.max(clock.shown, est);
+      clock.shown = Math.max(clock.shown, estimate());
       return clock.shown;
+    };
+    // Right after a seek made from the lyrics, any jump is taken at once.
+    let seekUntil = 0;
+    const seekTo = (ms) => {
+      S.Player.seek(Math.round(ms));
+      seekUntil = performance.now() + 2000;
+      setTimeout(() => { resync(true); views.forEach((v) => v.reset()); run(); }, 120);
     };
 
     // --- Lyrics data and word timings
@@ -887,6 +898,7 @@
         .withEndpointIdentifier("/track/{trackId}")
         .send();
       if (res?.status === 404) return { missing: true };
+      if (res?.status >= 400) throw Object.assign(new Error(`lyrics HTTP ${res.status}`), { status: res.status });
       return res?.body;
     };
     // Fallback for clients without RequestBuilder.
@@ -908,7 +920,7 @@
       for (const source of sources) {
         try {
           res = await source();
-          failed = false;
+          if (res != null) failed = false;
           if (res?.lyrics || res?.missing) break;
         } catch (err) {
           // 404 means the track has no lyrics; anything else is worth retrying later.
@@ -938,7 +950,10 @@
           result = { synced, lines };
         }
       }
-      if (!failed) cache.set(uri, result);
+      if (!failed) {
+        cache.set(uri, result);
+        if (cache.size > 60) cache.delete(cache.keys().next().value);
+      }
       return result;
     };
 
@@ -970,9 +985,9 @@
       if (!views.size) return;
       const p = playerPos();
       views.forEach((v) => v.progress?.(p));
-      const est = clock.pos + (paused() ? 0 : performance.now() - clock.at);
-      const drift = p - est;
-      if (Math.abs(drift) > 1200) { resync(true); views.forEach((v) => v.reset()); run(); }
+      const drift = p - estimate();
+      const jump = performance.now() < seekUntil ? 200 : 1200;
+      if (Math.abs(drift) > jump) { resync(true); views.forEach((v) => v.reset()); run(); }
       // Playback is ahead of us: catch up and re-time the line being sung.
       else if (drift > 200) { resync(false); views.forEach((v) => v.reset()); run(); }
       // We ran ahead (the track stalled or started late): the clock holds still
@@ -981,7 +996,10 @@
     };
 
     const onPlayPause = () => {
-      resync(false);
+      // A seek made while paused only shows up here.
+      const jumped = Math.abs(playerPos() - estimate()) > 1200;
+      resync(jumped);
+      if (jumped) views.forEach((v) => v.reset());
       views.forEach((v) => v.playState?.());
       run();
     };
@@ -991,11 +1009,13 @@
       if (!item || !views.size) return;
       trackUri = item.uri;
       data = null;
+      loaded = false;
       resync(true);
       views.forEach((v) => { v.meta?.(item); v.loading(); });
       const result = await fetchLyrics(item);
       if (trackUri !== item.uri || !views.size) return;
       data = result;
+      loaded = true;
       views.forEach((v) => v.render(data));
       resync(true);
       run();
@@ -1014,7 +1034,7 @@
       }
       const item = S.Player.data?.item;
       view.meta?.(item);
-      if (data) { view.render(data); run(); } else view.loading();
+      if (loaded) { view.render(data); run(); } else view.loading();
     };
 
     const detach = (view) => {
@@ -1049,7 +1069,9 @@
         if (!els.length) return;
         const target = els[Math.max(current, 0)];
         const ratio = current < 0 ? 0 : anchorRatio;
-        const shift = Math.min(-(target.offsetTop - viewport.clientHeight * ratio) + manual, 0);
+        const base = -(target.offsetTop - viewport.clientHeight * ratio);
+        const shift = Math.max(Math.min(base + manual, 0), -els.at(-1).offsetTop);
+        if (manual) manual = shift - base;
         list.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
       };
 
@@ -1132,15 +1154,15 @@
         manual -= e.deltaY;
         place();
         clearTimeout(manualTimer);
-        manualTimer = setTimeout(() => { manual = 0; place(); }, 3000);
+        // Unsynced lyrics are read by hand: they stay where they were scrolled to.
+        if (data?.synced) manualTimer = setTimeout(() => { manual = 0; place(); }, 3000);
       }, { passive: false });
 
       list.addEventListener("click", (e) => {
         const el = e.target.closest(".nl-line");
         if (!el || !data?.synced) return;
         manual = 0;
-        S.Player.seek(data.lines[Number(el.dataset.i)].start);
-        setTimeout(() => { resync(true); views.forEach((v) => v.reset()); run(); }, 120);
+        seekTo(data.lines[Number(el.dataset.i)].start);
       });
 
       return {
@@ -1272,8 +1294,7 @@
         drag = null;
         bar.classList.remove("is-dragging");
         if (!commit) return;
-        S.Player.seek(Math.round(target));
-        setTimeout(() => { resync(true); views.forEach((v) => v.reset()); run(); }, 120);
+        seekTo(target);
       };
       bar.addEventListener("pointerup", () => drop(true));
       bar.addEventListener("pointercancel", () => drop(false));
@@ -1381,6 +1402,7 @@
           document.querySelector('.Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > div:first-child');
         if (!widget) {
           delete root.dataset.nebulaNpv;
+          if (view) detach(view);
           return;
         }
         const useHero = !!hero && settings.npv === "ring";
