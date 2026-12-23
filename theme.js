@@ -567,13 +567,18 @@
     }
 
     const applyState = () => {
-      root.dataset.npState = S.Player.data?.isPaused ? "paused" : "playing";
+      root.dataset.npState = S.Player.data?.isPaused === false ? "playing" : "paused";
     };
 
     S.Player.addEventListener("songchange", applyTrack);
     S.Player.addEventListener("onplaypause", applyState);
     safe("cover", applyTrack);
-    safe("state", applyState);
+    // Spotify opens paused, and the player state can arrive after this script
+    // without any play/pause event: wait for it instead of assuming "playing".
+    (function firstState(tries = 0) {
+      if (!S.Player.data && tries < 120) { setTimeout(() => firstState(tries + 1), 500); return; }
+      safe("state", applyState);
+    })();
 
     // --- Home header
     safe("home header", () => createHomeHero(S));
