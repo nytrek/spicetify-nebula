@@ -220,7 +220,7 @@ body::after {
     no-repeat, no-repeat,
     repeat, repeat, repeat, repeat, repeat, repeat,
     no-repeat, no-repeat, no-repeat, no-repeat;
-  transition: --np-c1 1.6s ease, --np-c2 1.6s ease, --np-c3 1.6s ease;
+  transition: --np-c1 2.6s ease, --np-c2 2.6s ease, --np-c3 2.6s ease;
 }
 
 html[data-np-state="paused"] body::before { opacity: calc(var(--cover-strength) * .75); }
@@ -1544,6 +1544,12 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
 }
 
 #nebula-lyrics {
+  --nl-scrim: radial-gradient(120% 90% at 70% 50%, rgba(8, 8, 14, .34), rgba(8, 8, 14, .58) 100%);
+  --nl-card: var(--liquid-bg);
+  --nl-card-edge: var(--liquid-edge), 0 50px 100px -40px rgba(0, 0, 0, .7);
+  --nl-dim: .22;
+  --nl-past: .34;
+  --nl-unsung: rgba(255, 255, 255, .32);
   --nl-glass:
     linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 42%, rgba(255, 255, 255, .07));
   --nl-edge:
@@ -1585,8 +1591,8 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   max-width: 440px;
   padding: 26px;
   border-radius: 34px;
-  background: var(--liquid-bg);
-  box-shadow: var(--liquid-edge), 0 50px 100px -40px rgba(0, 0, 0, .7);
+  background: var(--nl-card);
+  box-shadow: var(--nl-card-edge);
 }
 .nl-cover {
   aspect-ratio: 1;
@@ -1736,8 +1742,7 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(120% 90% at 70% 50%, rgba(8, 8, 14, .34), rgba(8, 8, 14, .58) 100%);
+  background: var(--nl-scrim);
   pointer-events: none;
 }
 .nl-meta {
@@ -1791,6 +1796,15 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
 .nl-controls {
   gap: 12px;
 }
+.nl-now {
+  gap: 16px;
+  max-width: 430px;
+  padding: 24px 24px 22px;
+  border-radius: 38px;
+}
+.nl-cover {
+  border-radius: 24px;
+}
 /* What plays next, under the controls. */
 .nl-next {
   display: flex;
@@ -1832,6 +1846,110 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* Album name above the cover, as a quiet eyebrow. */
+.nl-album {
+  overflow: hidden;
+  margin: -4px 4px -6px;
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nl-album:empty {
+  display: none;
+}
+.nl-cover {
+  background: center / cover no-repeat;
+}
+/* Volume: a quiet row under the controls. */
+.nl-vol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -6px 0 -4px;
+}
+.nl-vol .nl-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.nl-vol-bar {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  height: 20px;
+  cursor: pointer;
+  touch-action: none;
+}
+.nl-vol-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .16);
+  transition: scale .18s var(--ease-out);
+}
+.nl-vol-bar:hover .nl-vol-track {
+  scale: 1 1.75;
+}
+.nl-vol-fill {
+  height: 100%;
+  background: rgba(255, 255, 255, .85);
+  transform-origin: left;
+}
+.nl-vol-fill:dir(rtl) {
+  transform-origin: right;
+}
+@media (max-height: 860px) {
+  .nl-vol { display: none; }
+}
+
+/* Frost: the lyrics view is light frosted glass too, not a dark stage. */
+html[data-nebula-tone="frost"] #nebula-lyrics {
+  --nl-scrim:
+    radial-gradient(90% 80% at 28% 50%, rgba(255, 255, 255, .10), transparent 70%),
+    linear-gradient(180deg, rgba(74, 74, 88, .40), rgba(60, 60, 74, .52));
+  --nl-card: linear-gradient(165deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .11) 46%, rgba(255, 255, 255, .17));
+  --nl-card-edge:
+    inset 0 0 0 1px rgba(255, 255, 255, .26),
+    inset 0 1.5px 0 rgba(255, 255, 255, .48),
+    0 40px 90px -44px rgba(24, 24, 36, .55);
+  --nl-glass: linear-gradient(160deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .13));
+  --nl-edge: inset 0 0 0 1px rgba(255, 255, 255, .26), inset 0 1px 0 rgba(255, 255, 255, .42);
+  --nl-dim: .4;
+  --nl-past: .5;
+  --nl-unsung: rgba(255, 255, 255, .46);
+}
+html[data-nebula-tone="frost"] #nebula-lyrics .nl-cover {
+  box-shadow:
+    0 26px 50px -22px rgba(24, 24, 36, .6),
+    0 0 0 1px rgba(255, 255, 255, .22),
+    0 0 80px -24px color-mix(in oklab, var(--np-c1) 60%, transparent);
+}
+html[data-nebula-tone="frost"] #nebula-lyrics .nl-btn:not(.nl-play):not(.nl-ghost) {
+  background: rgba(255, 255, 255, .2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+html[data-nebula-tone="frost"] #nebula-lyrics .nl-btn.nl-play {
+  box-shadow: 0 12px 26px -10px rgba(24, 24, 36, .55), inset 0 -2px 0 rgba(0, 0, 0, .06);
+}
+html[data-nebula-tone="frost"] #nebula-lyrics :is(.nl-progress-track, .nl-vol-track) {
+  background: rgba(255, 255, 255, .3);
+}
+html[data-nebula-tone="frost"] #nebula-lyrics .nl-next {
+  background: rgba(255, 255, 255, .16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 1px 0 rgba(255, 255, 255, .26);
+}
+html[data-nebula-tone="frost"] #nebula-lyrics :is(.nl-artist, .nl-times, .nl-next-label, .nl-album) {
+  color: rgba(255, 255, 255, .82);
+}
+html[data-nebula-tone="frost"] #nebula-lyrics .nl-line:not(.is-active):hover {
+  background-color: rgba(255, 255, 255, .12);
+}
+
 /* Text size: small A, big A. */
 .nl-size {
   position: absolute;
@@ -1902,7 +2020,7 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   font-weight: 850;
   letter-spacing: -.03em;
   line-height: 1.16;
-  opacity: .22;
+  opacity: var(--nl-dim, .22);
   cursor: pointer;
   transform: scale(.95);
   transform-origin: left center;
@@ -1917,7 +2035,7 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   transform-origin: right center;
 }
 .nl-line.is-past {
-  opacity: .34;
+  opacity: var(--nl-past, .34);
 }
 .nl-line.is-active {
   opacity: 1;
@@ -2016,7 +2134,7 @@ html[data-nebula-karaoke="off"] .nl-line.is-interlude.is-active {
   display: inline-block;
   white-space: pre;
   color: transparent;
-  background: linear-gradient(90deg, #fff calc(var(--f) - 22%), rgba(255, 255, 255, .32) var(--f));
+  background: linear-gradient(90deg, #fff calc(var(--f) - 22%), var(--nl-unsung, rgba(255, 255, 255, .32)) var(--f));
   -webkit-background-clip: text;
           background-clip: text;
   animation: nl-fill var(--wd) linear var(--ws) both;
@@ -2118,6 +2236,24 @@ html[data-np-state="paused"] .nl-line.is-karaoke .nl-word::after {
   font-size: calc(21px * var(--nl-scale, 1));
   line-height: 1.22;
   letter-spacing: -.02em;
+}
+/* In the panel the fill is an opacity fade per letter or word instead of the
+   gradient sweep. The sweep animates a custom property, which restyles and
+   repaints on the main thread every frame; inside the full app that measured
+   about 10% of a core while a line was being sung. Opacity stays on the
+   compositor. Lift and hold are dropped here for the same reason. */
+.nebula-lyrics-card .nl-line.is-karaoke .nl-ch {
+  color: #fff;
+  background: none;
+  animation: nl-fade var(--wd) linear var(--ws) both;
+}
+.nebula-lyrics-card .nl-line.is-karaoke .nl-word,
+.nebula-lyrics-card .nl-line.is-karaoke .nl-word.is-held {
+  animation: none;
+}
+@keyframes nl-fade {
+  from { opacity: .36; }
+  to   { opacity: 1; }
 }
 .nebula-lyrics-card .nl-line.is-interlude {
   padding-block: 12px;
@@ -2864,6 +3000,77 @@ html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="contro
   box-shadow: 0 6px 20px -6px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .5);
 }
 
+/* Studio dock: the progress line runs along the top edge of the whole dock
+   and the times sit either side of the controls, so the middle is one row. */
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .player-controls {
+  justify-content: center;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar {
+  position: absolute;
+  top: 1px;
+  left: 30px;
+  right: 30px;
+  width: auto;
+  height: 16px;
+  margin: 0;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-position"],
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-duration"] {
+  position: absolute;
+  top: 36px;
+  min-width: 0;
+  color: var(--ink-2) !important;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-position"] {
+  right: calc(50% + 126px);
+  text-align: end;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-duration"] {
+  left: calc(50% + 126px);
+  text-align: start;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-progressbar-container {
+  flex: 1;
+}
+/* Bigger, rounder cover and a stronger title on the left. */
+html[data-nebula-layout="studio"] .main-nowPlayingWidget-nowPlaying .main-coverSlotCollapsed-container,
+html[data-nebula-layout="studio"] .main-nowPlayingWidget-nowPlaying .main-coverSlotCollapsed-container :is(.cover-art, .cover-art img, .main-nowPlayingWidget-coverArt) {
+  border-radius: 16px !important;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-left {
+  padding-inline-start: 6px;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-nowPlayingBar .main-trackInfo-container {
+  margin-inline-start: 6px;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-nowPlayingBar .main-trackInfo-name,
+html[data-nebula-layout="studio"] .main-nowPlayingBar-nowPlayingBar .main-trackInfo-name a {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em;
+}
+/* Extra controls: evenly spaced glass circles. */
+html[data-nebula-layout="studio"] .main-nowPlayingBar-extraControls {
+  gap: 6px;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-extraControls button[data-testid]:not([data-testid="volume-bar-toggle-mute-button"]),
+html[data-nebula-layout="studio"] .main-nowPlayingBar-extraControls > span > button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--tint-1);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: background-color .15s ease, transform .15s var(--ease-out);
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-extraControls button[data-testid]:not([data-testid="volume-bar-toggle-mute-button"]):hover,
+html[data-nebula-layout="studio"] .main-nowPlayingBar-extraControls > span > button:hover {
+  background: var(--tint-2);
+  transform: translateY(-1px);
+}
+
 /* Studio: the library header reads as a section label. */
 html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints .main-yourLibraryX-collapseButton button {
   padding-inline-start: 14px;
@@ -3120,4 +3327,10 @@ html[data-nebula-clean] .main-topBar-UpgradeButton,
 html[data-nebula-clean] .Root__top-bar a[href="/download"],
 html[data-nebula-clean] .Root__globalNav a[href="/download"] {
   display: none !important;
+}
+
+/* Focused panel (setting, on by default): with Nebula's own cover and lyrics
+   on top, only the last section (what plays next) is kept below them. */
+html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > .main-nowPlayingView-section:not(:last-child) {
+  display: none;
 }

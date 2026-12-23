@@ -39,7 +39,8 @@ Every color on screen comes from the song that is playing, and cross-fades when 
 - The current line fills up **letter by letter** (or word by word), and held words grow and glow.
 - **Click a line** to jump to it, or drag the seek bar under the cover.
 - Press <kbd>F</kbd> for real full screen. The pointer and buttons fade away while you watch.
-- Shuffle, repeat, like and **what plays next** sit right under the cover, and <kbd>←</kbd> <kbd>→</kbd> jump five seconds.
+- Shuffle, repeat, like, volume and **what plays next** sit right under the cover, and <kbd>←</kbd> <kbd>→</kbd> jump five seconds.
+- The view follows the tone: with *Frost* the card and the stage are light frosted glass.
 - The same synced lyrics sit **under the cover in the right panel**.
 - Three text sizes. Uses Spotify's own lyrics, and can be turned off if you prefer another lyrics extension.
 
@@ -98,6 +99,7 @@ Home, playlists, albums, artist pages, search, the queue, the Marketplace and [F
 
 - **Two layouts.** *Classic* keeps Spotify's shell. *Studio* rebuilds it: Home, Search, Liked Songs and Recents in a labelled sidebar, its own typeface, compact page headers with a round artist photo, pill buttons, glass browse tiles and a bigger player.
 - **Two styles, four tones.** The clean *Nebula* look or the violet *Aurora v1*, in frost (light frosted glass), normal, dark or OLED black.
+- **Smooth song changes.** The background cross-fades from one cover to the next, and a skip in the middle of a fade starts from what is on screen instead of jumping.
 - **Less noise.** The Jam invite, the recommendations notice and upgrade or install buttons are hidden (one switch brings them back).
 - **You always know where you are.** The playing track is highlighted in every list and the open playlist, album or artist is marked in the library.
 - **Accent from the cover.** Keep bars, ring and highlights white, or let them take a color from the artwork.
@@ -178,6 +180,7 @@ Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Al
 | | Extra effects | On · Off | On |
 | Right panel | Now playing | Cover + ring · Video / canvas | Cover + ring |
 | | Lyrics in right panel | On · Off | On |
+| | Focused panel | On · Off | On |
 | Lyrics | Nebula lyrics | On · Off | On |
 | | Karaoke | By letter · By word · Off | By letter |
 | | Lyrics size | Small · Medium · Large | Medium |

@@ -67,6 +67,8 @@
       accent: "Accent color", accentHint: "White, or a color taken from the cover for bars, ring and highlights.",
       accentWhite: "White", accentCover: "From cover",
       lyricsSize: "Lyrics size", lyricsSizeHint: "Text size of Nebula lyrics.",
+      focus: 'Focused panel', focusHint: 'Under the cover and lyrics, keeps only what plays next: hides related videos, About the artist and credits.',
+      volume: "Volume",
       upNext: "Up next", textSize: "Text size", like: "Save to Liked Songs", shuffle: "Shuffle", repeat: "Repeat",
       clean: "Hide promotions", cleanHint: "Hides the Jam invite, the recommendations notice and upgrade or install buttons.",
       sizeS: "Small", sizeM: "Medium", sizeL: "Large",
@@ -100,6 +102,8 @@
       accent: "Color de acento", accentHint: "Blanco, o un color sacado de la portada para barras, anillo y resaltados.",
       accentWhite: "Blanco", accentCover: "De la portada",
       lyricsSize: "Tamaño de la letra", lyricsSizeHint: "Tamaño del texto en las letras Nebula.",
+      focus: 'Panel enfocado', focusHint: 'Bajo la portada y la letra deja solo lo que suena después: oculta vídeos relacionados, Sobre el artista y créditos.',
+      volume: "Volumen",
       upNext: "A continuación", textSize: "Tamaño del texto", like: "Guardar en Tus me gusta", shuffle: "Aleatorio", repeat: "Repetir",
       clean: "Ocultar promociones", cleanHint: "Oculta la invitación a Jam, el aviso de recomendaciones y los botones de mejorar plan o instalar.",
       sizeS: "Pequeño", sizeM: "Mediano", sizeL: "Grande",
@@ -133,6 +137,8 @@
       accent: "Cor de destaque", accentHint: "Branco, ou uma cor tirada da capa para barras, anel e destaques.",
       accentWhite: "Branco", accentCover: "Da capa",
       lyricsSize: "Tamanho da letra", lyricsSizeHint: "Tamanho do texto nas letras Nebula.",
+      focus: 'Painel focado', focusHint: 'Abaixo da capa e da letra, mantém só o que toca a seguir: oculta vídeos relacionados, Sobre o artista e créditos.',
+      volume: "Volume",
       upNext: "A seguir", textSize: "Tamanho do texto", like: "Salvar em Músicas Curtidas", shuffle: "Aleatório", repeat: "Repetir",
       clean: "Ocultar promoções", cleanHint: "Oculta o convite para Jam, o aviso de recomendações e os botões de upgrade ou instalação.",
       sizeS: "Pequeno", sizeM: "Médio", sizeL: "Grande",
@@ -166,6 +172,8 @@
       accent: "Couleur d'accent", accentHint: "Blanc, ou une couleur tirée de la pochette pour les barres, l'anneau et les mises en avant.",
       accentWhite: "Blanc", accentCover: "De la pochette",
       lyricsSize: "Taille des paroles", lyricsSizeHint: "Taille du texte des paroles Nebula.",
+      focus: 'Panneau épuré', focusHint: 'Sous la pochette et les paroles, ne garde que la suite : masque les clips associés, À propos de l\'artiste et les crédits.',
+      volume: "Volume",
       upNext: "À suivre", textSize: "Taille du texte", like: "Ajouter aux Titres likés", shuffle: "Aléatoire", repeat: "Répéter",
       clean: "Masquer les promotions", cleanHint: "Masque l'invitation Jam, l'avis sur les recommandations et les boutons d'abonnement ou d'installation.",
       sizeS: "Petite", sizeM: "Moyenne", sizeL: "Grande",
@@ -199,6 +207,8 @@
       accent: "Akzentfarbe", accentHint: "Weiß oder eine Farbe aus dem Cover für Leisten, Ring und Hervorhebungen.",
       accentWhite: "Weiß", accentCover: "Vom Cover",
       lyricsSize: "Songtext-Größe", lyricsSizeHint: "Textgröße des Nebula-Songtexts.",
+      focus: 'Fokussierte Seitenleiste', focusHint: 'Unter Cover und Songtext bleibt nur, was als Nächstes läuft: blendet ähnliche Videos, Künstlerinfo und Credits aus.',
+      volume: "Lautstärke",
       upNext: "Als Nächstes", textSize: "Textgröße", like: "Zu Lieblingssongs hinzufügen", shuffle: "Zufallswiedergabe", repeat: "Wiederholen",
       clean: "Werbung ausblenden", cleanHint: "Blendet die Jam-Einladung, den Empfehlungshinweis und Upgrade- oder Installationsbuttons aus.",
       sizeS: "Klein", sizeM: "Mittel", sizeL: "Groß",
@@ -232,6 +242,8 @@
       accent: "Colore d'accento", accentHint: "Bianco, oppure un colore preso dalla copertina per barre, anello ed evidenziazioni.",
       accentWhite: "Bianco", accentCover: "Dalla copertina",
       lyricsSize: "Dimensione del testo", lyricsSizeHint: "Dimensione dei testi Nebula.",
+      focus: 'Pannello essenziale', focusHint: 'Sotto copertina e testo resta solo ciò che viene dopo: nasconde video correlati, Informazioni sull\'artista e crediti.',
+      volume: "Volume",
       upNext: "A seguire", textSize: "Dimensione del testo", like: "Salva in Brani che ti piacciono", shuffle: "Casuale", repeat: "Ripeti",
       clean: "Nascondi promozioni", cleanHint: "Nasconde l'invito a Jam, l'avviso sui consigli e i pulsanti di upgrade o installazione.",
       sizeS: "Piccola", sizeM: "Media", sizeL: "Grande",
@@ -260,6 +272,7 @@
     karaoke: "letter",   // "letter" | "word" | "off"
     lyricsSize: "m",     // "s" | "m" | "l"
     clean: true,         // hide Spotify's promotions
+    focus: true,         // right panel: only cover, lyrics and what plays next
     calm: false,         // follow the system "reduce motion" preference
   };
   const settings = (() => {
@@ -294,6 +307,8 @@
     root.dataset.nebulaKaraoke = settings.karaoke;
     if (settings.clean) root.dataset.nebulaClean = "";
     else delete root.dataset.nebulaClean;
+    if (settings.focus) root.dataset.nebulaFocus = "";
+    else delete root.dataset.nebulaFocus;
     if (calm()) root.dataset.nebulaCalm = "";
     else delete root.dataset.nebulaCalm;
   };
@@ -541,28 +556,55 @@
       const brightness = parseFloat(getComputedStyle(root).getPropertyValue("--cover-brightness")) || 0.56;
       ctx.filter = `blur(4px) saturate(1.6) brightness(${brightness})`;
       ctx.drawImage(img, -10, -10, size + 20, size + 20);
-      return canvas.toDataURL("image/png");
+      return canvas;
     };
 
+    // background-image cannot be interpolated: the previous cover stays
+    // underneath and the new one fades in with an opacity-only animation.
+    // A skip in the middle of a fade starts from what is on screen at that
+    // moment (the two covers mixed), so quick skips never pop.
+    const FADE_MS = 2600;
+    const urlOf = (canvas) => `url("${canvas.toDataURL("image/png")}")`;
     let settle = 0;
-    // background-image cannot be interpolated: keep the previous cover underneath
-    // and fade the new one in with an opacity-only animation.
+    let fade = null;
+    let shown = null;      // canvas of the cover being faded in (or settled)
+    let under = null;      // canvas underneath it
     const crossfadeTo = (next) => {
-      const previous = root.style.getPropertyValue("--np-ambient");
-      root.style.setProperty("--np-ambient", next);
-      if (!previous || calm()) {
-        root.style.setProperty("--np-ambient-prev", next);
+      const first = !shown;
+      if (fade && under && shown) {
+        const strength = parseFloat(getComputedStyle(root).getPropertyValue("--cover-strength")) || 1;
+        const alpha = Math.min(Math.max(parseFloat(getComputedStyle(document.body, "::before").opacity) / strength, 0), 1);
+        const mix = document.createElement("canvas");
+        mix.width = mix.height = under.width;
+        const ctx = mix.getContext("2d");
+        ctx.drawImage(under, 0, 0);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(shown, 0, 0);
+        under = mix;
+        fade.cancel();
+      } else {
+        under = shown;
+      }
+      fade = null;
+      shown = next;
+      const nextUrl = urlOf(next);
+      root.style.setProperty("--np-ambient", nextUrl);
+      clearTimeout(settle);
+      if (first || calm()) {
+        root.style.setProperty("--np-ambient-prev", nextUrl);
         return;
       }
-      root.style.setProperty("--np-ambient-prev", previous);
+      root.style.setProperty("--np-ambient-prev", urlOf(under));
       const target = getComputedStyle(document.body, "::before").opacity;
-      document.body.animate([{ opacity: 0 }, { opacity: target }], {
-        duration: 1600,
-        easing: "ease-in-out",
+      fade = document.body.animate([{ opacity: 0 }, { opacity: target }], {
+        duration: FADE_MS,
+        easing: "cubic-bezier(.45, 0, .25, 1)",
         pseudoElement: "::before",
       });
-      clearTimeout(settle);
-      settle = setTimeout(() => root.style.setProperty("--np-ambient-prev", next), 1700);
+      settle = setTimeout(() => {
+        fade = null;
+        root.style.setProperty("--np-ambient-prev", nextUrl);
+      }, FADE_MS + 100);
     };
 
     let generation = 0;
@@ -574,7 +616,7 @@
 
       const url = imageOf(item);
       if (url) {
-        let ambient = "";
+        let ambient = null;
         try {
           ambient = ambientOf(await loadImage(url, true));
         } catch {
@@ -583,7 +625,7 @@
         if (current !== generation) return;
         setVar("--np-image", `url("${url}")`);
         if (ambient) {
-          crossfadeTo(`url("${ambient}")`);
+          crossfadeTo(ambient);
           root.dataset.npAmbient = "";
         } else {
           delete root.dataset.npAmbient;
@@ -720,6 +762,7 @@
       section(t("secPanel"));
       row(t("npv"), t("npvHint"), choice("npv", [["ring", t("npvRing")], ["video", t("npvVideo")]]));
       row(t("panelLyrics"), t("panelLyricsHint"), toggle("panelLyrics"));
+      row(t("focus"), t("focusHint"), toggle("focus"));
       section(t("secLyrics"));
       row(t("useLyrics"), t("useLyricsHint"), toggle("lyrics"));
       row(t("karaoke"), t("karaokeHint"), choice("karaoke", [["letter", t("kLetter")], ["word", t("kWord")], ["off", t("kOff")]]));
@@ -1453,6 +1496,7 @@
         <button class="nl-size" type="button"><span>A</span><span>A</span></button>
         <div class="nl-stage">
           <aside class="nl-now">
+            <div class="nl-album"></div>
             <div class="nl-cover"><img alt=""></div>
             <div class="nl-meta">
               <div class="nl-names"><div class="nl-title"></div><div class="nl-artist"></div></div>
@@ -1469,6 +1513,10 @@
               <button class="nl-btn" data-act="next" type="button"></button>
               <button class="nl-btn nl-ghost" data-act="repeat" type="button"></button>
             </div>
+            <div class="nl-vol">
+              <button class="nl-btn nl-ghost" data-act="mute" type="button"></button>
+              <div class="nl-vol-bar"><div class="nl-vol-track"><div class="nl-vol-fill"></div></div></div>
+            </div>
             <div class="nl-next" hidden><img alt=""><div><span class="nl-next-label"></span><span class="nl-next-title"></span></div></div>
           </aside>
           <section class="nl-viewport"></section>
@@ -1484,6 +1532,55 @@
       q('[data-act="repeat"]').setAttribute("aria-label", t("repeat"));
       q('[data-act="like"]').setAttribute("aria-label", t("like"));
       q(".nl-next-label").textContent = t("upNext");
+      q('[data-act="mute"]').setAttribute("aria-label", t("volume"));
+
+      // Volume: click or drag, applied while dragging.
+      const volBar = q(".nl-vol-bar");
+      const volume = () => { try { return S.Player.getMute?.() ? 0 : S.Player.getVolume() ?? 1; } catch { return 1; } };
+      const paintVolume = (v = volume()) => {
+        q(".nl-vol-fill").style.transform = `scaleX(${Math.min(Math.max(v, 0), 1).toFixed(3)})`;
+        q('[data-act="mute"]').innerHTML = svg(v === 0 ? "volume-off" : v < 0.5 ? "volume-one-wave" : "volume-two-wave");
+      };
+      let volDrag = false;
+      const volAt = (e) => {
+        const r = volBar.getBoundingClientRect();
+        let ratio = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
+        if (getComputedStyle(volBar).direction === "rtl") ratio = 1 - ratio;
+        return ratio;
+      };
+      const setVolume = (v) => safe("volume", () => {
+        if (v > 0 && S.Player.getMute?.()) S.Player.setMute?.(false);
+        S.Player.setVolume(v);
+        paintVolume(v);
+      });
+      volBar.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        volBar.setPointerCapture(e.pointerId);
+        volDrag = true;
+        setVolume(volAt(e));
+      });
+      volBar.addEventListener("pointermove", (e) => { if (volDrag) setVolume(volAt(e)); });
+      const volEnd = () => { volDrag = false; };
+      volBar.addEventListener("pointerup", volEnd);
+      volBar.addEventListener("pointercancel", volEnd);
+      paintVolume();
+
+      // Cover: the previous one stays behind while the new one fades in.
+      const coverImg = q(".nl-cover img");
+      let coverGen = 0;
+      const setCover = (url) => {
+        if (!url || coverImg.dataset.url === url) return;
+        const mine = ++coverGen;
+        const old = coverImg.dataset.url;
+        coverImg.dataset.url = url;
+        if (!old) { coverImg.src = url; return; }
+        loadImage(url, false).catch(() => null).then(() => {
+          if (mine !== coverGen) return;
+          q(".nl-cover").style.backgroundImage = `url("${old}")`;
+          coverImg.src = url;
+          if (!calm()) coverImg.animate([{ opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1 }], { duration: 700, easing: "cubic-bezier(.22, 1, .36, 1)" });
+        });
+      };
       q(".nl-size").setAttribute("aria-label", t("textSize"));
       q(".nl-size").title = t("textSize");
       q(".nl-size").addEventListener("click", () => cycleSize(1));
@@ -1557,6 +1654,7 @@
         q('[data-act="shuffle"]').classList.toggle("is-on", !!S.Player.getShuffle?.());
         q('[data-act="repeat"]').classList.toggle("is-on", repeat > 0);
         q('[data-act="repeat"]').innerHTML = svg(repeat === 2 ? "repeat-once" : "repeat");
+        if (!volDrag) paintVolume();
         const liked = !!S.Player.getHeart?.();
         q('[data-act="like"]').classList.toggle("is-on", liked);
         q('[data-act="like"]').innerHTML = svg(liked ? "heart-active" : "heart");
@@ -1575,6 +1673,7 @@
       q(".nl-now").addEventListener("click", (e) => {
         const act = e.target.closest("[data-act]")?.dataset.act;
         if (!act) return;
+        if (act === "mute") { safe("mute", () => S.Player.toggleMute?.()); setTimeout(paintVolume, 150); }
         if (act === "back") S.Player.back();
         if (act === "next") S.Player.next();
         if (act === "play") S.Player.togglePlay();
@@ -1591,7 +1690,8 @@
         ...lines,
         meta(item) {
           if (!item) return;
-          q(".nl-cover img").src = imageOf(item);
+          setCover(imageOf(item));
+          q(".nl-album").textContent = item.album?.name || item.metadata?.album_title || "";
           q(".nl-title").textContent = item.name || item.metadata?.title || "";
           q(".nl-artist").textContent = item.artists?.map((a) => a.name).join(", ") || item.metadata?.artist_name || "";
           playState();

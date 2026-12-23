@@ -19,6 +19,7 @@
 | `data-nebula-ready` | Set when the welcome screen ends; panels animate in |
 | `data-nebula-layout`, `-style`, `-tone`, `-accent`, `-bg`, `-fx`, `-karaoke`, `-lsize` | Current settings |
 | `--accent` | White, or a color from the cover when Accent color is *From cover* |
+| `data-nebula-clean`, `data-nebula-focus` | Hide promotions · Focused right panel |
 | `data-nebula-current` | On the library row of the page that is open |
 | `data-nebula-playing` | On the track row that is playing |
 | `data-nebula-avatar`, `--nebula-avatar` | On the artist header in Studio: artist URI and profile photo |
