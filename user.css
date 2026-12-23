@@ -1546,8 +1546,17 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
 
 #nebula-lyrics {
   --nl-scrim: radial-gradient(120% 90% at 70% 50%, rgba(8, 8, 14, .34), rgba(8, 8, 14, .58) 100%);
-  --nl-card: var(--liquid-bg);
-  --nl-card-edge: var(--liquid-edge), 0 50px 100px -40px rgba(0, 0, 0, .7);
+  --nl-cover-shadow:
+    0 44px 90px -36px rgba(0, 0, 0, .8),
+    0 0 0 1px rgba(255, 255, 255, .08),
+    0 0 110px -30px color-mix(in oklab, var(--np-c1) 70%, transparent);
+  --nl-tray: var(--liquid-bg);
+  --nl-tray-edge: var(--liquid-edge);
+  --nl-chip: rgba(255, 255, 255, .1);
+  --nl-chip-edge: inset 0 0 0 1px rgba(255, 255, 255, .1);
+  --nl-rule: rgba(255, 255, 255, .08);
+  --nl-track: rgba(255, 255, 255, .18);
+  --nl-ink-2: var(--ink-2);
   --nl-dim: .22;
   --nl-past: .34;
   --nl-unsung: rgba(255, 255, 255, .32);
@@ -1583,26 +1592,22 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   min-height: 0;
 }
 
+/* The now-playing side is not a box: the cover and the controls float on the
+   stage, and only the small tray at the bottom is a glass panel, like the
+   sidebar and the player bar. */
 .nl-now {
   justify-self: end;
   display: flex;
   flex-direction: column;
-  gap: 18px;
   width: 100%;
-  max-width: 440px;
-  padding: 26px;
-  border-radius: 34px;
-  background: var(--nl-card);
-  box-shadow: var(--nl-card-edge);
+  max-width: 420px;
 }
 .nl-cover {
   aspect-ratio: 1;
-  border-radius: 22px;
   overflow: hidden;
-  box-shadow:
-    0 30px 60px -20px rgba(0, 0, 0, .75),
-    0 0 90px -20px color-mix(in oklab, var(--np-c1) 75%, transparent);
-  transition: box-shadow 1.6s ease;
+  border-radius: 30px;
+  background: center / cover no-repeat;
+  box-shadow: var(--nl-cover-shadow);
 }
 .nl-cover img {
   display: block;
@@ -1610,175 +1615,177 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   height: 100%;
   object-fit: cover;
 }
-.nl-title {
-  overflow: hidden;
-  font-size: clamp(20px, 1.7vw, 28px);
-  font-weight: 800;
-  letter-spacing: -.025em;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.nl-artist {
-  margin-top: 4px;
-  overflow: hidden;
-  color: var(--ink-2);
-  font-size: 16px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-/* The bar is a tall hit area around a thin track; click or drag to seek. */
-.nl-progress {
-  display: grid;
-  align-items: center;
-  height: 20px;
-  cursor: pointer;
-  touch-action: none;
-}
-.nl-progress-track {
-  height: 4px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .16);
-  transition: scale .18s var(--ease-out), background-color .15s ease;
-}
-.nl-progress:hover .nl-progress-track,
-.nl-progress.is-dragging .nl-progress-track {
-  scale: 1 1.75;
-  background: rgba(255, 255, 255, .24);
-}
-.nl-progress-fill {
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .35s linear, --accent 1.6s ease;
-}
-.nl-progress-fill:dir(rtl) {
-  transform-origin: right;
-}
-.nl-progress.is-dragging .nl-progress-fill {
-  transition: none;
-}
-.nl-times {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 2px;
-  color: var(--ink-3);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  contain: content;
-}
-.nl-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-}
-
-.nl-btn,
-.nl-close,
-.nl-fs {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: #fff;
-  background: rgba(255, 255, 255, .1);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
-  cursor: pointer;
-  transition: background-color .15s ease, transform .15s var(--ease-out);
-}
-.nl-btn svg,
-.nl-close svg,
-.nl-fs svg {
-  width: 18px;
-  height: 18px;
-}
-.nl-btn:hover,
-.nl-close:hover,
-.nl-fs:hover {
-  background: rgba(255, 255, 255, .18);
-  transform: scale(1.06);
-}
-.nl-btn:active,
-.nl-close:active,
-.nl-fs:active {
-  transform: scale(.94);
-}
-.nl-btn.nl-play {
-  width: 60px;
-  height: 60px;
-  color: #0a0a0d;
-  background: #fff;
-}
-.nl-btn.nl-play svg {
-  width: 22px;
-  height: 22px;
-}
-.nl-close,
-.nl-fs {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  z-index: 2;
-  width: 40px;
-  height: 40px;
-  background: var(--nl-glass);
-  box-shadow: var(--nl-edge);
-}
-.nl-fs {
-  right: 74px;
-}
-.nl-fs svg {
-  width: 15px;
-  height: 15px;
-}
-/* A soft dark vignette so the lyrics stay readable over pale covers. */
-#nebula-lyrics::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--nl-scrim);
-  pointer-events: none;
-}
 .nl-meta {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  margin-top: 26px;
 }
 .nl-names {
   flex: 1;
   min-width: 0;
 }
-.nl-btn.nl-like {
-  flex: none;
-  width: 42px;
-  height: 42px;
+.nl-title {
+  overflow: hidden;
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 800;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
-.nl-btn.nl-like.is-on {
-  color: var(--accent);
-  background: rgba(255, 255, 255, .16);
+.nl-artist {
+  margin-top: 5px;
+  overflow: hidden;
+  color: var(--nl-ink-2);
+  font-size: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Bars: a tall hit area around a thin track, with a round handle that rides
+   on a transform. Click or drag. */
+.nl-seek {
+  margin-top: 18px;
+}
+.nl-progress,
+.nl-vol-bar {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: 22px;
+  cursor: pointer;
+  touch-action: none;
+}
+.nl-progress-track,
+.nl-vol-track {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--nl-track);
+}
+.nl-progress-fill,
+.nl-vol-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s linear, --accent 1.6s ease;
+}
+.nl-vol-fill {
+  background: #fff;
+  transition: none;
+}
+:is(.nl-progress-fill, .nl-vol-fill):dir(rtl) {
+  transform-origin: right;
+}
+.nl-knob {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform .35s linear;
+}
+.nl-vol-bar .nl-knob,
+.nl-progress.is-dragging :is(.nl-knob, .nl-progress-fill) {
+  transition: none;
+}
+.nl-knob i {
+  position: absolute;
+  top: 50%;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(12, 12, 20, .4), 0 0 0 .5px rgba(12, 12, 20, .14);
+  transition: scale .16s var(--ease-out);
+}
+.nl-knob:dir(rtl) i {
+  left: auto;
+  right: -7px;
+}
+:is(.nl-progress, .nl-vol-bar):hover .nl-knob i,
+.nl-progress.is-dragging .nl-knob i {
+  scale: 1.22;
+}
+.nl-vol-bar .nl-knob i {
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  left: -6px;
+}
+.nl-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1px;
+  color: var(--nl-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  contain: content;
+}
+
+/* Controls: plain icons, and one filled button. */
+.nl-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 6px;
+}
+.nl-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: none;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, transform .15s var(--ease-out);
+}
+.nl-btn svg {
+  width: 22px;
+  height: 22px;
+}
+.nl-btn:hover {
+  background: rgba(255, 255, 255, .1);
+  transform: scale(1.06);
+}
+.nl-btn:active {
+  transform: scale(.94);
+}
+.nl-btn.nl-play {
+  width: 68px;
+  height: 68px;
+  margin-inline: 6px;
+  color: #101016;
+  background: linear-gradient(150deg, #fff 22%, color-mix(in srgb, var(--accent) 82%, #fff) 100%);
+  box-shadow: 0 14px 30px -12px rgba(12, 12, 20, .6), inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.nl-btn.nl-play:hover {
+  background: linear-gradient(150deg, #fff 22%, color-mix(in srgb, var(--accent) 82%, #fff) 100%);
+}
+.nl-btn.nl-play svg {
+  width: 24px;
+  height: 24px;
 }
 .nl-btn.nl-ghost {
   position: relative;
-  width: 40px;
-  height: 40px;
-  color: var(--ink-2);
-  background: none;
-  box-shadow: none;
+  width: 42px;
+  height: 42px;
+  color: var(--nl-ink-2);
 }
 .nl-btn.nl-ghost svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 .nl-btn.nl-ghost:hover {
   color: #fff;
-  background: rgba(255, 255, 255, .1);
 }
 .nl-btn.nl-ghost.is-on {
   color: var(--accent);
@@ -1786,7 +1793,7 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
 .nl-btn.nl-ghost.is-on::after {
   content: "";
   position: absolute;
-  bottom: 3px;
+  bottom: 4px;
   left: 50%;
   width: 4px;
   height: 4px;
@@ -1794,28 +1801,34 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   border-radius: 50%;
   background: currentColor;
 }
-.nl-controls {
-  gap: 12px;
+.nl-btn.nl-like {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: var(--nl-chip);
+  box-shadow: var(--nl-chip-edge);
 }
-.nl-now {
-  gap: 16px;
-  max-width: 430px;
-  padding: 24px 24px 22px;
-  border-radius: 38px;
+.nl-btn.nl-like svg {
+  width: 18px;
+  height: 18px;
 }
-.nl-cover {
+.nl-btn.nl-like.is-on {
+  color: var(--accent);
+}
+
+/* Tray: what plays next, and the volume. */
+.nl-tray {
+  margin-top: 22px;
+  padding: 6px;
   border-radius: 24px;
+  background: var(--nl-tray);
+  box-shadow: var(--nl-tray-edge);
 }
-/* What plays next, under the controls. */
 .nl-next {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 2px;
-  padding: 10px 12px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .07);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  padding: 6px 10px 6px 6px;
   contain: content;
 }
 .nl-next[hidden] {
@@ -1823,18 +1836,18 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
 }
 .nl-next img {
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
   object-fit: cover;
 }
 .nl-next > div {
   display: grid;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .nl-next-label {
-  color: var(--ink-3);
+  color: var(--nl-ink-2);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .16em;
@@ -1847,105 +1860,101 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-/* Album name above the cover, as a quiet eyebrow. */
-.nl-album {
-  overflow: hidden;
-  margin: -4px 4px -6px;
-  color: var(--ink-2);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.nl-album:empty {
-  display: none;
-}
-.nl-cover {
-  background: center / cover no-repeat;
-}
-/* Volume: a quiet row under the controls. */
 .nl-vol {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin: -6px 0 -4px;
+  gap: 6px;
+  padding: 0 14px 0 4px;
+}
+.nl-next:not([hidden]) + .nl-vol {
+  margin-top: 4px;
+  border-top: 1px solid var(--nl-rule);
 }
 .nl-vol .nl-btn {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
 }
 .nl-vol-bar {
   flex: 1;
-  display: grid;
-  align-items: center;
-  height: 20px;
-  cursor: pointer;
-  touch-action: none;
-}
-.nl-vol-track {
-  height: 4px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .16);
-  transition: scale .18s var(--ease-out);
-}
-.nl-vol-bar:hover .nl-vol-track {
-  scale: 1 1.75;
-}
-.nl-vol-fill {
-  height: 100%;
-  background: rgba(255, 255, 255, .85);
-  transform-origin: left;
-}
-.nl-vol-fill:dir(rtl) {
-  transform-origin: right;
 }
 @media (max-height: 860px) {
   .nl-vol { display: none; }
 }
+@media (max-height: 760px) {
+  .nl-tray { display: none; }
+}
 
-/* Frost: the lyrics view is light frosted glass too, not a dark stage. */
+/* Corner buttons. */
+.nl-close,
+.nl-fs {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--nl-glass);
+  box-shadow: var(--nl-edge);
+  cursor: pointer;
+}
+.nl-fs {
+  right: 74px;
+}
+.nl-close svg {
+  width: 18px;
+  height: 18px;
+}
+.nl-fs svg {
+  width: 15px;
+  height: 15px;
+}
+:is(.nl-close, .nl-fs):hover {
+  transform: scale(1.06);
+}
+:is(.nl-close, .nl-fs):active {
+  transform: scale(.94);
+}
+
+/* A soft scrim so the lyrics stay readable whatever the cover is. */
+#nebula-lyrics::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nl-scrim);
+  pointer-events: none;
+}
+
+/* Frost: the stage is the same neutral glass as the rest of the app. */
 html[data-nebula-tone="frost"] #nebula-lyrics {
   --nl-scrim:
     radial-gradient(90% 80% at 28% 50%, rgba(255, 255, 255, .08), transparent 70%),
     linear-gradient(180deg, rgba(60, 60, 72, .22), rgba(48, 48, 60, .36));
-  --nl-card: linear-gradient(165deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .11) 46%, rgba(255, 255, 255, .17));
-  --nl-card-edge:
-    inset 0 0 0 1px rgba(255, 255, 255, .26),
-    inset 0 1.5px 0 rgba(255, 255, 255, .48),
-    0 40px 90px -44px rgba(24, 24, 36, .55);
-  --nl-glass: linear-gradient(160deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .13));
-  --nl-edge: inset 0 0 0 1px rgba(255, 255, 255, .26), inset 0 1px 0 rgba(255, 255, 255, .42);
+  --nl-cover-shadow:
+    0 44px 80px -40px rgba(14, 14, 24, .7),
+    0 0 0 1px rgba(255, 255, 255, .16);
+  --nl-tray: rgba(44, 44, 54, .42);
+  --nl-tray-edge:
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .2),
+    0 26px 50px -30px rgba(14, 14, 24, .6);
+  --nl-chip: rgba(44, 44, 54, .38);
+  --nl-chip-edge: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .2);
+  --nl-rule: rgba(255, 255, 255, .1);
+  --nl-track: rgba(255, 255, 255, .26);
+  --nl-ink-2: rgba(255, 255, 255, .8);
+  --nl-glass: rgba(44, 44, 54, .42);
+  --nl-edge: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .22);
   --nl-dim: .4;
   --nl-past: .5;
   --nl-unsung: rgba(255, 255, 255, .46);
-}
-html[data-nebula-tone="frost"] #nebula-lyrics .nl-cover {
-  box-shadow:
-    0 26px 50px -22px rgba(24, 24, 36, .6),
-    0 0 0 1px rgba(255, 255, 255, .22),
-    0 0 70px -30px rgba(20, 20, 30, .5);
-}
-html[data-nebula-tone="frost"] #nebula-lyrics .nl-btn:not(.nl-play):not(.nl-ghost) {
-  background: rgba(255, 255, 255, .2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22), inset 0 1px 0 rgba(255, 255, 255, .3);
-}
-html[data-nebula-tone="frost"] #nebula-lyrics .nl-btn.nl-play {
-  box-shadow: 0 12px 26px -10px rgba(24, 24, 36, .55), inset 0 -2px 0 rgba(0, 0, 0, .06);
-}
-html[data-nebula-tone="frost"] #nebula-lyrics :is(.nl-progress-track, .nl-vol-track) {
-  background: rgba(255, 255, 255, .3);
-}
-html[data-nebula-tone="frost"] #nebula-lyrics .nl-next {
-  background: rgba(255, 255, 255, .16);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), inset 0 1px 0 rgba(255, 255, 255, .26);
-}
-html[data-nebula-tone="frost"] #nebula-lyrics :is(.nl-artist, .nl-times, .nl-next-label, .nl-album) {
-  color: rgba(255, 255, 255, .82);
 }
 html[data-nebula-tone="frost"] #nebula-lyrics .nl-line:not(.is-active):hover {
   background-color: rgba(255, 255, 255, .12);
@@ -1979,9 +1988,6 @@ html[data-nebula-tone="frost"] #nebula-lyrics .nl-line:not(.is-active):hover {
   transform: scale(1.06);
 }
 .nl-size:dir(rtl) { right: auto; left: 124px; }
-@media (max-height: 760px) {
-  .nl-next { display: none; }
-}
 
 /* Cinema mode: after a few seconds without the pointer, only the song is left. */
 #nebula-lyrics :is(.nl-close, .nl-fs, .nl-size) {

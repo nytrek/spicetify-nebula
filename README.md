@@ -40,7 +40,7 @@ Every color on screen comes from the song that is playing, and cross-fades when 
 - **Click a line** to jump to it, or drag the seek bar under the cover.
 - Press <kbd>F</kbd> for real full screen. The pointer and buttons fade away while you watch.
 - Shuffle, repeat, like, volume and **what plays next** sit right under the cover, and <kbd>←</kbd> <kbd>→</kbd> jump five seconds.
-- The view follows the tone: with *Frost* the card and the stage are light frosted glass.
+- The view follows the tone: with *Frost* the stage is the same neutral frosted glass as the rest of the app.
 - The same synced lyrics sit **under the cover in the right panel**.
 - Three text sizes. Uses Spotify's own lyrics, and can be turned off if you prefer another lyrics extension.
 

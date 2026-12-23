@@ -1496,14 +1496,13 @@
         <button class="nl-size" type="button"><span>A</span><span>A</span></button>
         <div class="nl-stage">
           <aside class="nl-now">
-            <div class="nl-album"></div>
             <div class="nl-cover"><img alt=""></div>
             <div class="nl-meta">
               <div class="nl-names"><div class="nl-title"></div><div class="nl-artist"></div></div>
               <button class="nl-btn nl-like" data-act="like" type="button"></button>
             </div>
             <div class="nl-seek">
-              <div class="nl-progress"><div class="nl-progress-track"><div class="nl-progress-fill"></div></div></div>
+              <div class="nl-progress"><div class="nl-progress-track"><div class="nl-progress-fill"></div></div><div class="nl-knob"><i></i></div></div>
               <div class="nl-times"><span class="nl-elapsed"></span><span class="nl-total"></span></div>
             </div>
             <div class="nl-controls">
@@ -1513,11 +1512,13 @@
               <button class="nl-btn" data-act="next" type="button"></button>
               <button class="nl-btn nl-ghost" data-act="repeat" type="button"></button>
             </div>
-            <div class="nl-vol">
-              <button class="nl-btn nl-ghost" data-act="mute" type="button"></button>
-              <div class="nl-vol-bar"><div class="nl-vol-track"><div class="nl-vol-fill"></div></div></div>
+            <div class="nl-tray">
+              <div class="nl-next" hidden><img alt=""><div><span class="nl-next-label"></span><span class="nl-next-title"></span></div></div>
+              <div class="nl-vol">
+                <button class="nl-btn nl-ghost" data-act="mute" type="button"></button>
+                <div class="nl-vol-bar"><div class="nl-vol-track"><div class="nl-vol-fill"></div></div><div class="nl-knob"><i></i></div></div>
+              </div>
             </div>
-            <div class="nl-next" hidden><img alt=""><div><span class="nl-next-label"></span><span class="nl-next-title"></span></div></div>
           </aside>
           <section class="nl-viewport"></section>
         </div>`;
@@ -1535,10 +1536,15 @@
       q('[data-act="mute"]').setAttribute("aria-label", t("volume"));
 
       // Volume: click or drag, applied while dragging.
+      // Read once: the handles move the other way in right-to-left languages.
+      const rtl = getComputedStyle(document.documentElement).direction === "rtl" ? -1 : 1;
+      const rtlSign = () => rtl;
       const volBar = q(".nl-vol-bar");
       const volume = () => { try { return S.Player.getMute?.() ? 0 : S.Player.getVolume() ?? 1; } catch { return 1; } };
       const paintVolume = (v = volume()) => {
-        q(".nl-vol-fill").style.transform = `scaleX(${Math.min(Math.max(v, 0), 1).toFixed(3)})`;
+        const ratio = Math.min(Math.max(v, 0), 1);
+        q(".nl-vol-fill").style.transform = `scaleX(${ratio.toFixed(3)})`;
+        q(".nl-vol-bar .nl-knob").style.transform = `translateX(${(ratio * 100 * rtlSign()).toFixed(2)}%)`;
         q('[data-act="mute"]').innerHTML = svg(v === 0 ? "volume-off" : v < 0.5 ? "volume-one-wave" : "volume-two-wave");
       };
       let volDrag = false;
@@ -1593,6 +1599,7 @@
       // Seek bar: click or drag. The player is only told once, on release.
       const bar = q(".nl-progress");
       const fillEl = q(".nl-progress-fill");
+      const knobEl = q(".nl-progress .nl-knob");
       const clock2 = (ms) => {
         const s = Math.max(0, Math.floor(ms / 1000));
         return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
@@ -1600,7 +1607,9 @@
       let shownTime = "";
       const paint = (pos) => {
         const dur = playerDur() || 1;
-        fillEl.style.transform = `scaleX(${Math.min(Math.max(pos / dur, 0), 1).toFixed(4)})`;
+        const ratio = Math.min(Math.max(pos / dur, 0), 1);
+        fillEl.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        knobEl.style.transform = `translateX(${(ratio * 100 * rtlSign()).toFixed(2)}%)`;
         const label = `${clock2(pos)}|${clock2(dur)}`;
         if (label === shownTime) return;
         shownTime = label;
@@ -1691,9 +1700,12 @@
         meta(item) {
           if (!item) return;
           setCover(imageOf(item));
-          q(".nl-album").textContent = item.album?.name || item.metadata?.album_title || "";
-          q(".nl-title").textContent = item.name || item.metadata?.title || "";
-          q(".nl-artist").textContent = item.artists?.map((a) => a.name).join(", ") || item.metadata?.artist_name || "";
+          const title = item.name || item.metadata?.title || "";
+          const artists = item.artists?.map((a) => a.name).join(", ") || item.metadata?.artist_name || "";
+          const album = item.album?.name || item.metadata?.album_title || "";
+          q(".nl-title").textContent = title;
+          // The album only adds something when it is not the song's own name.
+          q(".nl-artist").textContent = album && album.toLowerCase() !== title.toLowerCase() ? `${artists} · ${album}` : artists;
           playState();
           modes();
           modesSoon();
