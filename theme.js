@@ -1280,7 +1280,11 @@
       data = null;
       loaded = false;
       resync(true);
-      views.forEach((v) => { v.meta?.(item); v.loading(); });
+      views.forEach((v) => {
+        // One view failing must not keep the others on the previous song.
+        try { v.meta?.(item); } catch (err) { console.warn("[Nebula] lyrics view:", err); }
+        v.loading();
+      });
       const result = await fetchLyrics(item);
       if (trackUri !== item.uri || !views.size) return;
       data = result;
@@ -1580,7 +1584,10 @@
         const old = coverImg.dataset.url;
         coverImg.dataset.url = url;
         if (!old) { coverImg.src = url; return; }
-        loadImage(url, false).catch(() => null).then(() => {
+        const pre = new Image();
+        const ready = new Promise((done) => { pre.onload = pre.onerror = done; });
+        pre.src = url;
+        ready.then(() => {
           if (mine !== coverGen) return;
           q(".nl-cover").style.backgroundImage = `url("${old}")`;
           coverImg.src = url;
