@@ -1910,8 +1910,8 @@ html[data-nebula-lyrics] .playback-bar .x-progressBar-fillColor::before {
 /* Frost: the lyrics view is light frosted glass too, not a dark stage. */
 html[data-nebula-tone="frost"] #nebula-lyrics {
   --nl-scrim:
-    radial-gradient(90% 80% at 28% 50%, rgba(255, 255, 255, .10), transparent 70%),
-    linear-gradient(180deg, rgba(74, 74, 88, .40), rgba(60, 60, 74, .52));
+    radial-gradient(90% 80% at 28% 50%, rgba(255, 255, 255, .08), transparent 70%),
+    linear-gradient(180deg, rgba(60, 60, 72, .22), rgba(48, 48, 60, .36));
   --nl-card: linear-gradient(165deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .11) 46%, rgba(255, 255, 255, .17));
   --nl-card-edge:
     inset 0 0 0 1px rgba(255, 255, 255, .26),
@@ -1927,7 +1927,7 @@ html[data-nebula-tone="frost"] #nebula-lyrics .nl-cover {
   box-shadow:
     0 26px 50px -22px rgba(24, 24, 36, .6),
     0 0 0 1px rgba(255, 255, 255, .22),
-    0 0 80px -24px color-mix(in oklab, var(--np-c1) 60%, transparent);
+    0 0 70px -30px rgba(20, 20, 30, .5);
 }
 html[data-nebula-tone="frost"] #nebula-lyrics .nl-btn:not(.nl-play):not(.nl-ghost) {
   background: rgba(255, 255, 255, .2);
@@ -2636,37 +2636,89 @@ html[data-nebula-tone="black"] body::after {
   opacity: .3;
 }
 
-/* Frost: light frosted glass over a bright, washed-out cover. Text stays white. */
+/* Frost: neutral gray frosted glass. The cover is only a whisper in the
+   background, so the look stays the same whatever is playing; panels are a
+   darker glass with a light edge, and the accent is a soft lavender white. */
 html[data-nebula-tone="frost"] {
-  --bar: rgba(78, 78, 90, .975);
-  --void: #62626d;
-  --cover-strength: .56;
-  --cover-brightness: .88;
-  --glass: rgba(255, 255, 255, .105);
-  --glass-strong: rgba(52, 52, 62, .58);
-  --glass-menu: rgba(72, 72, 84, .86);
-  --tint-1: rgba(255, 255, 255, .1);
-  --tint-2: rgba(255, 255, 255, .17);
-  --tint-3: rgba(255, 255, 255, .25);
-  --hairline: rgba(255, 255, 255, .13);
-  --hairline-2: rgba(255, 255, 255, .22);
-  --ink-2: rgba(255, 255, 255, .76);
-  --ink-3: rgba(255, 255, 255, .56);
-  --line-track: rgba(255, 255, 255, .32);
-  --text-subdued: rgba(255, 255, 255, .74);
+  --bar: rgba(126, 126, 136, .97);
+  --void: #7c7c86;
+  --cover-strength: .13;
+  --cover-brightness: .9;
+  --glass: rgba(44, 44, 54, .40);
+  --glass-strong: rgba(58, 58, 68, .74);
+  --glass-menu: rgba(72, 72, 84, .9);
+  --tint-1: rgba(255, 255, 255, .09);
+  --tint-2: rgba(255, 255, 255, .15);
+  --tint-3: rgba(255, 255, 255, .23);
+  --hairline: rgba(255, 255, 255, .12);
+  --hairline-2: rgba(255, 255, 255, .2);
+  --ink-2: rgba(255, 255, 255, .74);
+  --ink-3: rgba(255, 255, 255, .54);
+  --line-track: rgba(255, 255, 255, .28);
+  --text-subdued: rgba(255, 255, 255, .72);
+  --glow: rgba(22, 22, 32, .42);
+  --glow-soft: rgba(22, 22, 32, .2);
   --panel-edge:
-    inset 0 0 0 1px rgba(255, 255, 255, .14),
-    inset 0 1px 0 rgba(255, 255, 255, .22);
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+html[data-nebula-tone="frost"]:not([data-nebula-accent="cover"]) {
+  --accent: #dcd3fc;
+  --ui-accent: #ece6ff;
+}
+/* The previous cover is not kept underneath here: at this strength a plain
+   fade-in over the gray is indistinguishable, and nothing leaks through. */
+html[data-nebula-tone="frost"] {
+  background: linear-gradient(180deg, #8f8f99 0%, #7d7d88 46%, #71717c 100%) !important;
 }
 html[data-nebula-tone="frost"] body::before {
-  filter: blur(90px) saturate(.55) brightness(var(--cover-brightness));
+  filter: blur(90px) saturate(.45) brightness(var(--cover-brightness));
 }
-html[data-nebula-tone="frost"][data-np-ambient] body::before { filter: saturate(.5); }
+html[data-nebula-tone="frost"][data-np-ambient] body::before { filter: saturate(.34); }
 html[data-nebula-tone="frost"] body::after {
-  opacity: .3;
+  opacity: 1;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .045 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(56% 46% at 64% 60%, rgba(34, 34, 46, .26), transparent 72%),
+    radial-gradient(60% 44% at 22% 4%, rgba(255, 255, 255, .11), transparent 72%);
+}
+/* Nothing colored or moving behind the glass: no aurora, no drifting layers
+   (also no looping transforms), no page color washes. */
+html[data-nebula-tone="frost"] .Root::before {
+  display: none;
+}
+html[data-nebula-tone="frost"] body::before,
+html[data-nebula-tone="frost"] body::after {
+  animation: none;
+}
+html[data-nebula-tone="frost"] .main-view-container main > div > div[style^="background-color"]:empty,
+html[data-nebula-tone="frost"] .main-actionBarBackground-background,
+html[data-nebula-tone="frost"] .main-entityHeader-backgroundColor,
+html[data-nebula-tone="frost"] section[data-testid$="-page"] > div[style*="background-color"]:not(:has(*)),
+html[data-nebula-tone="frost"] [data-testid="artist-page"] div:not([class*="main-"]) > div[style^="background-color"]:not(:has(*)) {
+  display: none !important;
+}
+html[data-nebula-tone="frost"] .main-nowPlayingBar-nowPlayingBar::after {
+  display: none;
+}
+html[data-nebula-tone="frost"][data-nebula-layout="studio"] {
+  --r-panel: 32px;
+}
+/* No stars or shooting stars on frosted glass. */
+html[data-nebula-tone="frost"] .Root__main-view::before,
+html[data-nebula-tone="frost"] .Root__main-view::after {
+  display: none;
 }
 html[data-nebula-tone="frost"] :is(.Root__nav-bar, .Root__main-view, .Root__right-sidebar) {
-  box-shadow: var(--panel-edge), 0 18px 40px -16px rgba(0, 0, 0, .28);
+  box-shadow: var(--panel-edge), 0 26px 50px -26px rgba(18, 18, 28, .5);
+}
+/* Studio + Frost: the page floats on the background, with no box around it. */
+html[data-nebula-tone="frost"][data-nebula-layout="studio"] .Root__main-view {
+  background-color: transparent !important;
+  box-shadow: none;
+}
+html[data-nebula-tone="frost"] .main-nowPlayingBar-nowPlayingBar {
+  box-shadow: var(--panel-edge), 0 26px 50px -26px rgba(18, 18, 28, .55);
 }
 html[data-nebula-tone="frost"] :is(.Root__right-sidebar, .Root__nav-bar) {
   --spice-card: rgba(255, 255, 255, .13);
@@ -2681,7 +2733,7 @@ html[data-nebula-tone="frost"] .search-searchCategory-contentArea::after {
   background: none;
 }
 html[data-nebula-tone="frost"] .main-view-container main div:has(> div:empty:first-child + .contentSpacing) > div:empty::after {
-  background-color: rgba(98, 98, 109, .55);
+  background-color: rgba(124, 124, 134, .6);
 }
 html[data-nebula-tone="frost"] .main-cardImage-imageWrapper,
 html[data-nebula-tone="frost"] .x-entityImage-imageContainer {
@@ -2932,15 +2984,17 @@ html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > 
 
 /* Cards and rows. */
 html[data-nebula-layout="studio"] :is(.main-card-card, .main-card-cardContainer) {
+  --card-image-radius: 22px;
   padding: 8px 8px 10px;
   border: 3px solid transparent;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .03)) padding-box !important;
-  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 rgba(255, 255, 255, .07);
+  border-radius: 28px;
 }
 html[data-nebula-layout="studio"] :is(.main-card-card, .main-card-cardContainer):is(:hover, :focus-within, [data-context-menu-open="true"]) {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .07)) padding-box !important;
-  box-shadow: inset 0 0 0 1px var(--hairline-2), inset 0 1px 0 rgba(255, 255, 255, .14), 0 18px 34px -20px rgba(0, 0, 0, .6);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .06)) padding-box !important;
+  box-shadow: inset 0 0 0 1px var(--hairline-2), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+html[data-nebula-layout="studio"] :is(.main-card-card, .main-card-cardContainer) .main-cardImage-imageWrapper {
+  box-shadow: 0 16px 30px -16px rgba(16, 16, 26, .55);
 }
 html[data-nebula-layout="studio"] .marketplace-grid :is(.main-card-card, .main-card-cardContainer) {
   border: 0;
@@ -2983,57 +3037,73 @@ html[data-nebula-layout="studio"] .main-trackList-trackListRow {
   border-radius: var(--r-item);
 }
 
-/* Player dock: bigger, with a round accent play button. */
-html[data-nebula-layout="studio"] .main-nowPlayingBar-nowPlayingBar {
-  height: 88px !important;
-  padding-inline: 14px 20px;
-  border-radius: 30px;
-}
-html[data-nebula-layout="studio"] .Root__now-playing-bar { min-height: 96px; }
-html[data-nebula-layout="studio"] .player-controls__buttons { gap: 14px; }
+/* Player dock. */
 html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="control-button-playpause"] {
-  zoom: 1.32;
+  zoom: 1.4;
   border-radius: 50% !important;
 }
-html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="control-button-playpause"] > span {
-  background-color: var(--ui-accent) !important;
-  box-shadow: 0 6px 20px -6px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .5);
-}
 
-/* Studio dock: the progress line runs along the top edge of the whole dock
-   and the times sit either side of the controls, so the middle is one row. */
+/* Studio dock: clean and classic. Controls on top, a thin straight bar with a
+   round handle underneath, times at both ends. The snake wave stays in the
+   Classic layout; a straight bar also has no looping animation at all. */
+html[data-nebula-layout="studio"] .main-nowPlayingBar-nowPlayingBar {
+  height: 92px !important;
+  padding-inline: 16px 24px;
+  border-radius: 34px;
+}
+html[data-nebula-layout="studio"] .Root__now-playing-bar { min-height: 100px; }
 html[data-nebula-layout="studio"] .main-nowPlayingBar-center .player-controls {
-  justify-content: center;
+  gap: 4px;
 }
-html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar {
-  position: absolute;
-  top: 1px;
-  left: 30px;
-  right: 30px;
-  width: auto;
-  height: 16px;
-  margin: 0;
+html[data-nebula-layout="studio"] .player-controls__buttons { gap: 18px; margin-bottom: 2px; }
+html[data-nebula-layout="studio"] .player-controls__buttons button:not([data-testid="control-button-playpause"]) svg {
+  width: 19px;
+  height: 19px;
 }
-html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-position"],
-html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-duration"] {
-  position: absolute;
-  top: 36px;
-  min-width: 0;
+html[data-nebula-layout="studio"] .player-controls__buttons [data-testid="control-button-playpause"] > span {
+  background: linear-gradient(150deg, #fff 20%, color-mix(in srgb, var(--accent) 80%, #fff) 100%) !important;
+  box-shadow: 0 8px 20px -8px rgba(18, 18, 28, .6), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > :is([data-testid="playback-position"], [data-testid="playback-duration"]) {
   color: var(--ink-2) !important;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
-html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-position"] {
-  right: calc(50% + 126px);
-  text-align: end;
+html[data-nebula-layout="studio"] :is(.playback-bar, [data-testid="volume-bar"]) .progress-bar {
+  --wave-gap: 0px;
 }
-html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-bar > [data-testid="playback-duration"] {
-  left: calc(50% + 126px);
-  text-align: start;
+html[data-nebula-layout="studio"] :is(.playback-bar, [data-testid="volume-bar"]) .x-progressBar-fillColor {
+  clip-path: none;
 }
-html[data-nebula-layout="studio"] .main-nowPlayingBar-center .playback-progressbar-container {
-  flex: 1;
+html[data-nebula-layout="studio"] :is(.playback-bar, [data-testid="volume-bar"]) .x-progressBar-fillColor::before {
+  top: calc(50% - 2px);
+  bottom: auto;
+  height: 4px;
+  border-radius: 999px;
+  -webkit-mask: none;
+          mask: none;
+  animation: none;
+  will-change: auto;
+}
+html[data-nebula-layout="studio"] :is(.playback-bar, [data-testid="volume-bar"]) .x-progressBar-sliderArea::after {
+  left: -7px;
+  height: 14px;
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 7px 50%, #fff 0 5.4px, rgba(20, 20, 30, .18) 5.9px, transparent 7px) 0 0 / 14px 100% no-repeat,
+    linear-gradient(var(--line-track), var(--line-track)) 7px 50% / 100% 4px no-repeat;
+  transition: --accent 1.6s ease;
+}
+html[data-nebula-layout="studio"] .playback-bar .x-progressBar-sliderArea:has(> .zVrS5__AQAmKgChf)::after {
+  transition: transform var(--progress-bar-duration, .1s) linear, --accent 1.6s ease;
+}
+html[data-nebula-layout="studio"] :is(.playback-bar, [data-testid="volume-bar"]) .progress-bar:hover .x-progressBar-sliderArea::after {
+  background:
+    radial-gradient(circle at 7px 50%, #fff 0 6.4px, rgba(20, 20, 30, .18) 6.9px, transparent 7px) 0 0 / 14px 100% no-repeat,
+    linear-gradient(var(--line-track), var(--line-track)) 7px 50% / 100% 4px no-repeat;
+}
+html[data-nebula-layout="studio"] .main-nowPlayingWidget-nowPlaying .main-coverSlotCollapsed-container {
+  zoom: 1.14;
 }
 /* Bigger, rounder cover and a stronger title on the left. */
 html[data-nebula-layout="studio"] .main-nowPlayingWidget-nowPlaying .main-coverSlotCollapsed-container,
@@ -3333,4 +3403,17 @@ html[data-nebula-clean] .Root__globalNav a[href="/download"] {
    on top, only the last section (what plays next) is kept below them. */
 html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > .main-nowPlayingView-section:not(:last-child) {
   display: none;
+}
+
+/* Studio library: a plain saved list. One line per row, smaller pictures. */
+html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] [data-encore-id="listRowSubtitle"],
+html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] [id^="listrow-subtitle-"] {
+  display: none;
+}
+html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] .x-entityImage-imageContainer {
+  zoom: .8;
+}
+html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] [id^="listrow-title-"] {
+  font-size: 15px;
+  font-weight: 500;
 }

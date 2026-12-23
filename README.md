@@ -68,11 +68,11 @@ Snake progress and volume bars that flatten when the music pauses, a play button
 <table>
   <tr>
     <td width="50%"><img src="assets/studio-home.jpg" alt="Studio layout: home"></td>
-    <td width="50%"><img src="assets/studio-artist.jpg" alt="Studio layout: artist page"></td>
+    <td width="50%"><img src="assets/studio-lyrics.jpg" alt="Full-screen lyrics with the Frost tone"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Studio</b> with the <i>Frost</i> tone: labelled sidebar, glass cards, karaoke card on the right</sub></td>
-    <td align="center"><sub>Artist pages get a round photo instead of the banner</sub></td>
+    <td align="center"><sub><b>Studio</b> with the <i>Frost</i> tone: neutral frosted glass, whatever is playing</sub></td>
+    <td align="center"><sub>Full-screen lyrics follow the tone</sub></td>
   </tr>
 </table>
 
@@ -97,8 +97,8 @@ Home, playlists, albums, artist pages, search, the queue, the Marketplace and [F
 
 ### And also
 
-- **Two layouts.** *Classic* keeps Spotify's shell. *Studio* rebuilds it: Home, Search, Liked Songs and Recents in a labelled sidebar, its own typeface, compact page headers with a round artist photo, pill buttons, glass browse tiles and a bigger player.
-- **Two styles, four tones.** The clean *Nebula* look or the violet *Aurora v1*, in frost (light frosted glass), normal, dark or OLED black.
+- **Two layouts.** *Classic* keeps Spotify's shell. *Studio* rebuilds it: Home, Search, Liked Songs and Recents in a labelled sidebar, compact page headers with a round artist photo, pill buttons, glass browse tiles and a clean, classic player bar.
+- **Two styles, four tones.** The clean *Nebula* look or the violet *Aurora v1*, in frost (neutral gray frosted glass that barely takes color from the cover), normal, dark or OLED black.
 - **Smooth song changes.** The background cross-fades from one cover to the next, and a skip in the middle of a fade starts from what is on screen instead of jumping.
 - **Less noise.** The Jam invite, the recommendations notice and upgrade or install buttons are hidden (one switch brings them back).
 - **You always know where you are.** The playing track is highlighted in every list and the open playlist, album or artist is marked in the library.
