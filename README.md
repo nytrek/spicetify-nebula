@@ -76,6 +76,8 @@ Snake progress and volume bars that flatten when the music pauses, a play button
   </tr>
 </table>
 
+<img src="assets/studio-artist.jpg" alt="Studio layout: artist page with a round photo" width="100%">
+
 Switch it on in settings under **Appearance → Layout**. Classic stays the default.
 
 ### Every page

@@ -3261,7 +3261,7 @@ html[data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a > 
   transition: background-image .25s var(--ease-out), transform .25s var(--ease-out);
 }
 html[data-nebula-tone="frost"][data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a > div[style^="background-color"] {
-  background-image: linear-gradient(135deg, rgba(120, 120, 134, .78) 0%, rgba(120, 120, 134, .4) 100%);
+  background-image: linear-gradient(135deg, rgba(92, 92, 106, .94) 0%, rgba(98, 98, 112, .78) 100%);
 }
 html[data-nebula-layout="studio"] .main-gridContainer-gridContainer > div > a:hover > div[style^="background-color"] {
   transform: translateY(-2px);
@@ -3417,3 +3417,38 @@ html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibrar
   font-size: 15px;
   font-weight: 500;
 }
+
+/* Studio top bar: history buttons share one glass pill; the search field is
+   the same darker glass as the panels. */
+html[data-nebula-layout="studio"] .main-globalNav-historyButtons {
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background-color: var(--glass);
+  box-shadow: var(--panel-edge);
+}
+html[data-nebula-layout="studio"] .main-globalNav-historyButtons button {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+html[data-nebula-layout="studio"] .main-globalNav-historyButtons button:hover:not(:disabled) {
+  background-color: var(--tint-2) !important;
+}
+html[data-nebula-layout="studio"] .main-globalNav-searchInputContainer input {
+  background-color: var(--glass) !important;
+  box-shadow: var(--panel-edge) !important;
+}
+html[data-nebula-layout="studio"] .main-globalNav-searchInputContainer input:focus {
+  background-color: var(--glass-strong) !important;
+  box-shadow: inset 0 0 0 1.5px var(--hairline-2), 0 12px 30px -16px rgba(16, 16, 26, .5) !important;
+}
+
+/* Frost: playlist and album headers lose their color block as well. */
+html[data-nebula-tone="frost"] .main-entityHeader-container > div[style^="background-color"]:empty {
+  display: none !important;
+}
+/* With Nebula's own cover on top, the panel's "playing from" title is noise. */
+html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-headerText {
+  display: none;
+}
+
