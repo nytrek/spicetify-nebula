@@ -4,18 +4,19 @@
 
 ### A glass theme for Spotify that turns the album cover into light
 
-Every color on screen comes from the song that is playing, and cross-fades when the track changes.
+Two layouts, four tones and its own karaoke lyrics. Every color on screen comes from the song that is playing.
 
+[![Version](https://img.shields.io/badge/version-2.0.0-white?style=for-the-badge)](https://github.com/nytrek/spicetify-nebula/commits/main)
 [![Spicetify](https://img.shields.io/badge/Spicetify-2.46%2B-1ed760?style=for-the-badge)](https://spicetify.app)
 [![Spotify](https://img.shields.io/badge/Spotify-1.2.9x%20%E2%80%93%201.3.x-1db954?style=for-the-badge&logo=spotify&logoColor=white)](https://www.spotify.com/download)
 [![Stars](https://img.shields.io/github/stars/nytrek/spicetify-nebula?style=for-the-badge&color=white)](https://github.com/nytrek/spicetify-nebula/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-white?style=for-the-badge)](LICENSE)
 
-**[Install](#installation)** · **[Features](#features)** · **[Settings](#settings)** · **[Troubleshooting](#troubleshooting)**
+**[Install](#installation)** · **[Layouts](#two-layouts)** · **[Tones](#four-tones)** · **[Lyrics](#karaoke-lyrics)** · **[Settings](#settings)** · **[Troubleshooting](#troubleshooting)**
 
-<img src="assets/cover-light.webp" alt="Nebula changing its colors as the song changes" width="100%">
+<img src="assets/hero.webp" alt="Nebula cross-fading its colors as three songs play one after another" width="100%">
 
-<sub>Three songs, three moods. Nothing here is a preset: the light comes from the cover, and so does the accent when <b>Accent color</b> is set to <i>From cover</i>.</sub>
+<sub>Three songs in a row. Nothing here is a preset: the light behind the app is the cover of the track that is playing, and it cross-fades when the track changes.</sub>
 
 </div>
 
@@ -23,90 +24,120 @@ Every color on screen comes from the song that is playing, and cross-fades when 
 
 ## Why Nebula
 
-- **It follows your music.** The artwork becomes a soft light behind the whole app, and bars, ring and highlights can take their color from it.
-- **It has its own lyrics.** A full-screen karaoke view in the style of Apple Music, plus synced lyrics in the right panel.
-- **It moves, but it stays light.** Snake progress bars, a morphing play button and a welcome screen, profiled so they still run on integrated GPUs.
-- **Everything is optional.** One settings panel turns each effect on or off, in six languages.
+- **It follows your music.** The artwork becomes a soft light behind the whole app, and bars, rings and highlights can take their color from it.
+- **It does not have to look like Spotify.** The *Studio* layout moves navigation into a labelled sidebar and rebuilds headers, lists, cards and the player bar.
+- **It has its own lyrics.** A full-screen karaoke view that fills each line as it is sung, plus synced lyrics under the cover in the right panel.
+- **Everything is optional.** One settings panel switches every effect on or off, in six languages.
 
 <br>
 
-## Features
-
-### Karaoke lyrics
-
-<img src="assets/lyrics.webp" alt="Full-screen karaoke lyrics" width="100%">
-
-- The current line fills up **letter by letter** (or word by word), and held words grow and glow.
-- **Click a line** to jump to it, or drag the seek bar under the cover.
-- Press <kbd>F</kbd> for real full screen. The pointer and buttons fade away while you watch.
-- Shuffle, repeat, like, volume and **what plays next** sit right under the cover, and <kbd>←</kbd> <kbd>→</kbd> jump five seconds.
-- The view follows the tone: with *Frost* the stage is the same neutral frosted glass as the rest of the app.
-- The same synced lyrics sit **under the cover in the right panel**.
-- Three text sizes. Uses Spotify's own lyrics, and can be turned off if you prefer another lyrics extension.
-
-### A player that moves
-
-<img src="assets/player.webp" alt="Snake progress bar in the player dock" width="100%">
-
-Snake progress and volume bars that flatten when the music pauses, a play button that morphs, and a cover shaped like a Material 3 "cookie" inside a progress ring.
-
-### Welcome and Home
+## Two layouts
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/welcome.webp" alt="Welcome screen"></td>
-    <td width="50%"><img src="assets/settings.jpg" alt="Nebula settings"></td>
+    <td width="50%"><img src="assets/studio-artist.jpg" alt="Studio layout: artist page with a round photo, labelled sidebar and a straight player bar"></td>
+    <td width="50%"><img src="assets/classic.jpg" alt="Classic layout: Spotify's own shell with Nebula's glass and snake progress bar"></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Welcome</b>: a greeting with your name, in 18 languages</sub></td>
+    <td align="center"><sub><b>Studio</b>: Home, Search, Liked Songs and Recents in the sidebar, round artist photos, pill buttons, a clean player bar</sub></td>
+    <td align="center"><sub><b>Classic</b>: Spotify's own shell in glass, with the snake progress bar</sub></td>
+  </tr>
+</table>
+
+Classic is the default. Switch in settings under **Appearance → Layout**.
+
+<br>
+
+## Four tones
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/tone-normal.jpg" alt="Normal tone"></td>
+    <td width="50%"><img src="assets/tone-frost.jpg" alt="Frost tone"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Normal</b>: the cover at full strength</sub></td>
+    <td align="center"><sub><b>Frost</b>: neutral frosted glass that looks the same whatever is playing</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/tone-dark.jpg" alt="Dark tone"></td>
+    <td width="50%"><img src="assets/tone-oled.jpg" alt="OLED tone"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Dark</b>: the same light, dimmed</sub></td>
+    <td align="center"><sub><b>OLED</b>: a black background for OLED screens</sub></td>
+  </tr>
+</table>
+
+### Frost, page by page
+
+<table>
+  <tr>
+    <td width="33%"><img src="assets/frost-artist.jpg" alt="Frost: artist page"></td>
+    <td width="33%"><img src="assets/frost-album.jpg" alt="Frost: album page with the playing track highlighted"></td>
+    <td width="33%"><img src="assets/frost-search.jpg" alt="Frost: browse tiles"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Artists</sub></td>
+    <td align="center"><sub>Albums and playlists</sub></td>
+    <td align="center"><sub>Search</sub></td>
+  </tr>
+</table>
+
+<br>
+
+## Karaoke lyrics
+
+<img src="assets/lyrics.webp" alt="Full-screen karaoke lyrics filling each line letter by letter" width="100%">
+
+- The current line fills up **letter by letter** (or word by word), and held words grow and glow.
+- **Click a line** to jump to it, or drag the seek bar under the cover.
+- Shuffle, repeat, like, volume and **what plays next** sit under the cover.
+- Press <kbd>F</kbd> for real full screen. The pointer and corner buttons fade away while you watch.
+- The same synced lyrics sit **under the cover in the right panel**.
+- Three text sizes. It uses Spotify's own lyrics, and can be turned off if you prefer another lyrics extension.
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/frost-lyrics.jpg" alt="Full-screen lyrics with the Frost tone"></td>
+    <td width="50%"><img src="assets/settings.jpg" alt="Nebula settings panel"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The lyrics view follows the tone. This is <b>Frost</b></sub></td>
     <td align="center"><sub><b>Settings</b>: every effect has a switch</sub></td>
   </tr>
 </table>
 
-### Studio layout
+<br>
+
+## A player that moves
+
+<img src="assets/player.webp" alt="Snake progress bar that flattens when the music pauses" width="100%">
+
+In the Classic layout the progress and volume bars are a moving wave that flattens when the music pauses. The play button morphs between its two shapes, and the cover in the right panel is a Material 3 "cookie" inside a progress ring.
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/studio-home.jpg" alt="Studio layout: home"></td>
-    <td width="50%"><img src="assets/studio-lyrics.jpg" alt="Full-screen lyrics with the Frost tone"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub><b>Studio</b> with the <i>Frost</i> tone: neutral frosted glass, whatever is playing</sub></td>
-    <td align="center"><sub>Full-screen lyrics follow the tone</sub></td>
-  </tr>
-</table>
-
-<img src="assets/studio-artist.jpg" alt="Studio layout: artist page with a round photo" width="100%">
-
-Switch it on in settings under **Appearance → Layout**. Classic stays the default.
-
-### Every page
-
-<table>
-  <tr>
-    <td width="33%"><img src="assets/liked.jpg" alt="Playlist page"></td>
-    <td width="33%"><img src="assets/artist.jpg" alt="Artist page"></td>
-    <td width="33%"><img src="assets/album.jpg" alt="Album page"></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Playlists</sub></td>
-    <td align="center"><sub>Artists</sub></td>
-    <td align="center"><sub>Albums</sub></td>
+    <td width="50%"><img src="assets/welcome.webp" alt="Welcome screen greeting the user by name"></td>
+    <td width="50%" valign="middle">
+      <b>Welcome.</b> A greeting with your name when Spotify opens, in 18 languages.<br><br>
+      <b>Home header.</b> Your profile photo inside a wavy ring, with a greeting for the time of day.<br><br>
+      <b>Shooting stars.</b> Now and then one crosses the background while music plays.
+    </td>
   </tr>
 </table>
 
-Home, playlists, albums, artist pages, search, the queue, the Marketplace and [Full App Display](https://github.com/spicetify/cli/wiki/Extensions#full-app-display) all get the same glass treatment.
+<br>
 
-### And also
+## And also
 
-- **Two layouts.** *Classic* keeps Spotify's shell. *Studio* rebuilds it: Home, Search, Liked Songs and Recents in a labelled sidebar, compact page headers with a round artist photo, pill buttons, glass browse tiles and a clean, classic player bar.
-- **Two styles, four tones.** The clean *Nebula* look or the violet *Aurora v1*, in frost (neutral gray frosted glass that barely takes color from the cover), normal, dark or OLED black.
 - **Smooth song changes.** The background cross-fades from one cover to the next, and a skip in the middle of a fade starts from what is on screen instead of jumping.
-- **Less noise.** The Jam invite, the recommendations notice and upgrade or install buttons are hidden (one switch brings them back).
-- **You always know where you are.** The playing track is highlighted in every list and the open playlist, album or artist is marked in the library.
 - **Accent from the cover.** Keep bars, ring and highlights white, or let them take a color from the artwork.
-- **Dynamic background.** Moving cover light, a breathing aurora, twinkling stars and the odd shooting star.
-- **Home header.** Your profile photo inside a wavy ring, with a greeting for the time of day.
+- **You always know where you are.** The playing track is highlighted in every list, and the open playlist, album or artist is marked in the library.
+- **Less noise.** The Jam invite, the recommendations notice and upgrade or install buttons are hidden. One switch brings them back.
+- **A focused right panel.** Cover, lyrics and what plays next; related videos, artist bio and credits are tucked away.
+- **Two styles.** The clean *Nebula* look, or the violet *Aurora v1* with gradient titles.
+- **Every page.** Home, playlists, albums, artists, search, the queue, the Marketplace and [Full App Display](https://github.com/spicetify/cli/wiki/Extensions#full-app-display) get the same glass.
 
 <br>
 
@@ -165,7 +196,7 @@ spicetify apply
 
 ## Settings
 
-Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>). Changes apply instantly and are remembered, and **Reset to defaults** at the bottom brings everything back.
+Open your **profile menu → Nebula settings**, press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd>, or use the entry at the bottom of the Studio sidebar. Changes apply instantly and are remembered. **Reset to defaults** at the bottom brings everything back.
 
 | Section | Option | Choices | Default |
 | :-- | :-- | :-- | :-- |
@@ -173,8 +204,8 @@ Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Al
 | | Style | Nebula · Aurora v1 | Nebula |
 | | Tone | Frost · Normal · Dark · OLED | Normal |
 | | Accent color | White · From cover | White |
-| | Hide promotions | On · Off | On |
 | | Respect reduced motion | On · Off | Off |
+| | Hide promotions | On · Off | On |
 | Home | Welcome | On · Off | On |
 | | Home header | On · Off | On |
 | Background | Background | Static · Dynamic | Dynamic |
@@ -187,7 +218,7 @@ Open your **profile menu → Nebula settings** (or press <kbd>Ctrl</kbd>+<kbd>Al
 | | Karaoke | By letter · By word · Off | By letter |
 | | Lyrics size | Small · Medium · Large | Medium |
 
-Everything is on by default. **Dynamic** background adds the moving cover, breathing aurora and twinkling stars, and **Extra effects** adds a breathing halo under the player and a slow zoom on artist photos. On older or low-power machines, set Background to *Static* and turn Extra effects off.
+**Dynamic** background adds the moving cover, a breathing aurora and twinkling stars. **Extra effects** adds a breathing halo under the player and a slow zoom on artist photos. *Frost* keeps the background still on purpose.
 
 ### Shortcuts
 
@@ -205,11 +236,11 @@ Everything is on by default. **Dynamic** background adds the moving cover, breat
 
 ## Performance
 
-Nebula was profiled inside Spotify with Chromium traces:
+Nebula was profiled inside Spotify with Chromium traces, and the rules it follows came out of those traces:
 
 - **No live full-screen blur.** The cover arrives already blurred at 64 px and the browser upscales it.
 - **Almost nothing loops.** A running `transform` animation makes Spotify recompute hundreds of `IntersectionObserver`s every frame, so shooting stars only animate while they fly.
-- **Karaoke is handed to CSS once per line**, and only runs while lyrics are visible and music is playing.
+- **Karaoke is handed to CSS once per line**, and a line change only restyles the lines around it.
 - **Fixes a Spotify bug** where a hidden loading spinner spins forever and keeps the main thread busy while idle.
 - **Quiet in the background.** The slow background loops stand still while another window has the focus.
 
@@ -221,10 +252,10 @@ On older or low-power machines, set **Background** to *Static* and turn **Extra 
 
 | | |
 | :-- | :-- |
-| Spotify | 1.2.9x to 1.3.x. Developed on 1.3.4; earlier versions of the theme were also tested on 1.2.96 and 1.3.8 |
+| Spotify | 1.2.9x to 1.3.x. Developed on 1.3.4 for Linux; earlier versions of the theme were also tested on 1.2.96 and 1.3.8 |
 | Spicetify | 2.40 or newer; 2.46 or newer for Spotify 1.3.x |
 | Platforms | Linux, Windows, macOS |
-| Languages | Greeting in 18 languages; settings and lyrics UI in English, Spanish, Portuguese, French, German and Italian |
+| Languages | Greeting in 18 languages; settings and lyrics in English, Spanish, Portuguese, French, German and Italian |
 | Works with | Full App Display |
 
 Other lyrics extensions (Beautiful Lyrics, Spicy Lyrics, lyrics-plus) work too. Turn off **Nebula lyrics** to avoid two lyrics views.
@@ -295,6 +326,7 @@ Issues and pull requests are welcome. See [docs/DEVELOPMENT.md](docs/DEVELOPMENT
 - The snake progress bar and cookie cover follow Google's **Material 3 Expressive** and the [caelestia](https://github.com/caelestia-dots) shell.
 - The lyrics view is inspired by **Apple Music**.
 - Typography: [Inter](https://rsms.me/inter/) by Rasmus Andersson.
+- Screenshots show Spotify's *All Out 2010s* playlist and *After Hours* by The Weeknd. Album artwork belongs to its owners.
 
 ## License
 
