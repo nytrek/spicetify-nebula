@@ -3263,7 +3263,9 @@ html[data-nebula-layout="studio"] .main-entityHeader-title :is(h1, [data-encore-
   white-space: normal !important;
   text-shadow: none;
 }
-html[data-nebula-layout="studio"] .main-entityHeader-title { margin-block: 4px 10px; }
+/* flex: none — in a narrow window the column runs out of height and the title
+   was the item that gave way, cut in half. */
+html[data-nebula-layout="studio"] .main-entityHeader-title { margin-block: 4px 10px; flex: none; }
 
 /* Artist: a round photo instead of the banner. theme.js only sets
    --nebula-avatar on the wrapper; the photo itself is this pseudo-element. */
@@ -3503,5 +3505,30 @@ html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-headerText {
    shadow that cuts across the cover. Its buttons float on their own instead. */
 .Root__right-sidebar .main-nowPlayingView-headerWrapper {
   background: none !important;
+  box-shadow: none !important;
+}
+
+/* Library pictures carry a native 60px black glow each. Stacked down the list
+   they darken the whole sidebar and stop dead at the list's edge, leaving a
+   seam; they are also a dozen large blurs to paint. */
+.Root__nav-bar .x-entityImage-imageContainer {
+  box-shadow: none !important;
+}
+
+/* Search results: the top result is a glass card, not a flat grey slab, and
+   result rows round off like every other row. */
+html[data-nebula-layout="studio"] .main-view-container [class*="legacy-box--tinted"] {
+  border-radius: 24px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .05)) !important;
+  box-shadow: inset 0 0 0 1px var(--hairline-2), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+html[data-nebula-layout="studio"] .main-view-container [class*="legacy-box--naked"] {
+  border-radius: 16px !important;
+}
+
+/* Queue rows: the same native 60px glow under every cover, and square
+   corners. One soft radius, no glow. */
+.Root__right-sidebar .x-entityImage-imageContainer.x-entityImage-xsmall {
+  border-radius: 10px;
   box-shadow: none !important;
 }
