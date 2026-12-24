@@ -2979,8 +2979,14 @@ html[data-nebula-layout="studio"] .nhh-name {
 
 /* Shortcuts: taller, the cover inset and rounded, the play button always there. */
 html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) > div {
+  grid-template-rows: none !important;
   grid-auto-rows: 64px;
   gap: 10px;
+}
+/* Narrow windows: Spotify drops the tiles to 48px inside our 64px rows. */
+html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) > div > div {
+  height: 64px !important;
+  align-self: start;
 }
 html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) [draggable="true"]:has(> a) {
   height: 100%;
@@ -3001,6 +3007,17 @@ html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > 
 }
 html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) [draggable="true"] > a:first-child + div {
   padding-inline-end: 52px;
+}
+
+/* In a narrow window the tiles shrink until the fixed play button eats the
+   title; there it comes back to showing on hover only. */
+@container (max-width: 240px) {
+  html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) [draggable="true"]:not(:hover, :focus-within) .main-playButton-PlayButton button > span {
+    opacity: 0 !important;
+  }
+  html[data-nebula-layout="studio"] [data-testid="home-page"] > .contentSpacing > section:nth-child(1 of :not(.nebula-home-hero)) [draggable="true"] > a:first-child + div {
+    padding-inline-end: 10px;
+  }
 }
 
 /* Cards and rows. */
@@ -3431,7 +3448,9 @@ html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibrar
 html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] [id^="listrow-subtitle-"] {
   display: none;
 }
-html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] .x-entityImage-imageContainer {
+/* Shrink the wrapper, not the picture: the hover play overlay is a sibling of
+   the picture and would otherwise stay full size and stick out around it. */
+html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] div:has(> .x-entityImage-imageContainer) {
   zoom: .8;
 }
 html[data-nebula-layout="studio"] .nebula-nav:not(.is-narrow) ~ .main-yourLibraryX-entryPoints [role="row"] [id^="listrow-title-"] {
@@ -3473,3 +3492,16 @@ html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-headerText {
   display: none;
 }
 
+
+/* The shortcut hint in the search field sits on a native fade made for
+   Spotify's own field colour; on ours it reads as a pale box. */
+.main-globalNav-searchInputKBDWrapper {
+  background: none !important;
+}
+
+/* Right panel, once scrolled: Spotify pins a header strip with a hard black
+   shadow that cuts across the cover. Its buttons float on their own instead. */
+.Root__right-sidebar .main-nowPlayingView-headerWrapper {
+  background: none !important;
+  box-shadow: none !important;
+}
