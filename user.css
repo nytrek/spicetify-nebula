@@ -2658,6 +2658,10 @@ html[data-nebula-tone="black"] {
 html[data-nebula-tone="black"] body::after {
   opacity: .3;
 }
+/* The veil is opaque here: the cover layer under it would only drift unseen. */
+html[data-nebula-tone="black"] body::before {
+  display: none;
+}
 
 /* Frost: neutral gray frosted glass. The cover is only a whisper in the
    background, so the look stays the same whatever is playing; panels are a

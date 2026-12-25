@@ -283,7 +283,20 @@
     if (saved.karaoke === true) saved.karaoke = "letter";
     if (saved.karaoke === false) saved.karaoke = "off";
     if (saved.fx === "full" && !saved.bg) saved.bg = "dynamic";
-    return { ...DEFAULTS, ...saved };
+    // A hand-edited or damaged entry must not leave the theme in a state no
+    // rule matches: unknown keys and values fall back to the defaults.
+    const CHOICES = {
+      layout: ["classic", "studio"], style: ["nebula", "aurora"], tone: ["normal", "dark", "black", "frost"],
+      accent: ["white", "cover"], bg: ["static", "dynamic"], fx: ["lite", "full"], npv: ["ring", "video"],
+      karaoke: ["letter", "word", "off"], lyricsSize: ["s", "m", "l"],
+    };
+    const clean = {};
+    Object.keys(DEFAULTS).forEach((key) => {
+      const value = saved[key];
+      const ok = CHOICES[key] ? CHOICES[key].includes(value) : typeof value === typeof DEFAULTS[key];
+      if (ok) clean[key] = value;
+    });
+    return { ...DEFAULTS, ...clean };
   })();
 
   const settingListeners = [];
@@ -588,7 +601,8 @@
       shown = next;
       const nextUrl = urlOf(next);
       root.style.setProperty("--np-ambient", nextUrl);
-      if (first || calm()) {
+      // OLED hides the cover completely: nothing to fade.
+      if (first || calm() || settings.tone === "black") {
         root.style.setProperty("--np-ambient-prev", nextUrl);
         return;
       }
@@ -652,11 +666,13 @@
       root.dataset.npState = S.Player.data?.isPaused === false ? "playing" : "paused";
     };
 
-    S.Player.addEventListener("songchange", applyTrack);
+    // applyTrack is async: safe() alone would let its rejections go unhandled.
+    const refreshCover = () => { applyTrack().catch((err) => console.warn("[Nebula] cover failed:", err)); };
+    S.Player.addEventListener("songchange", refreshCover);
     // The tone decides how bright the pre-blurred cover is baked.
-    settingListeners.push((key) => { if (key === "tone") safe("cover", applyTrack); });
+    settingListeners.push((key) => { if (key === "tone") refreshCover(); });
     S.Player.addEventListener("onplaypause", applyState);
-    safe("cover", applyTrack);
+    refreshCover();
     // Spotify opens paused, and the player state can arrive after this script
     // without any play/pause event: wait for it instead of assuming "playing".
     (function firstState(tries = 0) {
@@ -897,24 +913,35 @@
 
     let shownActive = null;
     let shownNarrow = null;
+    // The width is watched, not read on every DOM change: reading it there
+    // forced a layout in each frame Spotify touched the page (every scroll).
+    let watched = null;
+    const sizer = new ResizeObserver((entries) => {
+      const narrow = entries.at(-1).contentRect.width < 140;
+      if (narrow === shownNarrow || !nav) return;
+      shownNarrow = narrow;
+      nav.classList.toggle("is-narrow", narrow);
+      foot.classList.toggle("is-narrow", narrow);
+    });
     const mount = () => {
       if (settings.layout !== "studio") {
         nav?.remove();
         foot?.remove();
+        sizer.disconnect();
+        watched = null;
         return;
       }
       const host = document.querySelector(".Root__nav-bar .main-navBar-mainNav");
       if (!host) return;
       if (!nav) build();
+      if (host !== watched) {
+        sizer.disconnect();
+        sizer.observe(host);
+        watched = host;
+      }
       if (nav.parentElement !== host || host.firstElementChild !== nav) host.prepend(nav);
       if (foot.parentElement !== host || host.lastElementChild !== foot) host.append(foot);
       // Classes only change when the value does: this runs on every DOM change.
-      const narrow = host.clientWidth < 140;
-      if (narrow !== shownNarrow) {
-        shownNarrow = narrow;
-        nav.classList.toggle("is-narrow", narrow);
-        foot.classList.toggle("is-narrow", narrow);
-      }
       const active = activeId();
       if (active !== shownActive) {
         shownActive = active;
@@ -1034,8 +1061,10 @@
     const heart = q(".nnp-heart");
     heart.setAttribute("aria-label", t("save"));
 
+    let shownLiked = null;
     const renderHeart = () => {
       const liked = !!S.Player.getHeart?.();
+      shownLiked = liked;
       heart.classList.toggle("is-liked", liked);
       heart.innerHTML = `<svg viewBox="0 0 16 16" fill="currentColor">${S.SVGIcons?.[liked ? "heart-active" : "heart"] ?? ""}</svg>`;
     };
@@ -1076,7 +1105,11 @@
     });
     S.Player.addEventListener("songchange", () => { render(); progress(true); });
     S.Player.addEventListener("onplaypause", () => progress(true));
-    S.Player.addEventListener("onprogress", () => progress());
+    S.Player.addEventListener("onprogress", () => {
+      progress();
+      // Liked from the player bar or a menu: there is no event for it.
+      if (el.isConnected && !!S.Player.getHeart?.() !== shownLiked) renderHeart();
+    });
     render();
     return { el, render, progress };
   }
@@ -1219,6 +1252,8 @@
             l.end = l.text
               ? Math.min(next - 80, l.start + Math.max(1400, l.text.length * 95 + 900))
               : next - 150;
+            // Two lines on the same timestamp would give a negative length.
+            l.end = Math.max(l.end, l.start + 200);
             l.words = synced && l.text ? wordsOf(l.text, l.start, l.end, l.syllables) : [];
           });
           result = { synced, lines };
@@ -1290,7 +1325,14 @@
         try { v.meta?.(item); } catch (err) { console.warn("[Nebula] lyrics view:", err); }
         v.loading();
       });
-      const result = await fetchLyrics(item);
+      let result = await fetchLyrics(item);
+      // A failed request is not cached (only real answers are): try twice
+      // more before settling on "no lyrics" for a song that may have them.
+      for (let attempt = 0; attempt < 2 && !result && !cache.has(item.uri) && item.uri?.startsWith("spotify:track:"); attempt++) {
+        await new Promise((done) => setTimeout(done, 2500));
+        if (trackUri !== item.uri || !views.size) return;
+        result = await fetchLyrics(item);
+      }
       if (trackUri !== item.uri || !views.size) return;
       data = result;
       loaded = true;
