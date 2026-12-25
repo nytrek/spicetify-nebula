@@ -26,7 +26,27 @@
 | `data-nebula-away` | Another window has the focus; decorative loops pause |
 | `data-nebula-npv`, `data-nebula-lyrics` | Custom Now Playing panel active · full-screen lyrics open |
 
-Settings are stored in `localStorage["nebula:settings"]`.
+Settings are stored in `localStorage["nebula:settings"]`. Unknown keys and values are dropped on load and fall back to the defaults.
+
+### Background layers and tones
+
+Back to front:
+
+| Layer | What it paints |
+| --- | --- |
+| `html` background | The previous cover (`--np-ambient-prev`), at full strength |
+| `body::before` | The new cover. `theme.js` fades it from 0 to 1 with one Web Animation, then makes it the previous cover |
+| `html::before` | The tone's veil: `--void` at `1 - var(--cover-strength)` opacity |
+| `body::after` | Noise, vignette and the cover-colored glows |
+
+The tone never touches the covers themselves. It only sets `--cover-strength`, so a song change cross-fades the same way in every tone:
+
+| Tone | `--cover-strength` | Result |
+| --- | --- | --- |
+| Normal | `.92` | The cover lights the whole window |
+| Dark | `.5` | Half of it |
+| Frost | `.1` | A neutral gray gradient with a hint of the cover |
+| OLED | `0` | Black. `body::before` is not rendered and the cross-fade is skipped |
 
 ## Dev loop
 
