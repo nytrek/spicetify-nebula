@@ -695,6 +695,9 @@
     // full-screen lyrics still replace the native ones.
     const lyrics = safe("lyrics", () => createLyrics(S, { imageOf, t, settings, settingListeners, hero, playerPos, playerDur }));
 
+    // --- Spotify's own full screen: title and progress under the cover
+    safe("full screen", () => createCinema(S, { t, playerPos, playerDur }));
+
     // Capture phase, before React handles Spotify's own lyrics button.
     document.addEventListener("click", (e) => {
       if (!settings.lyrics || !lyrics) return;
@@ -1115,6 +1118,123 @@
   }
 
   // ---------- Lyrics ----------
+  // Spotify's full-screen view shows the title only while idle, in a corner,
+  // and reflows when the pointer moves. The CSS pins the view; this adds a
+  // block that stays put under the cover: title, artist and a seek bar. It is
+  // appended to <body>, outside React's tree, and placed with CSS anchors.
+  function createCinema(S, { t, playerPos, playerDur }) {
+    let el = null;
+    let timer = 0;
+    let shown = "";
+    let shownLiked = null;
+    const icon = (name) => `<svg viewBox="0 0 16 16" fill="currentColor">${S.SVGIcons?.[name] ?? ""}</svg>`;
+    const clock = (ms) => {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    };
+    const build = () => {
+      el = document.createElement("section");
+      el.className = "nebula-cine";
+      el.innerHTML = `
+        <div class="nc-head">
+          <div class="nc-names"><div class="nc-title"></div><div class="nc-artist"></div></div>
+          <button class="nc-heart" type="button"></button>
+        </div>
+        <div class="nc-seek">
+          <span class="nc-time nc-now"></span>
+          <div class="nc-track" role="slider" tabindex="-1"><i class="nc-fill"></i></div>
+          <span class="nc-time nc-left"></span>
+        </div>
+        <div class="nc-next"><span class="nc-next-label"></span><span class="nc-next-title"></span></div>`;
+      el.querySelector(".nc-next-label").textContent = t("upNext");
+      const heart = el.querySelector(".nc-heart");
+      heart.setAttribute("aria-label", t("like"));
+      heart.addEventListener("click", () => { safe("like", () => S.Player.toggleHeart?.()); setTimeout(paintHeart, 300); });
+      el.querySelector(".nc-track").addEventListener("click", (e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        const dur = playerDur();
+        if (!dur || !box.width) return;
+        const ratio = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
+        safe("seek", () => S.Player.seek(Math.round(ratio * dur)));
+        setTimeout(tick, 120);
+      });
+    };
+    const paintHeart = () => {
+      if (!el) return;
+      const liked = !!S.Player.getHeart?.();
+      if (liked === shownLiked) return;
+      shownLiked = liked;
+      const heart = el.querySelector(".nc-heart");
+      heart.innerHTML = icon(liked ? "heart-active" : "heart");
+      heart.classList.toggle("is-on", liked);
+    };
+    // The queue settles a moment after the track changes.
+    const paintNext = () => {
+      if (!el) return;
+      const md = S.Queue?.nextTracks?.find((n) => !n.removed?.length && !n.blocked?.length)?.contextTrack?.metadata;
+      const line = md?.title ? [md.title, md.artist_name].filter(Boolean).join(" · ") : "";
+      el.querySelector(".nc-next-title").textContent = line;
+      el.querySelector(".nc-next").hidden = !line;
+    };
+    const paint = () => {
+      const item = S.Player.data?.item;
+      const key = item?.uri || "";
+      if (!el || key === shown) return;
+      shown = key;
+      shownLiked = null;
+      paintHeart();
+      paintNext();
+      setTimeout(paintNext, 900);
+      el.querySelector(".nc-title").textContent = item?.name || "";
+      el.querySelector(".nc-artist").textContent = (item?.artists || []).map((a) => a.name).filter(Boolean).join(", ");
+    };
+    const tick = () => {
+      if (!el?.isConnected) return;
+      const dur = playerDur();
+      const pos = Math.min(playerPos(), dur || 0);
+      el.querySelector(".nc-fill").style.transform = `scaleX(${dur ? pos / dur : 0})`;
+      el.querySelector(".nc-now").textContent = clock(pos);
+      el.querySelector(".nc-left").textContent = `-${clock(dur - pos)}`;
+      paintHeart();
+    };
+    const mount = () => {
+      const view = document.querySelector(".Root__top-container > div > .over-cinema-scroll")?.parentElement;
+      if (!view) {
+        if (el?.isConnected) {
+          el.remove();
+          clearInterval(timer);
+          timer = 0;
+          delete root.dataset.nebulaCine;
+        }
+        return;
+      }
+      // Artwork mode has a cover to sit under. Video, artist photo and lyrics
+      // fill the stage, so there the block moves to a corner or steps aside.
+      const mode = view.querySelector('[style*="rotateX"]') ? "art"
+        : view.querySelector('[data-testid*="lyrics"]') ? "lyrics" : "wide";
+      if (root.dataset.nebulaCine !== mode) root.dataset.nebulaCine = mode;
+      if (!el) build();
+      if (!el.isConnected) {
+        document.body.append(el);
+        el.classList.remove("is-away");
+        shown = "";
+        paint();
+        tick();
+        if (!timer) timer = setInterval(tick, 1000);
+      }
+    };
+    S.Player.addEventListener("songchange", () => { paint(); tick(); });
+    S.Player.addEventListener("onplaypause", tick);
+    // The cards below the fold slide up over the cover: the block steps aside
+    // as soon as the view scrolls. Scroll events do not bubble, hence capture.
+    document.addEventListener("scroll", (e) => {
+      if (!el?.isConnected || !(e.target instanceof Element) || !e.target.closest(".Root__top-container > div:has(> .over-cinema-scroll)")) return;
+      el.classList.toggle("is-away", e.target.scrollTop > 24);
+    }, { capture: true, passive: true });
+    onDomChange(mount);
+    mount();
+  }
+
   function createLyrics(S, { imageOf, t, settings, settingListeners, hero, playerPos, playerDur }) {
     const cache = new Map();
     const visibility = [];

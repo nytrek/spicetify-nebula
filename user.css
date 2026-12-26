@@ -3659,25 +3659,229 @@ body:fullscreen #main::before {
 html[data-nebula-tone="frost"] body:fullscreen #main::before {
   background: linear-gradient(180deg, #8f8f99 0%, #7d7d88 46%, #71717c 100%);
 }
-/* Idle: Spotify leaves only the title on the stage. Same type as the lyrics view. */
-div:has(> .over-cinema-scroll) .main-trackInfo-container {
-  row-gap: 4px;
-  font-family: var(--nebula-font);
-}
-div:has(> .over-cinema-scroll) .main-trackInfo-name :is(a, span, [data-encore-id="text"]) {
-  color: #fff !important;
-  font-size: clamp(24px, 2.1vw, 32px) !important;
-  font-weight: 800 !important;
-  letter-spacing: -.015em;
-  word-spacing: .06em;
-  line-height: 1.15 !important;
-  text-decoration: none !important;
-}
-div:has(> .over-cinema-scroll) .main-trackInfo-artists :is(a, span) {
-  color: rgba(255, 255, 255, .8) !important;
-  font-size: 16px !important;
-}
+/* The view is pinned to the window. Natively it grows and shrinks as the
+   player bar hides and returns, which moves the cover every time the pointer
+   does; here the bar floats over the stage instead. */
 .Root__top-container > div:has(> .over-cinema-scroll) {
+  --nc-s: min(100vw - 96px, 100vh - 470px, 780px);
+  position: fixed !important;
+  inset: 0;
+  z-index: 3;
+  margin: 0 !important;
+  transition: none !important;
+}
+.Root__top-container:has(> div > .over-cinema-scroll) > .Root__now-playing-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 !important;
+}
+/* Spotify renders its corner title only while idle: that is the cue. */
+.Root__top-container:has(> div > .over-cinema-scroll .main-trackInfo-container) > .Root__now-playing-bar {
+  pointer-events: none;
+}
+div:has(> .over-cinema-scroll) div:has(> .main-trackInfo-container) {
+  display: none !important;
+}
+/* The cover keeps one size and leaves room below for the title block and
+   the floating bar. */
+div:has(> .over-cinema-scroll) [style*="--cinema-mode-bg-color-from"] > div:nth-child(2):has([style*="rotateX"]) {
+  box-sizing: border-box;
+  height: 100vh !important;
+  margin-top: 0 !important;
+  padding: 84px 40px 278px;
+  transition: none !important;
+}
+div:has(> .over-cinema-scroll) [style*="--cinema-mode-bg-color-from"] > div:nth-child(2) > div:has([style*="rotateX"]) {
+  flex: none;
+  width: var(--nc-s) !important;
+  height: var(--nc-s) !important;
+}
+div:has(> .over-cinema-scroll) [style*="--cinema-mode-bg-color-from"] > div:nth-child(2) > div:has([style*="rotateX"]) > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+div:has(> .over-cinema-scroll) [style*="rotateX"] {
+  anchor-name: --nc-cover;
+}
+/* The cards end clear of the floating bar. */
+div:has(> .over-cinema-scroll) ._globalTranslateSubtitlesForBelowFoldCards + div {
+  padding-bottom: 120px;
+}
+
+/* Title block (theme.js): title, artist and a seek bar that stay put. Under
+   the cover in artwork mode, in the corner over video or an artist photo. */
+.nebula-cine {
+  position: fixed;
+  bottom: 132px;
+  left: 56px;
+  z-index: 5;
+  width: min(520px, 100vw - 112px);
+  color: #fff;
+  font-family: var(--nebula-font);
+  text-shadow: 0 1px 18px rgba(8, 8, 14, .28);
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  animation: nc-in .45s var(--ease-out) backwards;
+}
+.nebula-cine.is-away {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+.nebula-cine.is-away * {
+  pointer-events: none;
+}
+@keyframes nc-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+html[data-nebula-cine="lyrics"] .nebula-cine {
+  display: none;
+}
+@supports (anchor-name: --a) {
+  html[data-nebula-cine="art"] .nebula-cine {
+    position-anchor: --nc-cover;
+    top: calc(anchor(bottom) + 26px);
+    bottom: auto;
+    left: anchor(left);
+    width: anchor-size(width);
+    position-visibility: anchors-visible;
+  }
+}
+.nc-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.nc-names {
+  flex: 1;
+  min-width: 0;
+}
+.nc-heart {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--nc-chip, rgba(255, 255, 255, .1));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .22);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform .18s var(--ease-out), background-color .18s ease;
+}
+.nc-heart:hover {
+  background: rgba(255, 255, 255, .2);
+}
+.nc-heart:active {
+  transform: scale(.92);
+}
+.nc-heart svg {
+  width: 18px;
+  height: 18px;
+}
+.nc-heart.is-on {
+  color: var(--ui-accent, #fff);
+}
+html[data-nebula-tone="frost"] .nc-heart {
+  --nc-chip: rgba(44, 44, 54, .38);
+}
+.nc-next {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 14px;
+  min-width: 0;
+  color: rgba(255, 255, 255, .78);
+  font-size: 13px;
+  text-shadow: none;
+}
+.nc-next[hidden] {
+  display: none;
+}
+.nc-next-label {
+  flex: none;
+  color: rgba(255, 255, 255, .56);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.nc-next-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nc-title {
+  overflow: hidden;
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nc-artist {
+  margin-top: 5px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, .8);
+  font-size: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.nc-seek {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+.nc-time {
+  min-width: 38px;
+  color: rgba(255, 255, 255, .72);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.nc-left {
+  text-align: right;
+}
+.nc-track {
+  position: relative;
+  height: 18px;
+  border-radius: 9px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.nc-track::before,
+.nc-fill {
+  content: "";
+  position: absolute;
+  top: 7px;
+  right: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .24);
+  transition: height .18s ease, top .18s ease;
+}
+.nc-fill {
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1s linear, height .18s ease, top .18s ease;
+}
+.nc-track:hover::before,
+.nc-track:hover .nc-fill {
+  top: 6px;
+  height: 6px;
+  border-radius: 3px;
 }
 /* Spotify frames the view with thick black outlines. */
 .Root__top-container > div:has(> .over-cinema-scroll),
