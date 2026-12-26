@@ -1894,10 +1894,12 @@
 
       const mount = () => {
         // Spotify serves two builds of this panel. The newer one has no named
-        // widget: its cover sits in a block of its own at the top of the list.
+        // widget: the cover (or a looping video) is the first block of the
+        // scrolling list.
+        const list = document.querySelector(".Root__right-sidebar #Desktop_PanelContainer_Id .main-actionBar-ActionBarContainer > div > div");
         const widget = document.querySelector(".Root__right-sidebar .main-nowPlayingView-nowPlayingWidget") ||
           document.querySelector('.Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > div:first-child') ||
-          document.querySelector('.Root__right-sidebar #Desktop_PanelContainer_Id [data-testid="cover-art-slot"]')?.parentElement;
+          (list && [...list.children].find((el) => el.tagName === "DIV" && el.nextElementSibling));
         if (!widget) {
           delete root.dataset.nebulaNpv;
           if (view) detach(view);

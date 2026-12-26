@@ -2295,8 +2295,8 @@ html[data-np-state="paused"] .nl-line.is-karaoke .nl-word::after {
 /* ---------- Now Playing: custom layout ---------- */
 
 html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-nowPlayingWidget,
-html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id div:has(> [data-testid="cover-art-slot"]),
-html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id div:has(> div > .main-trackInfo-overlay) {
+html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id :is(.nebula-np, .nebula-lyrics-card) + div,
+html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id .main-actionBar-ActionBarContainer div:has(> div > .main-trackInfo-overlay) {
   display: none !important;
 }
 html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-section:has(> .search-searchCategory-contentArea) {
@@ -3441,6 +3441,7 @@ html[data-nebula-calm] [data-testid="home-page"] > .contentSpacing > section:nth
 
 /* ---------- Hide promotions (setting, on by default) ----------
    Only invitations and notices; nothing that plays or manages music. */
+html[data-nebula-clean] [data-testid="home-page"] section[data-shelf-collapsable]:not(.component-shelf),
 html[data-nebula-clean] #queue-panel > button,
 html[data-nebula-clean] #queue-panel > div > div:has(> div > button[data-encore-id="buttonPrimary"]),
 html[data-nebula-clean] [data-testid="upgrade-button"],
@@ -3455,7 +3456,7 @@ html[data-nebula-clean] .Root__globalNav a[href="/download"] {
    newer panel build keeps the queue apart from the other sections, so there
    the whole group goes. */
 html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > .main-nowPlayingView-section:not(:last-child),
-html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id div:has(> .main-nowPlayingView-section) > * {
+html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id .main-actionBar-ActionBarContainer div:has(> div > .main-trackInfo-overlay) + div {
   display: none;
 }
 
