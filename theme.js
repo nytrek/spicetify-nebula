@@ -1893,8 +1893,11 @@
       };
 
       const mount = () => {
+        // Spotify serves two builds of this panel. The newer one has no named
+        // widget: its cover sits in a block of its own at the top of the list.
         const widget = document.querySelector(".Root__right-sidebar .main-nowPlayingView-nowPlayingWidget") ||
-          document.querySelector('.Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > div:first-child');
+          document.querySelector('.Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > div:first-child') ||
+          document.querySelector('.Root__right-sidebar #Desktop_PanelContainer_Id [data-testid="cover-art-slot"]')?.parentElement;
         if (!widget) {
           delete root.dataset.nebulaNpv;
           if (view) detach(view);

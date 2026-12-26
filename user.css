@@ -2294,7 +2294,9 @@ html[data-np-state="paused"] .nl-line.is-karaoke .nl-word::after {
 
 /* ---------- Now Playing: custom layout ---------- */
 
-html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-nowPlayingWidget {
+html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-nowPlayingWidget,
+html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id div:has(> [data-testid="cover-art-slot"]),
+html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id div:has(> div > .main-trackInfo-overlay) {
   display: none !important;
 }
 html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-section:has(> .search-searchCategory-contentArea) {
@@ -2304,7 +2306,8 @@ html:not([data-nebula-npv]) .Root__right-sidebar .main-nowPlayingView-nowPlaying
   overflow: clip;
 }
 
-html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-section {
+html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-section,
+html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id section:not(.nebula-np, .nebula-lyrics-card) {
   margin-top: 16px;
   border-radius: 22px !important;
   background: var(--liquid-bg) !important;
@@ -3075,8 +3078,9 @@ html[data-nebula-layout="studio"] .nebula-lyrics-card .nlc-expand {
 html[data-nebula-layout="studio"] .nebula-lyrics-card .nlc-viewport {
   height: clamp(300px, 40vh, 440px);
 }
-html[data-nebula-layout="studio"] .Root__right-sidebar .main-nowPlayingView-section {
-  border-radius: 24px;
+html[data-nebula-layout="studio"] .Root__right-sidebar .main-nowPlayingView-section,
+html[data-nebula-layout="studio"][data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id section:not(.nebula-np, .nebula-lyrics-card) {
+  border-radius: 24px !important;
 }
 html[data-nebula-layout="studio"] .main-trackList-trackListRow {
   border-radius: var(--r-item);
@@ -3447,8 +3451,11 @@ html[data-nebula-clean] .Root__globalNav a[href="/download"] {
 }
 
 /* Focused panel (setting, on by default): with Nebula's own cover and lyrics
-   on top, only the last section (what plays next) is kept below them. */
-html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > .main-nowPlayingView-section:not(:last-child) {
+   on top, only the last section (what plays next) is kept below them. The
+   newer panel build keeps the queue apart from the other sections, so there
+   the whole group goes. */
+html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > .main-nowPlayingView-section:not(:last-child),
+html[data-nebula-focus][data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id div:has(> .main-nowPlayingView-section) > * {
   display: none;
 }
 
@@ -3497,7 +3504,8 @@ html[data-nebula-tone="frost"] .main-entityHeader-container > div[style^="backgr
   display: none !important;
 }
 /* With Nebula's own cover on top, the panel's "playing from" title is noise. */
-html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-headerText {
+html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-headerText,
+html[data-nebula-npv] .Root__right-sidebar #Desktop_PanelContainer_Id > div > div:first-child:not(.main-actionBar-ActionBarContainer) a {
   display: none;
 }
 
@@ -3510,7 +3518,8 @@ html[data-nebula-npv] .Root__right-sidebar .main-nowPlayingView-headerText {
 
 /* Right panel, once scrolled: Spotify pins a header strip with a hard black
    shadow that cuts across the cover. Its buttons float on their own instead. */
-.Root__right-sidebar .main-nowPlayingView-headerWrapper {
+.Root__right-sidebar .main-nowPlayingView-headerWrapper,
+.Root__right-sidebar #Desktop_PanelContainer_Id > div > div:first-child:not(.main-actionBar-ActionBarContainer) {
   background: none !important;
   box-shadow: none !important;
 }
