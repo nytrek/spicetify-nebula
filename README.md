@@ -44,7 +44,7 @@ Two layouts, four tones and its own karaoke lyrics. Every color on screen comes 
   </tr>
 </table>
 
-Classic is the default. Switch in settings under **Appearance → Layout**.
+Studio is the default. Switch in settings under **Appearance → Layout**.
 
 <br>
 
@@ -200,7 +200,7 @@ Open your **profile menu → Nebula settings**, press <kbd>Ctrl</kbd>+<kbd>Alt</
 
 | Section | Option | Choices | Default |
 | :-- | :-- | :-- | :-- |
-| Appearance | Layout | Classic · Studio | Classic |
+| Appearance | Layout | Studio · Classic | Studio |
 | | Style | Nebula · Aurora v1 | Nebula |
 | | Tone | Frost · Normal · Dark · OLED | Normal |
 | | Accent color | White · From cover | White |

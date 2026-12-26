@@ -257,7 +257,7 @@
 
   // ---------- Settings ----------
   const DEFAULTS = {
-    layout: "classic",   // "classic" | "studio" (sidebar navigation, rounder shapes)
+    layout: "studio",    // "studio" (sidebar navigation, rounder shapes) | "classic"
     style: "nebula",     // "nebula" | "aurora"
     tone: "normal",      // "normal" | "dark" | "black" | "frost"
     accent: "white",     // "white" | "cover"
@@ -767,7 +767,7 @@
       };
 
       section(t("secLook"));
-      row(t("layout"), t("layoutHint"), choice("layout", [["classic", t("layoutClassic")], ["studio", t("layoutStudio")]]));
+      row(t("layout"), t("layoutHint"), choice("layout", [["studio", t("layoutStudio")], ["classic", t("layoutClassic")]]));
       row(t("style"), t("styleHint"), choice("style", [["nebula", t("styleNebula")], ["aurora", t("styleAurora")]]));
       row(t("tone"), t("toneHint"), choice("tone", [["frost", t("toneFrost")], ["normal", t("toneNormal")], ["dark", t("toneDark")], ["black", t("toneBlack")]]));
       row(t("accent"), t("accentHint"), choice("accent", [["white", t("accentWhite")], ["cover", t("accentCover")]]));
