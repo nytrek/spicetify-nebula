@@ -3549,3 +3549,138 @@ html[data-nebula-layout="studio"] .main-view-container [class*="legacy-box--nake
   border-radius: 10px;
   box-shadow: none !important;
 }
+
+/* ---------- Full screen (Spotify's own cinema view) ----------
+   Same stage as Nebula's lyrics view: the app background shows through a soft
+   scrim instead of a flat block of cover colour, and everything on it is glass. */
+.Root__top-container > div:has(> .over-cinema-scroll) {
+  --nc-scrim: radial-gradient(120% 90% at 50% 42%, rgba(8, 8, 14, .28), rgba(8, 8, 14, .6) 100%);
+  --nc-cover-shadow:
+    0 50px 100px -40px rgba(0, 0, 0, .8),
+    0 0 0 1px rgba(255, 255, 255, .08),
+    0 0 130px -30px color-mix(in oklab, var(--np-c1) 70%, transparent);
+  --nc-glass: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 42%, rgba(255, 255, 255, .07));
+  --nc-edge: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 1px 0 rgba(255, 255, 255, .22);
+  --nc-tray: var(--glass-strong);
+  --nc-tray-edge: var(--liquid-edge);
+  font-family: var(--nebula-font);
+}
+html[data-nebula-tone="frost"] .Root__top-container > div:has(> .over-cinema-scroll) {
+  --nc-scrim:
+    radial-gradient(80% 70% at 50% 40%, rgba(255, 255, 255, .1), transparent 70%),
+    linear-gradient(180deg, rgba(60, 60, 72, .22), rgba(48, 48, 60, .36));
+  --nc-cover-shadow:
+    0 50px 90px -44px rgba(14, 14, 24, .7),
+    0 0 0 1px rgba(255, 255, 255, .16);
+  --nc-glass: rgba(44, 44, 54, .42);
+  --nc-edge: inset 0 0 0 1px rgba(255, 255, 255, .14), inset 0 1px 0 rgba(255, 255, 255, .22);
+  --nc-tray-edge:
+    inset 0 0 0 1px rgba(255, 255, 255, .12),
+    inset 0 1px 0 rgba(255, 255, 255, .2),
+    0 26px 50px -30px rgba(14, 14, 24, .6);
+}
+/* The stage. Spotify paints it with two cover colours set inline. */
+div:has(> .over-cinema-scroll) [style*="--cinema-mode-bg-color-from"] > div:first-child {
+  background: none !important;
+}
+/* The scrim covers the whole window, not just the view's box, so the player
+   bar sits on the same stage, as it does in the lyrics view. */
+.Root__top-container > div:has(> .over-cinema-scroll)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--nc-scrim);
+}
+/* The fade to black under the artwork, and the black sheet the cards sit on. */
+div:has(> .over-cinema-scroll) ._globalTranslateSubtitlesForBelowFoldCards + div > div > div > div:first-child > div {
+  background: none !important;
+}
+/* Artwork: the lyrics view's cover. */
+div:has(> .over-cinema-scroll) [style*="rotateX"] {
+  border-radius: 30px !important;
+  box-shadow: var(--nc-cover-shadow);
+}
+div:has(> .over-cinema-scroll) [style*="rotateX"] > * {
+  border-radius: 30px !important;
+}
+/* Header: glass chips, like the lyrics view's corner buttons. */
+div:has(> .over-cinema-scroll) > div:first-child {
+  background: none !important;
+}
+div:has(> .over-cinema-scroll) > div:first-child button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--nc-glass) !important;
+  box-shadow: var(--nc-edge);
+}
+div:has(> .over-cinema-scroll) > div:first-child button:hover {
+  background: rgba(255, 255, 255, .2) !important;
+}
+div:has(> .over-cinema-scroll) > div:first-child a {
+  color: #fff !important;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+/* Cards below the fold. */
+div:has(> .over-cinema-scroll) .main-nowPlayingView-section {
+  border-radius: 24px !important;
+  background: var(--nc-tray) !important;
+  box-shadow: var(--nc-tray-edge) !important;
+}
+div:has(> .over-cinema-scroll) .main-nowPlayingView-section > div,
+div:has(> .over-cinema-scroll) .main-nowPlayingView-section > div > div > div {
+  background-color: transparent !important;
+}
+/* The stage is see-through now, so the rest of the shell must not show under it. */
+.Root__top-container:has(> div > .over-cinema-scroll) > :is(.Root__globalNav, .Root__right-sidebar, .Root__nav-bar) {
+  visibility: hidden;
+}
+/* Spotify puts <body> in the top layer for its full screen, which hides the
+   page background (the previous cover) and the tone's veil behind a black
+   backdrop. Both are rebuilt here, in the same order. */
+body:fullscreen::backdrop {
+  background:
+    var(--np-ambient-prev, linear-gradient(transparent, transparent)) center / cover no-repeat,
+    var(--void);
+}
+body:fullscreen #main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--void);
+  opacity: calc(1 - var(--cover-strength));
+}
+html[data-nebula-tone="frost"] body:fullscreen #main::before {
+  background: linear-gradient(180deg, #8f8f99 0%, #7d7d88 46%, #71717c 100%);
+}
+/* Idle: Spotify leaves only the title on the stage. Same type as the lyrics view. */
+div:has(> .over-cinema-scroll) .main-trackInfo-container {
+  row-gap: 4px;
+  font-family: var(--nebula-font);
+}
+div:has(> .over-cinema-scroll) .main-trackInfo-name :is(a, span, [data-encore-id="text"]) {
+  color: #fff !important;
+  font-size: clamp(24px, 2.1vw, 32px) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.015em;
+  word-spacing: .06em;
+  line-height: 1.15 !important;
+  text-decoration: none !important;
+}
+div:has(> .over-cinema-scroll) .main-trackInfo-artists :is(a, span) {
+  color: rgba(255, 255, 255, .8) !important;
+  font-size: 16px !important;
+}
+.Root__top-container > div:has(> .over-cinema-scroll) {
+}
+/* Spotify frames the view with thick black outlines. */
+.Root__top-container > div:has(> .over-cinema-scroll),
+.Root__top-container > div:has(> .over-cinema-scroll) > div {
+  outline: none !important;
+}
