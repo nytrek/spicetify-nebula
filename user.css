@@ -1226,10 +1226,15 @@ textarea[data-encore-id="formTextarea"]:focus,
   display: none;
 }
 
-.main-connectBar-connectBar.main-connectBar-connected {
+/* "Playing on <device>". Newer builds dropped the named class: there the bar
+   is the bright-accent strip directly under the player bar. */
+.main-connectBar-connectBar.main-connectBar-connected,
+.main-nowPlayingBar-container > .encore-bright-accent-set {
   --background-base: var(--tint-2) !important;
   --text-base: var(--ink) !important;
   --essential-base: var(--ink) !important;
+  background: var(--tint-2) !important;
+  color: var(--ink) !important;
   width: fit-content;
   margin: 6px 6px 0 auto;
   padding-inline: 10px 14px !important;

@@ -333,14 +333,14 @@
   // ---------- Shared DOM watcher ----------
   // One observer for everything that has to re-mount itself when Spotify
   // rebuilds a panel. Runs at most once per frame, and ignores the lyrics'
-  // own line changes.
+  // own line changes and the full-screen block's clock.
   const domWatchers = [];
   let domFrame = 0;
   const flushDom = () => {
     domFrame = 0;
     domWatchers.forEach((fn) => safe("mount", fn));
   };
-  const ownMutation = (record) => record.target.nodeType === 1 && !!record.target.closest(".nl-viewport, .nl-seek");
+  const ownMutation = (record) => record.target.nodeType === 1 && !!record.target.closest(".nl-viewport, .nl-seek, .nebula-cine");
   const onDomChange = (fn) => {
     if (!domWatchers.length) {
       new MutationObserver((records) => {
@@ -2019,7 +2019,10 @@
         const list = document.querySelector(".Root__right-sidebar #Desktop_PanelContainer_Id .main-actionBar-ActionBarContainer > div > div");
         const widget = document.querySelector(".Root__right-sidebar .main-nowPlayingView-nowPlayingWidget") ||
           document.querySelector('.Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > div:first-child') ||
-          (list && [...list.children].find((el) => el.tagName === "DIV" && el.nextElementSibling));
+          (list && [...list.children].find((el) => el.tagName === "DIV" &&
+            // The queue and other panels reuse this container: only the Now
+            // Playing list has the track title right after the cover.
+            el.nextElementSibling?.querySelector(":scope > div > div > .main-trackInfo-overlay")));
         if (!widget) {
           delete root.dataset.nebulaNpv;
           if (view) detach(view);
