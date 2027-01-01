@@ -328,7 +328,6 @@
   // Windows often reports "reduce motion" system-wide, so it only applies when the user opts in.
   function calm() { return settings.calm && reduceMotion.matches; }
   applySettings();
-  const fullFx = () => settings.fx === "full" && !calm();
 
   // ---------- Shared DOM watcher ----------
   // One observer for everything that has to re-mount itself when Spotify
@@ -432,11 +431,17 @@
       root.dataset.nebulaReady = "";
       return;
     }
+    // welcome is async: if it fails, the app must still be revealed.
+    const greet = () => welcome().catch((err) => {
+      console.warn("[Nebula] welcome failed:", err);
+      root.dataset.nebulaReady = "";
+      delete root.dataset.nebulaIntro;
+    });
     if (document.visibilityState !== "visible") {
-      document.addEventListener("visibilitychange", () => requestAnimationFrame(welcome), { once: true });
+      document.addEventListener("visibilitychange", () => requestAnimationFrame(greet), { once: true });
       return;
     }
-    requestAnimationFrame(() => safe("welcome", welcome));
+    requestAnimationFrame(greet);
   })();
 
   // ---------- Shooting stars ----------
@@ -1058,7 +1063,7 @@
         <div class="nnp-meta"><div class="nnp-title"></div><button class="nnp-artist" type="button"></button></div>
         <button class="nnp-heart" type="button"></button>
       </div>`;
-    const { svg, wave } = ring({ progress: true });
+    const { svg } = ring({ progress: true });
     el.querySelector(".nnp-art").prepend(svg);
     const q = (sel) => el.querySelector(sel);
     const heart = q(".nnp-heart");
@@ -1117,7 +1122,7 @@
     return { el, render, progress };
   }
 
-  // ---------- Lyrics ----------
+  // ---------- Spotify's full screen ----------
   // Spotify's full-screen view shows the title only while idle, in a corner,
   // and reflows when the pointer moves. The CSS pins the view; this adds a
   // block that stays put under the cover: title, artist and a seek bar. It is
@@ -1185,8 +1190,9 @@
       paintHeart();
       paintNext();
       setTimeout(paintNext, 900);
-      el.querySelector(".nc-title").textContent = item?.name || "";
-      el.querySelector(".nc-artist").textContent = (item?.artists || []).map((a) => a.name).filter(Boolean).join(", ");
+      el.querySelector(".nc-title").textContent = item?.name || item?.metadata?.title || "";
+      el.querySelector(".nc-artist").textContent =
+        (item?.artists || []).map((a) => a.name).filter(Boolean).join(", ") || item?.metadata?.artist_name || "";
     };
     const tick = () => {
       if (!el?.isConnected) return;
@@ -1235,6 +1241,7 @@
     mount();
   }
 
+  // ---------- Lyrics ----------
   function createLyrics(S, { imageOf, t, settings, settingListeners, hero, playerPos, playerDur }) {
     const cache = new Map();
     const visibility = [];
@@ -2019,10 +2026,15 @@
         const list = document.querySelector(".Root__right-sidebar #Desktop_PanelContainer_Id .main-actionBar-ActionBarContainer > div > div");
         const widget = document.querySelector(".Root__right-sidebar .main-nowPlayingView-nowPlayingWidget") ||
           document.querySelector('.Root__right-sidebar [data-testid="NPV_Panel_OpenDiv"] > div:first-child') ||
-          (list && [...list.children].find((el) => el.tagName === "DIV" &&
+          (list && [...list.children].find((el) => {
+            if (el.tagName !== "DIV") return false;
             // The queue and other panels reuse this container: only the Now
-            // Playing list has the track title right after the cover.
-            el.nextElementSibling?.querySelector(":scope > div > div > .main-trackInfo-overlay")));
+            // Playing list has the track title right after the cover. Our own
+            // card can sit between the two (panel lyrics without the ring).
+            let after = el.nextElementSibling;
+            while (after && after.matches(".nebula-np, .nebula-lyrics-card")) after = after.nextElementSibling;
+            return !!after?.querySelector(":scope > div > div > .main-trackInfo-overlay");
+          }));
         if (!widget) {
           delete root.dataset.nebulaNpv;
           if (view) detach(view);
