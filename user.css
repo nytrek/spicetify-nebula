@@ -709,7 +709,7 @@ html[data-np-state="playing"] .player-controls__buttons [data-testid="control-bu
 /* Newer builds give shuffle no test id or aria-checked; an active button
    there only carries the bright-accent colour class. */
 .player-controls__buttons :is([data-testid="control-button-shuffle"], [data-testid="control-button-repeat"]):is([aria-checked="true"], [aria-checked="mixed"]),
-.player-controls__buttons button.encore-internal-color-text-bright-accent {
+html .Root__now-playing-bar .player-controls__buttons button.encore-internal-color-text-bright-accent {
   color: var(--accent) !important;
   background-color: rgba(255, 255, 255, .14) !important;
   border-radius: 999px !important;
