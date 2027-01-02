@@ -706,12 +706,17 @@ html[data-np-state="playing"] .player-controls__buttons [data-testid="control-bu
   box-shadow: 0 0 0 5px rgba(255, 255, 255, .1), 0 8px 24px -4px var(--glow);
 }
 
-.player-controls__buttons :is([data-testid="control-button-shuffle"], [data-testid="control-button-repeat"]):is([aria-checked="true"], [aria-checked="mixed"]) {
+/* Newer builds give shuffle no test id or aria-checked; an active button
+   there only carries the bright-accent colour class. */
+.player-controls__buttons :is([data-testid="control-button-shuffle"], [data-testid="control-button-repeat"]):is([aria-checked="true"], [aria-checked="mixed"]),
+.player-controls__buttons button.encore-internal-color-text-bright-accent {
   color: var(--accent) !important;
   background-color: rgba(255, 255, 255, .14) !important;
   border-radius: 999px !important;
 }
-.player-controls__buttons :is([data-testid="control-button-shuffle"], [data-testid="control-button-repeat"])::before {
+.player-controls__buttons :is([data-testid="control-button-shuffle"], [data-testid="control-button-repeat"])::before,
+.player-controls__buttons button.encore-internal-color-text-bright-accent::before,
+.player-controls__buttons button.encore-internal-color-text-bright-accent::after {
   display: none;
 }
 
@@ -1217,12 +1222,14 @@ textarea[data-encore-id="formTextarea"]:focus,
 
 /* ---------- Player extras, connect bar and halo ---------- */
 
-.main-nowPlayingBar-right .main-genericButton-buttonActive {
+/* Open panels (queue, lyrics, devices). Newer builds mark the button with
+   data-active instead of a class. */
+html .Root__now-playing-bar .main-nowPlayingBar-right :is(.main-genericButton-buttonActive, button[data-active="true"]) {
   color: var(--accent) !important;
-  background-color: rgba(255, 255, 255, .14) !important;
+  background-color: rgba(255, 255, 255, .2) !important;
   border-radius: 999px !important;
 }
-.main-nowPlayingBar-right .main-genericButton-buttonActive::after {
+html .Root__now-playing-bar .main-nowPlayingBar-right :is(.main-genericButton-buttonActive, button[data-active="true"])::after {
   display: none;
 }
 
